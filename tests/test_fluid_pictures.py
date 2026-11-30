@@ -78,6 +78,8 @@ def test_variant_labels_beside_and_under_their_pictures(page_products):
     p35 = page_products(35)  # VARIANTS: G5, G4-PST, G5-PRO printed left of their pictures
     assert picture(one(p35, "G5R/B")) == (35, (140, 152, 225, 249))
     assert picture(one(p35, "G4R/PST/B")) == (35, (118, 260, 227, 349))
+    clear = one(page_products(37), "G5RF/B-CL")  # "G5-CL" leaves out parts of the code: said so, not "begins with"
+    assert "G5-CL" in clear.images[0].evidence and "leaves out parts of the code" in clear.images[0].evidence
     p64 = page_products(64)  # five couplers, each name printed in the block before its picture
     assert picture(one(p64, "BHC/10/B")) == (64, (212, 354, 262, 451))
     assert picture(one(p64, "HOC/1/B")) == (64, (205, 484, 264, 578))

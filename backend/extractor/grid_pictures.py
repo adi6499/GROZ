@@ -552,7 +552,12 @@ def cc07_picture(row: Dict[str, Any], view: PageView, prev: Optional[PageView], 
             _, _, tag, c = next(iter(top.values()))
             c = view.real(c)
             if c is not None:
-                return (c, "product_family", f"picture labelled {tag}, the family tag its code {code} begins with", "d"), False
+                t, k = _parts(tag), _parts(code)
+                if tag == code or tag_match(tag, code) or (len(t) >= 2 and k[:len(t)] == t) or not re.search(r"[\d/\-]", tag):
+                    why = f"picture labelled {tag}, the family tag its code {code} begins with"
+                else:  # (a label leaving out parts of the code: "G5-CL" for G5RF/B-CL)
+                    why = f"picture labelled {tag}, the family label of {code} (the label leaves out parts of the code)"
+                return (c, "product_family", why, "d"), False
         return None, True  # several pictures name it equally: unconfirmed
 
     # c. Caption: the fewest other words; a near-exact caption (one other word at most) outranks a plain name in
