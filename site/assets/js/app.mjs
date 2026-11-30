@@ -24,7 +24,61 @@ const state = {
   saved: new Set(store.get("groz.saved", [])), compare: new Set(),
   quote: new Map(store.get("groz.quote", [])), contact: { name: "", company: "", email: "", phone: "", country: "", location: "", currency: "USD", notes: "" },
   detailId: null, unbox: null, quoteHold: 0, savedHold: 0, fxReady: false, groups: [],
+  proof: null, // site/data/proof.json (videos, field trials), read the first time a product's details open
 };
+
+/** Videos and field trials: read once, when the first product's details open (nothing on the first paint). */
+let proofLoad = null;
+function loadProof() {
+  proofLoad ??= fetch("data/proof.json", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : { items: [] }))
+    .catch(() => ({ items: [] }))
+    .then((d) => { state.proof = d && Array.isArray(d.items) ? d : { items: [] }; return state.proof; });
+  return proofLoad;
+}
+
+/** The Videos and Field trials sections for a product, or "" when nothing real is listed for it. */
+function proofHtml(p) {
+  const { videos, trials } = core.proofFor(p, state.proof);
+  let out = "";
+  if (videos.length) {
+    out += `<section class="pd-section" aria-labelledby="pdVideosTitle"><h3 id="pdVideosTitle">Videos</h3><div class="pd-videos">${videos.map((v) => `
+      <figure class="pd-video">${v.youtube
+        ? `<button class="pd-play" type="button" data-play-video="${esc(v.youtube)}" data-video-title="${esc(v.title)}" aria-label="Play the video: ${esc(v.title)}">
+            <img src="https://i.ytimg.com/vi/${esc(v.youtube)}/hqdefault.jpg" alt="" loading="lazy" decoding="async"/><span class="pd-play-icon">${icon("play")}</span></button>`
+        : `<video controls preload="metadata" playsinline src="${esc(v.url)}" aria-label="${esc(v.title)}"></video>`}
+        <figcaption><b>${esc(v.kind)}</b> · ${esc(v.title)}</figcaption></figure>`).join("")}</div></section>`;
+  }
+  if (trials.length) {
+    out += `<section class="pd-section" aria-labelledby="pdTrialsTitle"><h3 id="pdTrialsTitle">Field trials &amp; recommendations</h3><div class="pd-trials">${trials.map((t) => `
+      <blockquote class="pd-trial"><span class="pd-trial-kind">${t.type === "trial" ? "Field trial" : "Recommendation"}</span><p>“${esc(t.text)}”</p>
+        <p class="pd-trial-by"><b>${esc(t.by)}</b>${t.place ? `, ${esc(t.place)}` : ""}${t.date ? ` · ${esc(t.date)}` : ""}<span class="pd-trial-src">Source: ${esc(t.source)}</span></p></blockquote>`).join("")}</div></section>`;
+  }
+  return out;
+}
+
+/** Fills the details' Videos / Field trials place for product `id` (once the data is read, if still open). */
+function fillProof(id) {
+  const put = () => {
+    const slot = $(`.pd-proof[data-proof-for="${CSS.escape(id)}"]`, modal);
+    const p = state.byId.get(id);
+    if (slot && p && state.detailId === id) slot.innerHTML = proofHtml(p);
+  };
+  if (state.proof) put();
+  else loadProof().then(put);
+}
+
+/** A YouTube video starts only when asked: its player (youtube-nocookie.com) replaces the picture. */
+function playVideo(btn) {
+  const frame = document.createElement("iframe");
+  frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(btn.dataset.playVideo)}?autoplay=1&rel=0`;
+  frame.title = btn.dataset.videoTitle || "Video";
+  frame.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+  frame.allowFullscreen = true;
+  frame.className = "pd-frame";
+  btn.replaceWith(frame);
+  frame.focus();
+}
 
 const root = document.documentElement;
 const grid = $("#productGrid");
@@ -1185,6 +1239,7 @@ function showDetails(id, { focusNav = "", dir = 0, still = false } = {}) {
         <h3 id="pdSpecsTitle">Specifications</h3>
         <dl class="pd-specs">${rows.map((r) => `<div><dt>${esc(r.label)}</dt><dd>${valueCell(r)}</dd></div>`).join("")}</dl>
       </section>
+      <div class="pd-proof" data-proof-for="${esc(p.id)}">${state.proof ? proofHtml(p) : ""}</div>
       <section class="pd-section" aria-labelledby="pdSourceTitle">
         <h3 id="pdSourceTitle">From the catalogue</h3>
         <div class="pd-source">
@@ -1196,6 +1251,7 @@ function showDetails(id, { focusNav = "", dir = 0, still = false } = {}) {
       </section>
     </article>`, { wide: true, kind: "detail", tools });
   state.detailId = p.id;
+  if (!state.proof) fillProof(p.id);
   setProductHash(p.id);
   // Shown again in place (Save, Compare, Add to quote) or stepped to: the opening fade does not replay.
   if (dir || still) cancelEntrance();
@@ -1843,6 +1899,7 @@ function wire() {
       fx.burst(b?.querySelector("svg"), state.saved.has(d.modalSave));
     }
     else if (d.modalShare) shareProduct(d.modalShare);
+    else if (d.playVideo) playVideo(t);
     else if (d.modalCompare) { if (toggleCompare(d.modalCompare, !state.compare.has(d.modalCompare))) { syncProductButtons(d.modalCompare); showDetails(d.modalCompare, { still: true }); $(`[data-modal-compare]`, modal)?.focus(); } }
     else if (d.uncompare) { state.compare.delete(d.uncompare); updateBadges(); syncProductButtons(d.uncompare); state.compare.size >= 2 ? showCompare() : (closeModal(), notify("Choose at least two products to compare.")); }
     else if ("quoteAll" in d) { addManyToQuote(state.compare); showQuote(); }

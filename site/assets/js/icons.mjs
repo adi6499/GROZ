@@ -25,6 +25,7 @@ const P = {
   send: '<path d="M21 3 3 10.5l7.5 3L14 21Z"/><path d="m21 3-10.5 10.5"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
   alert: '<path d="M12 4 2.8 19.5h18.4Z"/><path d="M12 10v4.5M12 17v.4"/>',
+  play: '<path d="M8 5.5v13L19 12Z" fill="currentColor"/>',
 };
 
 export function icon(name, cls = "") {

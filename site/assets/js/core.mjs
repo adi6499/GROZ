@@ -438,3 +438,57 @@ export function quoteCsv(items, byId) {
   });
   return rows.map((r) => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
 }
+
+/* Videos and field trials (30 Nov 2026): site/data/proof.json, filled only with real material (videos, trial
+   reports and recommendations from the owner's team or GROZ). A product shows a section only when an entry
+   names it; nothing is shown otherwise. tools/build_product_pages.py applies the same rules (proof_for). */
+
+/** The 11-character id of a YouTube address (watch, youtu.be, shorts, embed), or null. */
+export function youtubeId(url) {
+  const m = String(url || "").trim().match(
+    /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#/].*)?$/);
+  return m ? m[1] : null;
+}
+
+/** A video file kept with the site (site/videos/). */
+export const LOCAL_VIDEO = /^videos\/[A-Za-z0-9._-]+\.(mp4|webm)$/;
+
+const list = (v) => (Array.isArray(v) ? v : v == null || v === "" ? [] : [v]).map((x) => String(x).trim()).filter(Boolean);
+
+/** One entry of proof.json, checked and tidied; null when it is not complete (it is then not shown). */
+export function proofEntry(item) {
+  if (!item || typeof item !== "object") return null;
+  const f = item.for || {};
+  const target = { titles: list(f.titles ?? f.title), codes: list(f.codes ?? f.code), categories: list(f.categories ?? f.category) };
+  if (!target.titles.length && !target.codes.length && !target.categories.length) return null;
+  const text = (k) => (typeof item[k] === "string" ? item[k].trim() : "");
+  if (item.type === "video") {
+    const url = text("url");
+    const yt = youtubeId(url);
+    if (!text("title") || (!yt && !LOCAL_VIDEO.test(url))) return null;
+    return { type: "video", for: target, title: text("title"), url, youtube: yt,
+      kind: text("kind") === "Installation video" ? "Installation video" : "Product video" };
+  }
+  if (item.type === "trial" || item.type === "recommendation") {
+    // who said it, what they said and where the report came from are required: nothing anonymous or unsourced
+    if (!text("text") || !text("by") || !text("source")) return null;
+    return { type: item.type, for: target, text: text("text"), by: text("by"), place: text("place"), date: text("date"),
+      source: text("source") };
+  }
+  return null;
+}
+
+/** The videos and trials that name this product (by its printed title, its CAT NR or its category). */
+export function proofFor(p, proof) {
+  const out = { videos: [], trials: [] };
+  const key = (t) => norm(t).replace(/\s+/g, " ").trim();
+  const title = key(displayTitle(p) || "");
+  for (const raw of proof?.items || []) {
+    const e = proofEntry(raw);
+    if (!e) continue;
+    const hit = (p.cat_nr && e.for.codes.includes(p.cat_nr)) || e.for.categories.includes(p.category)
+      || (title && e.for.titles.some((t) => key(t) === title));
+    if (hit) (e.type === "video" ? out.videos : out.trials).push(e);
+  }
+  return out;
+}

@@ -272,3 +272,28 @@ test("what the page posts to quote.php: the visitor's details and one line per p
   assert.deepEqual(body.lines.map((l) => [l.cat_nr, l.ord_nr, l.qty]), [["LED/550", "55046", 4], ["EPAX-336F", "", 2]]); // no ORD NR printed: left empty
   assert.ok(core.CURRENCIES.some(([k]) => k === "EUR") && core.QUOTE_TO === "cart@groz.tools");
 });
+
+test("videos and field trials: YouTube addresses are recognised, anything else is not a video", () => {
+  for (const u of ["https://www.youtube.com/watch?v=dQw4w9WgXcQ", "https://youtu.be/dQw4w9WgXcQ?t=3", "https://www.youtube.com/shorts/dQw4w9WgXcQ",
+    "https://m.youtube.com/watch?feature=share&v=dQw4w9WgXcQ", "https://www.youtube.com/embed/dQw4w9WgXcQ"]) assert.equal(core.youtubeId(u), "dQw4w9WgXcQ", u);
+  for (const u of ["https://example.com/watch?v=dQw4w9WgXcQ", "https://www.youtube.com/watch?v=short", "", null]) assert.equal(core.youtubeId(u), null, String(u));
+});
+
+test("videos and field trials: an entry shows only when complete, and only on the products it names", () => {
+  const gun = P({ id: "a", cat_nr: "BGG/20-4/L1/EU", title: "Battery Powered Grease Gun", category: "Battery Grease Guns" });
+  const other = P({ id: "b", cat_nr: "G2R/B", title: "Lever Grease Gun Dual Piston", category: "Greasing Equipment" });
+  const proof = { items: [
+    { type: "video", for: { titles: ["battery powered  grease gun"] }, title: "Loading a cartridge", url: "https://youtu.be/dQw4w9WgXcQ", kind: "Installation video" },
+    { type: "video", for: { category: "Battery Grease Guns" }, title: "Kept with the site", url: "videos/bgg.mp4" },
+    { type: "trial", for: { codes: ["BGG/20-4/L1/EU"] }, text: "Ran a month without fault.", by: "A. Buyer, Mine Co", source: "Email of 3 Mar 2027" },
+    { type: "trial", for: { codes: ["BGG/20-4/L1/EU"] }, text: "No source given", by: "Someone" },          // not shown: no source
+    { type: "recommendation", for: { codes: ["G2R/B"] }, text: "Anonymous", source: "Unknown" },             // not shown: nobody named
+    { type: "video", for: { codes: ["BGG/20-4/L1/EU"] }, title: "Not a video address", url: "https://example.com/v.mp4" },
+    { type: "video", for: {}, title: "For nothing", url: "https://youtu.be/dQw4w9WgXcQ" },
+  ] };
+  const a = core.proofFor(gun, proof);
+  assert.deepEqual(a.videos.map((v) => [v.title, v.kind, v.youtube]), [["Loading a cartridge", "Installation video", "dQw4w9WgXcQ"], ["Kept with the site", "Product video", null]]);
+  assert.deepEqual(a.trials.map((t) => t.by), ["A. Buyer, Mine Co"]);
+  assert.deepEqual(core.proofFor(other, proof), { videos: [], trials: [] });
+  assert.deepEqual(core.proofFor(gun, null), { videos: [], trials: [] });
+});

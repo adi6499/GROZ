@@ -1,0 +1,22 @@
+{
+ "about": "Videos and field trials for the GROZ catalogue site (30 Nov 2026). Only real material: videos, field-trial reports and recommendations from Jinharsh's team, customers or GROZ, each with where it came from. Nothing is ever written up from memory or invented. An entry shows on every product it names: by printed title (a whole product type), by CAT NR, or by category. With no items, nothing is shown anywhere. The 'how_to' examples below are never shown. More in README.md, 'Videos and field trials'.",
+ "how_to": {
+  "video": {
+   "type": "video",
+   "for": {"titles": ["Battery Powered Grease Gun"]},
+   "title": "What the video shows, in a few words",
+   "url": "a YouTube address (youtube.com/watch?v=..., youtu.be/..., youtube.com/shorts/...) or videos/<file>.mp4 kept in site/videos/",
+   "kind": "Product video or Installation video"
+  },
+  "trial": {
+   "type": "trial (a field trial) or recommendation",
+   "for": {"codes": ["BGG/20-4/L1/EU"]},
+   "text": "What they said or found, in their words",
+   "by": "Who: person and company",
+   "place": "Town, country",
+   "date": "Month year",
+   "source": "Where we have it from: email of (date), signed trial report, WhatsApp message"
+  }
+ },
+ "items": []
+}

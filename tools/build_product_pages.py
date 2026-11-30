@@ -17,6 +17,11 @@ Reads site/data/catalogue.json (built by build_site_data.py) and writes, from it
                             one 4 MB file in one long stall). Joined in order they are catalogue.json's
                             products exactly (site/tests/pages.test.mjs).
 
+Videos and field trials (30 Nov 2026): site/data/proof.json lists real videos, field-trial reports and
+recommendations (from the owner's team, customers or GROZ, each with its source); a product page shows them
+when an entry names the product (printed title, CAT NR or category), by the same rules as the catalogue page
+(core.mjs proofEntry / proofFor). With no entries, the pages are exactly as before.
+
 Every value comes from the catalogue data; nothing is added. The folder site/p/ belongs to this
 script: pages of products no longer in the data are removed. The addresses written into the pages
 (canonical, sitemap, pictures for link previews) are on groz.tools, the public copy of the site.
@@ -24,6 +29,7 @@ script: pages of products no longer in the data are removed. The addresses writt
 
 import html
 import json
+import unicodedata
 import os
 import re
 import shutil
@@ -36,6 +42,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 DATA = os.path.join(SITE, "data", "catalogue.json")
+PROOF = os.path.join(SITE, "data", "proof.json")
 PAGES = os.path.join(SITE, "p")
 SITEMAP = os.path.join(SITE, "sitemap.xml")
 PARTS = os.path.join(SITE, "data", "parts")
@@ -77,6 +84,83 @@ def detail_rows(p: Dict[str, Any]) -> List[List[str]]:
             ["Box quantity", None if p.get("box_qty") is None else str(p["box_qty"])]]
     rows += [[s["label"], s["value"]] for s in p.get("specs") or []]
     return [[label, str(value)] for label, value in rows if value not in (None, "")]
+
+
+YOUTUBE = re.compile(r"^https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:[^#]*&)?v=|shorts/|embed/|live/)|youtu\.be/)"
+                     r"([A-Za-z0-9_-]{11})(?:[?&#/].*)?$")
+LOCAL_VIDEO = re.compile(r"^videos/[A-Za-z0-9._-]+\.(mp4|webm)$")
+
+
+def _list(v: Any) -> List[str]:
+    items = v if isinstance(v, list) else ([] if v in (None, "") else [v])
+    return [str(x).strip() for x in items if str(x).strip()]
+
+
+def proof_entry(item: Any) -> Optional[Dict[str, Any]]:
+    """One proof.json entry checked and tidied, or None when incomplete (core.mjs proofEntry)."""
+    if not isinstance(item, dict):
+        return None
+    f = item.get("for") or {}
+    target = {"titles": _list(f.get("titles", f.get("title"))), "codes": _list(f.get("codes", f.get("code"))),
+              "categories": _list(f.get("categories", f.get("category")))}
+    if not any(target.values()):
+        return None
+    text = lambda k: item[k].strip() if isinstance(item.get(k), str) else ""
+    if item.get("type") == "video":
+        url = text("url")
+        m = YOUTUBE.match(url)
+        if not text("title") or (not m and not LOCAL_VIDEO.match(url)):
+            return None
+        return {"type": "video", "for": target, "title": text("title"), "url": url, "youtube": m.group(1) if m else None,
+                "kind": "Installation video" if text("kind") == "Installation video" else "Product video"}
+    if item.get("type") in ("trial", "recommendation"):
+        if not text("text") or not text("by") or not text("source"):
+            return None
+        return {"type": item["type"], "for": target, "text": text("text"), "by": text("by"), "place": text("place"),
+                "date": text("date"), "source": text("source")}
+    return None
+
+
+def _key(t: str) -> str:
+    t = "".join(ch for ch in unicodedata.normalize("NFKD", (t or "").lower()) if not unicodedata.combining(ch))
+    return " ".join(t.split())
+
+
+def proof_for(p: Dict[str, Any], proof: Optional[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
+    """The videos and trials that name this product (core.mjs proofFor)."""
+    out: Dict[str, List[Dict[str, Any]]] = {"videos": [], "trials": []}
+    title = _key(display_title(p) or "")
+    for raw in (proof or {}).get("items") or []:
+        e = proof_entry(raw)
+        if not e:
+            continue
+        hit = ((p.get("cat_nr") and p["cat_nr"] in e["for"]["codes"]) or p.get("category") in e["for"]["categories"]
+               or (title and any(_key(t) == title for t in e["for"]["titles"])))
+        if hit:
+            out["videos" if e["type"] == "video" else "trials"].append(e)
+    return out
+
+
+def proof_html(p: Dict[str, Any], proof: Optional[Dict[str, Any]]) -> str:
+    found = proof_for(p, proof)
+    out = ""
+    if found["videos"]:
+        cells = []
+        for v in found["videos"]:
+            player = (f'<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/{esc(v["youtube"])}?rel=0" '
+                      f'title="{esc(v["title"])}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" '
+                      'allowfullscreen></iframe>' if v["youtube"]
+                      else f'<video controls preload="metadata" playsinline src="../{esc(v["url"])}"></video>')
+            cells.append(f'<figure class="pp-video">{player}<figcaption><b>{esc(v["kind"])}</b> · {esc(v["title"])}</figcaption></figure>')
+        out += f'\n  <section class="pp-extra"><h2>Videos</h2>{"".join(cells)}</section>'
+    if found["trials"]:
+        cells = []
+        for t in found["trials"]:
+            who = esc(t["by"]) + (f", {esc(t['place'])}" if t["place"] else "") + (f" · {esc(t['date'])}" if t["date"] else "")
+            cells.append(f'<blockquote class="pp-trial"><span>{"Field trial" if t["type"] == "trial" else "Recommendation"}</span>'
+                         f'<p>“{esc(t["text"])}”</p><footer><b>{who}</b><br/>Source: {esc(t["source"])}</footer></blockquote>')
+        out += f'\n  <section class="pp-extra"><h2>Field trials &amp; recommendations</h2>{"".join(cells)}</section>'
+    return out
 
 
 def picture_size(rel: str) -> Optional[tuple]:
@@ -127,7 +211,7 @@ def describe(p: Dict[str, Any], title: Optional[str]) -> str:
     return text if len(text) <= 300 else text[:297].rstrip() + "…"
 
 
-def product_page(p: Dict[str, Any]) -> str:
+def product_page(p: Dict[str, Any], proof: Optional[Dict[str, Any]] = None) -> str:
     title = display_title(p)
     name = " ".join(x for x in (title, p.get("cat_nr")) if x) or p["id"]
     url = f"{BASE}p/{p['id']}.html"
@@ -185,7 +269,7 @@ def product_page(p: Dict[str, Any]) -> str:
       <p class="pp-small">From the {esc(p['catalogue']['title'])} catalogue. {esc(p.get('status_label') or '')}: these details were
         read from the printed catalogue automatically; check the catalogue page before ordering.</p>
     </div>
-  </article>
+  </article>{proof_html(p, proof)}
 </main>
 <footer class="pp-foot">Not the official GROZ website.</footer>
 </body>
@@ -251,6 +335,10 @@ def main() -> int:
     with open(DATA, encoding="utf-8") as f:
         data = json.load(f)
     products = data["products"]
+    proof = None
+    if os.path.exists(PROOF):
+        with open(PROOF, encoding="utf-8") as f:
+            proof = json.load(f)
     ids = [p["id"] for p in products]
     bad = [i for i in ids if not re.fullmatch(r"[A-Za-z0-9._-]+", i)]
     if bad:
@@ -264,7 +352,7 @@ def main() -> int:
     os.makedirs(PAGES)
     for p in products:
         with open(os.path.join(PAGES, f"{p['id']}.html"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(product_page(p))
+            f.write(product_page(p, proof))
     with open(os.path.join(PAGES, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(index_page(products, [c["name"] for c in data["categories"]]))
     with open(SITEMAP, "w", encoding="utf-8", newline="\n") as f:

@@ -65,3 +65,19 @@ test("the data parts the catalogue page loads are catalogue.json exactly, in ord
   assert.deepEqual({ ...rest, products }, data);
   for (const f of index.parts) assert.ok(JSON.parse(readFileSync(site(`data/parts/${f}`), "utf8")).length <= 250, f);
 });
+
+test("videos and field trials: proof.json is valid, every entry in it is complete, and the pages show exactly those", async () => {
+  const core = await import("../assets/js/core.mjs");
+  const proof = JSON.parse(readFileSync(site("data/proof.json"), "utf8"));
+  assert.ok(Array.isArray(proof.items), "proof.json has an items list");
+  proof.items.forEach((item, i) => assert.ok(core.proofEntry(item), `proof.json item ${i + 1} is incomplete (who, what, source / title, address) and would not show`));
+  for (const item of proof.items) {
+    if (item.type === "video" && !core.youtubeId(item.url)) assert.ok(existsSync(site(item.url)), `${item.url} is not in site/videos/`);
+  }
+  for (const p of data.products) {
+    const html = readFileSync(site(`p/${p.id}.html`), "utf8");
+    const found = core.proofFor(p, proof);
+    assert.equal(html.includes("<h2>Videos</h2>"), found.videos.length > 0, `${p.id}: Videos section`);
+    assert.equal(html.includes("<h2>Field trials &amp; recommendations</h2>"), found.trials.length > 0, `${p.id}: Field trials section`);
+  }
+});
