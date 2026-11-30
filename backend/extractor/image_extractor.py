@@ -42,7 +42,7 @@ Rules 2.3.1 (clean pictures):
   line and capacity icons may come first).
 """
 
-from typing import List, Dict, Any, Optional, Sequence
+from typing import List, Dict, Any, Optional, Sequence, Tuple
 import os
 import re
 import pymupdf
@@ -296,8 +296,15 @@ class ImageExtractor:
         page_number: int,
         dpi: int = 200,
         table_cells: Sequence[pymupdf.Rect] = (),
+        min_side: float = 40,
+        min_area: float = 5000,
+        only: Optional[Sequence[Tuple[float, float, float, float]]] = None,
     ) -> List[Dict[str, Any]]:
-        """Extracts candidate product images from page with bounding boxes and nearby labels."""
+        """Extracts candidate product images from page with bounding boxes and nearby labels.
+
+        `min_side` / `min_area`: smaller pictures are icons and badges. Only the rules 3.4.0 small-picture
+        pass (grid_pictures, CC-07) asks for smaller ones, for a product whose own code or one-line table
+        is printed right by a small photo."""
         candidates = []
         page_rect = page.rect
         mid_x = page_rect.width / 2.0
@@ -313,11 +320,13 @@ class ImageExtractor:
                 # Filter out small decorative icons, buttons, badges, QR codes (< 40pt or area < 5000).
                 # Long, thin tools pictured upright (tweezers, scribers) are product pictures: a picture
                 # at least 15 pt wide and three times as tall, lying entirely on the page, is kept.
-                small = r.width < 40 or r.height < 40 or (r.width * r.height < 5000)
-                upright = (r.width >= 15 and r.height >= 3 * r.width and r.width * r.height >= 5000
+                small = r.width < min_side or r.height < min_side or (r.width * r.height < min_area)
+                upright = (r.width >= 15 and r.height >= 3 * r.width and r.width * r.height >= min_area
                            and r.x0 >= 0 and r.x1 <= page_rect.width)
                 if small and not upright:
                     continue
+                if only is not None and not any(all(abs(a - b) < 1 for a, b in zip((r.x0, r.y0, r.x1, r.y1), o)) for o in only):
+                    continue  # (rules 3.4.0) just the pictures asked for
 
                 # Exclude header/footer areas (y < 60 or y > 810)
                 if r.y1 < 60 or r.y0 > 810:
@@ -378,6 +387,10 @@ class ImageExtractor:
                     "label_text": "",
                     "caption_text": caption_text,
                     "rect": (r.x0, r.y0, r.x1, r.y1),
+                    # (rules 3.4.0) where the picture actually draws: its box may hold wide transparent margins
+                    "ink_rect": ((padded_rect.x0 + box[0] * 72 / dpi, padded_rect.y0 + box[1] * 72 / dpi,
+                                  padded_rect.x0 + box[2] * 72 / dpi, padded_rect.y0 + box[3] * 72 / dpi)
+                                 if box else (r.x0, r.y0, r.x1, r.y1)),
                     "_nearby": label_rect,
                     "_placement": placement,
                     "_smask": smask,

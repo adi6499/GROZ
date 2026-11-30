@@ -16,6 +16,7 @@ from .image_extractor import ImageExtractor, table_cell_rects
 from .image_sections import (caption_picture, facing_right_picture, front_view_picture, last_resort_picture,
                              main_section_picture, section_picture, table_views_picture, tile_picture)
 from .printed_titles import PageTitles, table_caption
+from .grid_pictures import SMALL_AREA, SMALL_SIDE, PageView, cc07_picture
 from .grid_tables import GRID_PDFS, GRID_TABLE_PDFS, grid_picture, printed_page_number, spec_key
 
 
@@ -366,7 +367,15 @@ class ProductBuilder:
                                                   and not prev.search_for("ORDERING INFORMATION")) else []
                 pick = grid_picture(cat_nr, candidate_images, facing, len(page_tables))
                 matched_images = [self.image_extractor.make_ref(pick[0], pick[1], pick[2], 0.9 if pick[1] == "direct_product" else 0.7)] if pick else []
-                if not pick and candidate_images:
+                if not pick:
+                    # rules 3.4.0 (grid_pictures): own code, type, caption, variant label, block, section, one
+                    # table, page turn, another size, last resort; each with its reason
+                    later = self._cc07_pick(page, source_pdf, page_number, catalog_label, row, ordering_rows,
+                                            candidate_images, titles, facing_cache)
+                    if later:
+                        c, assoc, why = later
+                        matched_images = [self.image_extractor.make_ref(c, assoc, why, 0.9 if assoc == "direct_product" else 0.7)]
+                if not matched_images and candidate_images:
                     unresolved = max(candidate_images, key=lambda c: c["area"])
                     matched_images = [self.image_extractor.make_ref(unresolved, "unresolved",
                                                                     "only page proximity links this picture to the product", 0.2)]
@@ -509,6 +518,39 @@ class ProductBuilder:
             products.append(record)
 
         return products
+
+    def _cc07_view(self, page: pymupdf.Page, source_pdf: str, page_number: int, rows=None, cands=None) -> PageView:
+        """What a CC-07 / FUEL page shows, for the rules 3.4.0 pictures (grid_pictures.PageView)."""
+        if rows is None:
+            rows = TableExtractor.extract_ordering_records(page, source_pdf, page_number)
+        cells = table_cell_rects(page, [r for r in rows if not r.get("tile")])
+        if cands is None:
+            cands = self.image_extractor.extract_page_product_images(page, source_pdf, page_number, table_cells=cells)
+        draw = lambda rect: self.image_extractor.extract_page_product_images(
+            page, source_pdf, page_number, table_cells=cells, min_side=SMALL_SIDE, min_area=SMALL_AREA, only=[rect])
+        return PageView(page, cands, cells, rows, draw)
+
+    def _cc07_pick(self, page, source_pdf, page_number, catalog_label, row, rows, cands, titles, cache):
+        """Rules 3.4.0 for a CC-07 / FUEL product the grid rule left without a confirmed picture."""
+        if "cc07" not in cache:
+            prev = page.parent[page_number - 2] if page_number > 1 else None
+            cache["cc07"] = (self._cc07_view(page, source_pdf, page_number, rows, cands),
+                             self._cc07_view(prev, source_pdf, page_number - 1) if prev is not None else None)
+        here, before = cache["cc07"]
+
+        def family_cands(n0):
+            if ("fam", n0) not in cache:
+                p0 = page.parent[n0 - 1]
+                cache[("fam", n0)] = self.image_extractor.extract_page_product_images(p0, source_pdf, n0)
+            return cache[("fam", n0)]
+
+        def family_view(n0):
+            if ("view", n0) not in cache:
+                cache[("view", n0)] = self._cc07_view(page.parent[n0 - 1], source_pdf, n0)
+            return cache[("view", n0)]
+
+        pick = cc07_picture(row, here, before, titles, page_number, catalog_label, family_cands, family_view)
+        return pick[:3] if pick else None
 
     def _extract_product_text_details(
         self, page: pymupdf.Page, model_code: str, text_region: str, mid_x: float

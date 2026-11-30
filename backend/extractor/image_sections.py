@@ -300,13 +300,14 @@ def _variant_base(code: str) -> Optional[str]:
 
 def last_resort_picture(row: Dict[str, Any], rows: Sequence[Dict[str, Any]], title: Optional[Dict[str, Any]],
                         cands: Sequence[Cand], tables: Sequence[Box], titles: PageTitles, page_number: int,
-                        other_codes: Sequence[str], family_cands=None) -> Optional[Tuple[Cand, str]]:
-    """Rule 10 (rules 3.3.2, CB-05): a picture for a product no other rule found one for, with its reason."""
+                        other_codes: Sequence[str], family_cands=None, parts: str = "abcde") -> Optional[Tuple[Cand, str]]:
+    """Rule 10 (rules 3.3.2, CB-05): a picture for a product no other rule found one for, with its reason.
+    `parts`: which of a-e apply (rules 3.4.0, CC-07: not c, which there picks photos of a tool in use)."""
     code = row.get("cat_nr") or ""
     siblings = [r for r in rows if r is not row and r.get("table_bbox") == row.get("table_bbox") and r.get("cat_nr")]
     labelled_for = lambda c_code: [c for c in cands if _labelled(c, [c_code])]
     # a. variant code
-    base = _variant_base(code)
+    base = _variant_base(code) if "a" in parts else None
     if base and base != code:
         pics = labelled_for(base)
         if pics:
@@ -314,7 +315,7 @@ def last_resort_picture(row: Dict[str, Any], rows: Sequence[Dict[str, Any]], tit
             return c, (f"picture labelled {base}, the same product without the variant letter of {code}; "
                        "this variant is not pictured in the catalogue")
     # b. the same set with another number of pieces
-    phrase = _set_phrase(row)
+    phrase = _set_phrase(row) if "b" in parts else ""
     if phrase:
         for s in siblings:
             if _set_phrase(s) == phrase and labelled_for(s["cat_nr"]):
@@ -327,7 +328,7 @@ def last_resort_picture(row: Dict[str, Any], rows: Sequence[Dict[str, Any]], tit
         # c. the only table of its section: the section's picture, also beside the table
         in_section = lambda x, y: section_of_point(titles, page_number, x, y) == title["block"]
         own_tables = {tuple(t) for t in tables if in_section(t[0] + 10, t[1] + 10)}
-        if title["rule"] in ("above", "page") and len(own_tables) == 1:
+        if "c" in parts and title["rule"] in ("above", "page") and len(own_tables) == 1:
             pics = [c for c in cands if MIN_AREA <= c["area"] < PAGE_SIZED and in_section(*_center(c))
                     and not _labelled(c, other_codes) and not _touches_other_title(c, other_blocks)]
             if pics:
@@ -336,7 +337,7 @@ def last_resort_picture(row: Dict[str, Any], rows: Sequence[Dict[str, Any]], tit
                 return c, f"{which} printed in its section, under the title “{title['text']}”, whose only table is this product's"
         # d. a family continued from an earlier page
         m = re.fullmatch(r"(.+?)\s*\(continued\)", title["text"], re.I)
-        if m and family_cands is not None:
+        if m and family_cands is not None and "d" in parts:
             for back in range(1, 5):
                 n0 = page_number - back
                 info0 = titles.page(n0)
@@ -354,7 +355,7 @@ def last_resort_picture(row: Dict[str, Any], rows: Sequence[Dict[str, Any]], tit
     # e. another product of the same table
     ticks = lambda r: {k for k, v in (r.get("column_specs") or {}).items() if v in ("Yes", "✓")}
     scored = []
-    for s in siblings:
+    for s in (siblings if "e" in parts else []):
         pics = labelled_for(s["cat_nr"])
         if pics:
             c = max(pics, key=lambda c: c["area"])
