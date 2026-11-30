@@ -836,9 +836,9 @@
       ]
     }
   },
-  "pipeline_version": "3.0.1",
-  "code_version": "e14eb51",
+  "pipeline_version": "3.4.0",
+  "code_version": "f22393c1",
   "python": "3.13.14",
   "pymupdf": "1.28.2",
-  "generated_at": "2026-10-21T08:52:51+00:00"
+  "generated_at": "2026-11-30T09:23:44+00:00"
 }
