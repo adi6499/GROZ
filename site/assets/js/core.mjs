@@ -104,6 +104,7 @@ export function searchText(p) {
     p.cat_nr, p.ord_nr, p.model_code, p.title, p.heading, p.category, groupOf(p.category)?.name, p.brand, p.catalogue?.title,
     p.dimensions_inch, p.dimensions_mm,
     ...(p.specs || []).flatMap((s) => [s.label, s.value]),
+    p.price?.market === "India" ? "India" : null, // searching "india" finds the products sold in India
   ].filter((x) => x != null && x !== "").join(" ");
 }
 
@@ -136,13 +137,14 @@ export function matchesQuery(entry, query) {
 }
 
 export function emptyFilters() {
-  return { query: "", categories: new Set(), facets: new Map(), withImage: false, statuses: new Set(), withNotes: false };
+  return { query: "", categories: new Set(), facets: new Map(), withImage: false, statuses: new Set(), withNotes: false, inIndia: false };
 }
 
 export function filterProducts(products, index, f) {
   return products.filter((p) =>
     (!f.categories.size || f.categories.has(p.category)) &&
     (!f.withImage || !!p.image) &&
+    (!f.inIndia || soldInIndia(p)) &&
     (!f.statuses.size || f.statuses.has(p.status)) &&
     (!f.withNotes || (p.notes || []).length > 0) &&
     [...f.facets].every(([key, values]) => !values.size || (p.specs || []).some((s) => s.key === key && values.has(s.value))) &&
@@ -150,7 +152,7 @@ export function filterProducts(products, index, f) {
 }
 
 export function activeFilterCount(f) {
-  let n = f.categories.size + f.statuses.size + (f.withImage ? 1 : 0) + (f.withNotes ? 1 : 0) + (f.query.trim() ? 1 : 0);
+  let n = f.categories.size + f.statuses.size + (f.withImage ? 1 : 0) + (f.withNotes ? 1 : 0) + (f.inIndia ? 1 : 0) + (f.query.trim() ? 1 : 0);
   for (const values of f.facets.values()) n += values.size;
   return n;
 }
@@ -187,6 +189,11 @@ const INR = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
 export function inr(n) {
   if (typeof n !== "number" || !Number.isFinite(n)) return "";
   return "₹" + (Number.isInteger(n) ? INR.format(n) : new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n));
+}
+
+/** Printed in the GROZ India price list ("for circulation in India and SAARC nations"): the site tags it "India". */
+export function soldInIndia(p) {
+  return p?.price?.market === "India";
 }
 
 /** The product's MRP as text, or "" when the price list does not print it. */

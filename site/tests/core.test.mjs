@@ -347,3 +347,15 @@ test("details and compare show the MRP and minimum order only when printed", () 
   assert.equal(mrp.cells[0].text, "₹4,421");
   assert.equal(mrp.cells[1].text, "Ask for a quote");
 });
+
+test("products in the GROZ India price list are tagged India, found by 'india' and by the India filter", () => {
+  const indian = { ...A, id: "in", price: { mrp: 4421, moq: 4, page: 12, list: "GROZ Industrial Price List 2026", market: "India" } };
+  const other = { ...B, id: "out" };
+  assert.equal(core.soldInIndia(indian), true);
+  assert.equal(core.soldInIndia(other), false);
+  const list = [indian, other];
+  const index = core.buildIndex(list);
+  assert.deepEqual(core.filterProducts(list, index, { ...core.emptyFilters(), inIndia: true }).map((p) => p.id), ["in"]);
+  assert.deepEqual(core.filterProducts(list, index, { ...core.emptyFilters(), query: "india" }).map((p) => p.id), ["in"]);
+  assert.equal(core.activeFilterCount({ ...core.emptyFilters(), inIndia: true }), 1);
+});

@@ -50,6 +50,9 @@ PREVIEW_SITE_DATA = os.path.join("site", "data", "catalogue.preview.json")
 PL_PDF = "GROZ_Industrial_Price_List_2026.pdf"
 PL_PAGES = tuple(range(4, 41))  # the product pages (1-3: cover and introduction; 41-42: contacts and terms)
 PL_TITLE = "GROZ Industrial Price List 2026"
+# Where the price list is sold: it is printed "for circulation in India and SAARC nations". The site tags every
+# product it prices "India" (the owner, 14 Dec 2026: "put India tag if it's there in India").
+PL_MARKET = "India"
 PL_NOTE = ("MRP in Indian rupees, inclusive of all taxes and duties, from the GROZ Industrial Price List 2026 "
            "(revised MRP, August 2026; effective from April 2026, for circulation in India and SAARC nations). "
            "Prices are subject to change; those ruling on the date of dispatch apply.")
@@ -478,7 +481,8 @@ def read_prices(pdfs: Tuple[str, ...], pdf_root: str = ".") -> Tuple[List[price_
 
 
 def price_of(row: price_list.PriceRow) -> Dict[str, Any]:
-    return {"mrp": row.mrp, "moq": row.moq, "hsn": row.hsn, "gst": row.gst, "page": row.page, "list": PL_TITLE}
+    return {"mrp": row.mrp, "moq": row.moq, "hsn": row.hsn, "gst": row.gst, "page": row.page, "list": PL_TITLE,
+            "market": PL_MARKET}
 
 
 def build(dataset_path: str = DATASET, preview_glob: str = PREVIEW_GLOB, pdf_root: str = ".",
@@ -553,7 +557,7 @@ def build(dataset_path: str = DATASET, preview_glob: str = PREVIEW_GLOB, pdf_roo
             "fuel_duplicates_left_out": len(fuel_dups),
             "workshop_repeats_left_out": len(repeats),
             "price_list_repeats_left_out": len(pl_repeats),
-            **({"prices": {"list": PL_TITLE, "currency": "INR", "note": PL_NOTE, "rows": len(price_rows),
+            **({"prices": {"list": PL_TITLE, "currency": "INR", "market": PL_MARKET, "note": PL_NOTE, "rows": len(price_rows),
                            "codes_priced": len(prices), "codes_with_two_prices": sorted(conflicts),
                            "products_priced": sum(1 for i in items if i.get("price"))}} if price_lists else {}),
             "catalogues_left_out": {pdf: {"records": n, "why": LEFT_OUT[pdf]} for pdf, n in sorted(left_out.items())},

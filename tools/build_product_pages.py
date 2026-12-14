@@ -99,7 +99,9 @@ def price_html(p: Dict[str, Any]) -> str:
     if not pr:
         return ""
     moq = f" · minimum order {esc(pr['moq'])}" if pr.get("moq") is not None else ""
-    return (f'<p class="pp-price"><b>MRP {esc(inr(pr["mrp"]))}</b> incl. all taxes{moq}</p>\n'
+    india = ('<span class="pp-india" title="Sold in India: listed in the GROZ India price list">India</span>'
+             if pr.get("market") == "India" else "")
+    return (f'<p class="pp-price">{india}<b>MRP {esc(inr(pr["mrp"]))}</b> incl. all taxes{moq}</p>\n'
             f'      <p class="pp-small">{esc(pr["list"])}, page {esc(pr["page"])}. Prices are subject to change; those ruling '
             "on the date of dispatch apply.</p>")
 

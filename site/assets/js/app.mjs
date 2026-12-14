@@ -495,6 +495,7 @@ function renderFilters() {
       option(`data-filter="group" value="${esc(g.name)}"`, g.categories.every((c) => f.categories.has(c)), g.name, g.records)).join("")}
       ${soon.length ? `<p class="filter-hint soon-hint">Coming soon: ${esc(soon.join(", "))}.</p>` : ""}</fieldset>
     ${facetHtml ? facetHtml + moreButton : (f.categories.size ? "" : `<div class="filter-group"><p class="filter-hint">Choose a category to filter by its specifications.</p></div>`)}
+    ${state.products.some(core.soldInIndia) ? `<fieldset class="filter-group"><legend>India</legend>${option('data-filter="india"', f.inIndia, "Only sold in India", count(core.soldInIndia))}</fieldset>` : ""}
     <fieldset class="filter-group"><legend>Images</legend>${option('data-filter="image"', f.withImage, "Only with a catalogue image", count((p) => !!p.image))}</fieldset>
     <fieldset class="filter-group"><legend>Review status</legend>${statusCounts.map(([s, n]) =>
       option(`data-filter="status" value="${s}"`, f.statuses.has(s), STATUS_LABEL[s], n)).join("")}
@@ -518,6 +519,7 @@ function renderChips() {
     const label = state.products.find((p) => p.specs.some((s) => s.key === key))?.specs.find((s) => s.key === key)?.label || key;
     for (const v of values) chips.push([`facet:${key}`, v, `${label}: ${v}`]);
   }
+  if (f.inIndia) chips.push(["india", "", "Sold in India"]);
   if (f.withImage) chips.push(["image", "", "With catalogue image"]);
   for (const s of f.statuses) chips.push(["status", s, STATUS_LABEL[s]]);
   if (f.withNotes) chips.push(["notes", "", "Has review note"]);
@@ -594,9 +596,14 @@ function quoteBtnHtml(p) {
   return `<button class="btn ${inQ ? "in-quote" : "primary"}" type="button" data-quote>${inQ ? `${icon("check")} In quote` : "Add to quote"}</button>`;
 }
 
+/** The "India" tag of a product printed in the GROZ India price list, or nothing. */
+function indiaTag(p) {
+  return core.soldInIndia(p) ? '<span class="india-tag" title="Sold in India: listed in the GROZ India price list">India</span>' : "";
+}
+
 /** The card's price line: the MRP printed in the price list, or nothing (the card then says no more than before). */
 function priceHtml(p) {
-  return p.price ? `<p class="price" title="${esc(core.PRICE_NOTE)}"><b>MRP ${esc(core.mrpText(p))}</b> <span>incl. all taxes</span></p>` : "";
+  return p.price ? `<p class="price" title="${esc(core.PRICE_NOTE)}">${indiaTag(p)}<b>MRP ${esc(core.mrpText(p))}</b> <span>incl. all taxes</span></p>` : "";
 }
 
 function cardHtml(p) {
@@ -622,7 +629,7 @@ function rowHtml(p) {
       <td><button class="thumb" type="button" data-detail aria-label="View details for ${esc(p.cat_nr)}">${p.image ? `<img src="${esc(p.image.thumb || p.image.src)}" alt="" loading="lazy" decoding="async" width="54" height="44"/>` : art(state.artByCategory.get(p.category))}</button></td>
       <td><button class="title-btn code" type="button" data-detail>${esc(p.cat_nr)}</button>${titleHtml(p, "ptitle row")}</td>
       <td>${p.ord_nr ? esc(p.ord_nr) : '<span class="muted">Not printed</span>'}</td>
-      <td class="num">${p.price ? `<b>${esc(core.mrpText(p))}</b>` : '<span class="muted">Ask</span>'}</td>
+      <td class="num">${p.price ? `<b>${esc(core.mrpText(p))}</b>${core.soldInIndia(p) ? `<br/>${indiaTag(p)}` : ""}` : '<span class="muted">Ask</span>'}</td>
       <td class="hide-sm">${core.summarySpecs(p, 2).map((s) => `${esc(s.label)}: <b>${esc(s.value)}</b>`).join("<br/>") || '<span class="muted">See details</span>'}</td>
       <td class="hide-sm">${esc(p.catalogue.title)}<br/><span class="muted">printed p. ${esc(p.printed_page ?? "—")}</span></td>
       <td class="hide-md">${statusHtml(p, { quiet: true })}</td>
@@ -1227,7 +1234,7 @@ function showDetails(id, { focusNav = "", dir = 0, still = false } = {}) {
           <h2 class="pd-code" id="detailCode">${esc(p.cat_nr || "No catalogue number")}</h2>
           ${title ? `<p class="pd-title">${esc(title)}</p>` : ""}
           <p class="pd-meta">${skuHtml(p)}</p>
-          ${p.price ? `<div class="pd-price"><p class="pd-mrp"><b>MRP ${esc(core.mrpText(p))}</b><span>incl. all taxes${p.price.moq != null ? ` · minimum order ${esc(p.price.moq)}` : ""}</span></p>
+          ${p.price ? `<div class="pd-price"><p class="pd-mrp">${indiaTag(p)}<b>MRP ${esc(core.mrpText(p))}</b><span>incl. all taxes${p.price.moq != null ? ` · minimum order ${esc(p.price.moq)}` : ""}</span></p>
             <p class="pd-price-note">${esc(p.price.list)}, page ${esc(p.price.page)}. Prices are subject to change; those ruling on the date of dispatch apply.</p></div>` : ""}
           <div class="pd-status">${statusHtml(p)}</div>
           ${facts.length ? `<dl class="pd-facts">${facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join("")}</dl>` : ""}
@@ -1725,6 +1732,7 @@ function wire() {
       renderFilters();
       $(`[data-filter="group"][value="${CSS.escape(el.value)}"]`, filtersEl)?.focus();
     } else if (el.dataset.filter === "image") f.withImage = el.checked;
+    else if (el.dataset.filter === "india") f.inIndia = el.checked;
     else if (el.dataset.filter === "status") el.checked ? f.statuses.add(el.value) : f.statuses.delete(el.value);
     else if (el.dataset.filter === "notes") f.withNotes = el.checked;
     refresh();
@@ -1755,6 +1763,7 @@ function wire() {
       if (type === "category") { f.categories.delete(value); renderCategories(); }
       else if (type === "group") { state.groups.find((g) => g.name === value)?.categories.forEach((c) => f.categories.delete(c)); renderCategories(); }
       else if (type === "image") f.withImage = false;
+      else if (type === "india") f.inIndia = false;
       else if (type === "status") f.statuses.delete(value);
       else if (type === "notes") f.withNotes = false;
       else if (type.startsWith("facet:")) { const k = type.slice(6); f.facets.get(k)?.delete(value); if (!f.facets.get(k)?.size) f.facets.delete(k); }

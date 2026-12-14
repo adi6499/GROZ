@@ -91,9 +91,11 @@ def test_rupees_in_indian_grouping():
 
 
 def test_product_page_price_line():
-    p = {"price": {"mrp": 4421.0, "moq": 4, "page": 12, "list": "GROZ Industrial Price List 2026"}}
+    p = {"price": {"mrp": 4421.0, "moq": 4, "page": 12, "list": "GROZ Industrial Price List 2026", "market": "India"}}
     html = price_html(p)
     assert "MRP ₹4,421" in html and "minimum order 4" in html and "page 12" in html
+    assert ">India</span>" in html  # sold in India: printed in the GROZ India price list
+    assert ">India</span>" not in price_html({"price": {**p["price"], "market": None}})
     assert price_html({}) == ""
 
 
