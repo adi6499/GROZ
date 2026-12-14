@@ -12,3 +12,10 @@ site/data/catalogue.preview.json
 # The batch_3_fluid preview run (output_preview_fluid/, ~120 MB of pictures): local review only. Once
 # approved, the products are extracted into the main dataset (output_v2) the usual way.
 output_preview_fluid/
+
+# The GROZ Industrial Price List 2026 (revised MRP, Aug 2026): a dealer copy watermarked with the owner's
+# company name and printed "For circulation in INDIA & SAARC Nations". It is read locally for prices and new
+# products (batch_4_pricelist); the PDF itself is not published in this public repository or on the website.
+GROZ_Industrial_Price_List_2026.pdf
+# The batch_4_pricelist preview run: local review only until the owner approves it.
+output_preview_pricelist/

@@ -27,6 +27,9 @@ from collections import Counter
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
+import pymupdf
+
+from ..extractor import price_list
 from ..review import verification
 from .titles import TitleReader, relation
 
@@ -35,8 +38,25 @@ SITE_DATA = os.path.join("site", "data", "catalogue.json")
 # Extracted batches awaiting the owner's approval: (batch file, image folder), shown only in the local
 # preview (site/data/catalogue.preview.json, never deployed). None at the moment: batch_3_fluid (Fluid
 # Handling CC-07 / FUEL CAT 400) was previewed from output_preview_fluid/ and approved on 21 Oct 2026.
-PREVIEW_DATASETS: Tuple[Tuple[str, str], ...] = ()
+PREVIEW_DATASETS: Tuple[Tuple[str, str], ...] = (
+    # batch_4_pricelist (GROZ Industrial Price List 2026), awaiting the owner's OK after the preview (14 Dec 2026)
+    (os.path.join("output_preview_pricelist", "batches", "batch_4_pricelist.json"), "output_preview_pricelist"),
+)
 PREVIEW_SITE_DATA = os.path.join("site", "data", "catalogue.preview.json")
+
+# The price list (14 Dec 2026, owner: show the MRP on the site and in the quote emails). Its prices are attached to
+# every product whose CAT NR. it prints. PRICE_LISTS is what catalogue.json carries; PREVIEW_PRICE_LISTS what the
+# local preview carries until the owner approves it.
+PL_PDF = "GROZ_Industrial_Price_List_2026.pdf"
+PL_PAGES = tuple(range(4, 41))  # the product pages (1-3: cover and introduction; 41-42: contacts and terms)
+PL_TITLE = "GROZ Industrial Price List 2026"
+PL_NOTE = ("MRP in Indian rupees, inclusive of all taxes and duties, from the GROZ Industrial Price List 2026 "
+           "(revised MRP, August 2026; effective from April 2026, for circulation in India and SAARC nations). "
+           "Prices are subject to change; those ruling on the date of dispatch apply.")
+PRICE_LISTS: Tuple[str, ...] = ()
+PREVIEW_PRICE_LISTS: Tuple[str, ...] = (PL_PDF,)
+PRICES = os.path.join("site", "data", "prices.json")       # MRP by product id, read by site/quote.php
+PRICE_REPORT = os.path.join("review", "price_list_2026.csv")  # every price-list row and where it went
 PREVIEW_GLOB = os.path.join("review", "preview_*.csv")
 TITLE_REVIEW = os.path.join("review", "display_titles.csv")
 # Clear WebP copies of the pictures the site shows (tools/build_display_images.py): full/ for product
@@ -79,9 +99,14 @@ CATALOGUES: Dict[str, Dict[str, str]] = {
     "FUEL.pdf": {
         "category": "Fuel & DEF Handling", "brand": "GROZ", "title": "GROZ Fuel Equipment CAT 400",
         "art": "fuel", "blurb": "Fuel pumps, meters, nozzles & filters"},
+    # The price list: the products no catalogue prints (cordless tools, new lights, DEF kits ...). Its PDF is a
+    # dealer copy for India and SAARC nations, so it is not published: no link to it (`public` False).
+    PL_PDF: {
+        "category": "Other", "brand": "GROZ", "title": PL_TITLE,
+        "art": "drill", "blurb": "Products from GROZ's newest price list that no catalogue here prints", "public": False},
 }
 CATALOGUE_ORDER = ("tools_storage.pdf", "GROZ_LIGHTING_GL-10_1.pdf", "Hand_Tool_Catalogue_low_res_with_cover.pdf",
-                   "Precision_Catalogue_CA_03.pdf", "Fluid_Handling_Catalogue_spread.pdf", "FUEL.pdf")
+                   "Precision_Catalogue_CA_03.pdf", "Fluid_Handling_Catalogue_spread.pdf", "FUEL.pdf", PL_PDF)
 
 # Catalogues whose records stay in the dataset but are not shown on the website, with the reason.
 LEFT_OUT: Dict[str, str] = {
@@ -116,6 +141,28 @@ CATEGORY_INFO: Dict[str, Tuple[str, str]] = {
     "Fuel & DEF Handling": ("fuel", "Fuel & DEF pumps, meters, nozzles, filters & hoses"),
     "Air Handling": ("air", "Regulators, filters, lubricators, blow guns, couplers & tyre gauges"),
     "Battery Grease Guns": ("drill", "Battery powered & rechargeable grease guns"),
+    "Cordless Tools": ("drill", "Cordless drill drivers & impact wrenches, batteries & chargers"),
+}
+
+# The price list's printed sections (9 pt headings and orange chapter labels) and the category each is filed under.
+PL_SECTIONS: Dict[str, str] = {
+    "CORDLESS TOOLS": "Cordless Tools",
+    "STRIKING TOOLS": "Striking Tools",
+    "IMPACT & RATCHET WRENCHES": "Impact & Ratchet Wrenches",
+    "TOOL STORAGE & ASSORTMENTS": "Tool Storage",
+    "TORQUE TOOLS": "Torque Tools",
+    "AUTOMOTIVE TOOLS & ACCESSORIES": "Automotive Tools & Accessories",
+    "IMPACT SOCKETS": "Sockets & Accessories",
+    "LED WORKLIGHTS": "LED Worklights", "FLASHLIGHTS": "LED Worklights", "HEADLAMPS": "LED Worklights",
+    "FLOODLIGHTS": "LED Worklights", "LED LIGHT BARS": "LED Worklights",
+    "FLUID HANDLING EQUIPMENT": "Greasing Equipment",
+    "OILING EQUIPMENT": "Oiling Equipment",
+    "HOSE REELS": "Hose Reels",
+    "WASTE OIL HANDLING": "Waste Oil Handling",
+    "FUEL HANDLING EQUIPMENT": "Fuel & DEF Handling", "DEF HANDLING EQUIPMENT": "Fuel & DEF Handling",
+    "SPECIALITY PUMPS": "Fuel & DEF Handling",
+    "DRUM HANDLING": "Drum Handling",
+    "AIR LINE ACCESSORIES": "Air Handling",
 }
 
 # Fluid Handling CC-07: the sections of its contents pages (pages 4-7), by printed page.
@@ -168,6 +215,10 @@ def category_for(r: Dict[str, Any], title: Optional[str]) -> str:
         m = re.match(r"\d+", str(r.get("catalog_page_label") or ""))
         printed = int(m.group()) if m else int(r.get("physical_page_number") or 0) - 2
         cat = next((name for lo, hi, name in HT_SECTIONS if lo <= printed <= hi), cat)
+    elif r["source_pdf"] == PL_PDF:
+        cat = PL_SECTIONS.get((r.get("specifications") or {}).get("catalogue_section"), "Other")
+        if title and re.search(r"battery", title, re.I) and re.search(r"grease gun", title, re.I):
+            cat = "Battery Grease Guns"
     return cat
 
 SPEC_LABELS: Dict[str, str] = {
@@ -183,8 +234,12 @@ SPEC_LABELS: Dict[str, str] = {
     "no_of_drawers": "Number of drawers", "top_options": "Top option", "colour": "Colour",
     "head_weight": "Head weight", "weight": "Weight", "overall_length": "Overall length", "length": "Length",
     "handle_length": "Handle length", "spring_steel_bars": "Spring steel bars",
+    "price_list_heading": "Spare part for (printed heading)",
 }
 SPEC_ORDER = list(SPEC_LABELS)
+# Kept in the record (where it was printed) but not listed as a specification: the price list section decides the
+# product's category.
+HIDDEN_SPECS = {"catalogue_section"}
 
 EVIDENCE_LABELS = {
     "direct_product": "Catalogue image labelled with this product's code",
@@ -309,7 +364,7 @@ def export_record(r: Dict[str, Any], pending: Dict[Tuple[str, int, str, str], st
     specs, under_review = [], []
     for key in sorted(specs_in, key=lambda k: (SPEC_ORDER.index(k) if k in SPEC_ORDER else len(SPEC_ORDER), k)):
         value = specs_in[key]
-        if value is None or value == "":
+        if value is None or value == "" or key in HIDDEN_SPECS:
             continue
         if (r["source_pdf"], r["physical_page_number"], r.get("cat_nr"), key) in pending:
             under_review.append({"key": key, "label": spec_label(key)})
@@ -330,13 +385,16 @@ def export_record(r: Dict[str, Any], pending: Dict[Tuple[str, int, str, str], st
         "heading_relation": relation(r.get("sub_title"), printed_title["text"] if printed_title else None),
         "category": category_for(r, printed_title["text"] if printed_title else None),
         "brand": cat["brand"],
-        "catalogue": {"pdf": r["source_pdf"], "title": cat["title"], "href": f"../{r['source_pdf']}#page={r['physical_page_number']}"},
+        "catalogue": {"pdf": r["source_pdf"], "title": cat["title"],
+                      "href": f"../{r['source_pdf']}#page={r['physical_page_number']}" if cat.get("public", True) else None},
         "page": r["physical_page_number"],
         "printed_page": r.get("catalog_page_label"),
         "dimensions_inch": r.get("dimensions_inch"),
         "dimensions_mm": r.get("dimensions_mm"),
         "box_qty": r.get("box_qty"),
         "specs": specs,
+        # the description lines printed under the product's heading (price list products)
+        **({"features": list(r["features"])} if r.get("features") else {}),
         "under_review": under_review,
         "image": image,
         "image_candidate_unconfirmed": image is None and unresolved,
@@ -382,10 +440,52 @@ def workshop_repeats(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return out
 
 
+def price_list_repeats(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Price-list products that a catalogue on the site also prints (the same CAT NR.): the catalogue's product
+    is shown (with the price list's MRP), the price list's record is not. Also a code the price list prints twice
+    is shown once."""
+    shown = {price_list.code_key(r.get("cat_nr")) for r in records if r["source_pdf"] != PL_PDF and r.get("cat_nr")}
+    out, seen = [], set()
+    for r in records:
+        if r["source_pdf"] != PL_PDF:
+            continue
+        k = price_list.code_key(r.get("cat_nr"))
+        if k in shown or k in seen:
+            out.append(r)
+        seen.add(k)
+    return out
+
+
+def price_list_title(r: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """A price-list product's title, as printed (backend/extractor/price_list.py title_of)."""
+    if not r.get("sub_title"):
+        return None
+    page = r["physical_page_number"]
+    spare_of = (r.get("specifications") or {}).get("price_list_heading")
+    evidence = (f"printed in the product's own row under the SPARES heading of \"{spare_of}\" on page {page} of the {PL_TITLE}"
+                if spare_of else f"the heading printed above the product's row on page {page} of the {PL_TITLE}")
+    return {"text": r["sub_title"], "rule": "price list heading", "pdf_page": page, "evidence": evidence}
+
+
+def read_prices(pdfs: Tuple[str, ...], pdf_root: str = ".") -> Tuple[List[price_list.PriceRow], Dict[str, price_list.PriceRow], Dict[str, Any]]:
+    """(every price-list row, {code: row} of the codes with one price, conflicts) of the given price lists."""
+    rows: List[price_list.PriceRow] = []
+    for pdf in pdfs:
+        with pymupdf.open(os.path.join(pdf_root, pdf)) as doc:
+            rows += price_list.read_price_list(doc, PL_PAGES)
+    index, conflicts = price_list.price_index(rows)
+    return rows, index, conflicts
+
+
+def price_of(row: price_list.PriceRow) -> Dict[str, Any]:
+    return {"mrp": row.mrp, "moq": row.moq, "hsn": row.hsn, "gst": row.gst, "page": row.page, "list": PL_TITLE}
+
+
 def build(dataset_path: str = DATASET, preview_glob: str = PREVIEW_GLOB, pdf_root: str = ".",
-          ledger_path: str = verification.LEDGER, extra: Tuple[Tuple[str, str], ...] = ()) -> Dict[str, Any]:
+          ledger_path: str = verification.LEDGER, extra: Tuple[Tuple[str, str], ...] = (),
+          price_lists: Tuple[str, ...] = PRICE_LISTS) -> Dict[str, Any]:
     """The site data. `extra`: further datasets (path, image folder) shown with output_v2 (the local
-    preview of batches awaiting approval, PREVIEW_DATASETS)."""
+    preview of batches awaiting approval, PREVIEW_DATASETS). `price_lists`: the price lists whose MRP is shown."""
     with open(dataset_path, "rb") as f:
         raw = f.read()
     sources = [(r, "output_v2") for r in json.loads(raw.decode("utf-8"))]
@@ -399,13 +499,16 @@ def build(dataset_path: str = DATASET, preview_glob: str = PREVIEW_GLOB, pdf_roo
     sources = [(r, b) for r, b in sources if id(r) not in dups]
     repeats = {id(r) for r in workshop_repeats([r for r, _ in sources])}
     sources = [(r, b) for r, b in sources if id(r) not in repeats]
+    pl_repeats = {id(r) for r in price_list_repeats([r for r, _ in sources])}
+    sources = [(r, b) for r, b in sources if id(r) not in pl_repeats]
     records = [r for r, _ in sources]
     pending = load_pending_corrections(preview_glob)
     ledger = verification.load_ledger(ledger_path)
     reader = TitleReader(pdf_root)
     try:
         display = display_methods()
-        items = [export_record(r, pending, reader.title_for(r), verification.state_for(ledger, record_id(r), r), base, display)
+        items = [export_record(r, pending, price_list_title(r) if r["source_pdf"] == PL_PDF else reader.title_for(r),
+                               verification.state_for(ledger, record_id(r), r), base, display)
                  for r, base in sources]
     finally:
         reader.close()
@@ -414,6 +517,11 @@ def build(dataset_path: str = DATASET, preview_glob: str = PREVIEW_GLOB, pdf_roo
     duplicates = [k for k, n in ids.items() if n > 1]
     if duplicates:
         raise ValueError(f"Record ids are not unique: {duplicates[:5]}")
+    price_rows, prices, conflicts = read_prices(price_lists, pdf_root) if price_lists else ([], {}, {})
+    for i in items:
+        row = prices.get(price_list.code_key(i["cat_nr"])) if i["cat_nr"] else None
+        if row is not None:
+            i["price"] = price_of(row)
     by_cat = Counter(i["category"] for i in items)
     catalogues = []
     for pdf in CATALOGUE_ORDER:
@@ -421,8 +529,9 @@ def build(dataset_path: str = DATASET, preview_glob: str = PREVIEW_GLOB, pdf_roo
         if pdf in CATALOGUES and n:  # catalogues without products on the site are not listed
             c = CATALOGUES[pdf]
             cats = [name for name in CATEGORY_INFO if any(i["category"] == name and i["catalogue"]["pdf"] == pdf for i in items)]
-            entry = {"pdf": pdf, "href": f"../{pdf}", **c, "records": n}
-            if os.path.isfile(os.path.join(pdf_root, pdf)):  # shown next to links to the whole PDF
+            public = c.get("public", True)
+            entry = {"pdf": pdf, "href": f"../{pdf}" if public else None, **{k: v for k, v in c.items() if k != "public"}, "records": n}
+            if public and os.path.isfile(os.path.join(pdf_root, pdf)):  # shown next to links to the whole PDF
                 entry["size_mb"] = round(os.path.getsize(os.path.join(pdf_root, pdf)) / 1e6, 1)
             if len(cats) > 1:
                 entry["categories"] = cats
@@ -443,6 +552,10 @@ def build(dataset_path: str = DATASET, preview_glob: str = PREVIEW_GLOB, pdf_roo
             "heading_relations": dict(sorted(Counter(i["heading_relation"] for i in items).items())),
             "fuel_duplicates_left_out": len(fuel_dups),
             "workshop_repeats_left_out": len(repeats),
+            "price_list_repeats_left_out": len(pl_repeats),
+            **({"prices": {"list": PL_TITLE, "currency": "INR", "note": PL_NOTE, "rows": len(price_rows),
+                           "codes_priced": len(prices), "codes_with_two_prices": sorted(conflicts),
+                           "products_priced": sum(1 for i in items if i.get("price"))}} if price_lists else {}),
             "catalogues_left_out": {pdf: {"records": n, "why": LEFT_OUT[pdf]} for pdf, n in sorted(left_out.items())},
             **({"preview": {"datasets": [p.replace("\\", "/") for p, _ in extra]}} if extra else {}),
         },
@@ -492,3 +605,50 @@ def write_title_review(data: Dict[str, Any], path: str = TITLE_REVIEW, dataset_p
         w.writerows(rows)
     os.replace(tmp, path)
     return len(rows)
+
+
+def write_prices(data: Dict[str, Any], path: str = PRICES) -> int:
+    """The MRP of every priced product, by product id, for site/quote.php (the quote email shows the price list's
+    MRP, never a price sent by the visitor's browser). Written even when empty, so the email never shows a stale
+    price."""
+    items = {p["id"]: {"mrp": p["price"]["mrp"], "moq": p["price"]["moq"]} for p in data["products"] if p.get("price")}
+    meta = data["meta"].get("prices") or {}
+    out = {"list": meta.get("list"), "currency": meta.get("currency"), "note": meta.get("note"), "items": items}
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, path)
+    return len(items)
+
+
+PRICE_REPORT_COLUMNS = ["page", "cat_nr", "mrp_printed", "moq", "hsn", "gst", "section", "heading", "group",
+                        "on_the_site", "product_ids"]
+
+
+def write_price_report(data: Dict[str, Any], price_lists: Tuple[str, ...], path: str = PRICE_REPORT, pdf_root: str = ".") -> int:
+    """Every row of the price list and where its price went: the site's product(s) with that CAT NR. (a catalogue's
+    product or a product added from the price list), or "not on the site"."""
+    rows, _, conflicts = read_prices(price_lists, pdf_root)
+    by_code: Dict[str, List[Dict[str, Any]]] = {}
+    for p in data["products"]:
+        if p.get("cat_nr"):
+            by_code.setdefault(price_list.code_key(p["cat_nr"]), []).append(p)
+    out = []
+    for r in rows:
+        k = price_list.code_key(r.cat_nr)
+        hits = by_code.get(k, [])
+        where = ("two different prices printed: no price shown" if k in conflicts
+                 else "added from the price list" if any(h["catalogue"]["pdf"] == PL_PDF for h in hits)
+                 else ", ".join(sorted({h["catalogue"]["title"] for h in hits})) if hits else "not on the site")
+        out.append({"page": r.page, "cat_nr": r.cat_nr, "mrp_printed": r.mrp_printed, "moq": r.moq if r.moq is not None else "",
+                    "hsn": r.hsn or "", "gst": r.gst or "", "section": r.section or r.chapter or "", "heading": r.heading or "",
+                    "group": r.group or "", "on_the_site": where, "product_ids": " ".join(h["id"] for h in hits)})
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=PRICE_REPORT_COLUMNS)
+        w.writeheader()
+        w.writerows(out)
+    os.replace(tmp, path)
+    return len(out)

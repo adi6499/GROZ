@@ -54,7 +54,8 @@ GROUP_OF = {
     "Greasing Equipment": "Lubrication", "Oiling Equipment": "Lubrication", "Hose Reels": "Lubrication",
     "Waste Oil Handling": "Lubrication", "Drum Handling": "Lubrication", "Fuel & DEF Handling": "Fuel & DEF",
     "Air Handling": "Air Tools", "LED Worklights": "Lighting", "Striking Tools": "Hand Tools",
-    "Tool Storage": "Mechanic's Tools", "Battery Grease Guns": "Power Tools", "Precision Tools": "Precision Tools",
+    "Tool Storage": "Mechanic's Tools", "Battery Grease Guns": "Power Tools", "Cordless Tools": "Power Tools",
+    "Precision Tools": "Precision Tools",
 }
 # Same theme as the catalogue page: the visitor's choice if any, else the device setting.
 THEME_SCRIPT = ('<script>(function(){var d=document.documentElement,t=null;try{t=JSON.parse(localStorage.getItem("groz.theme"))}catch(e){}'
@@ -75,6 +76,37 @@ def slug(text: str) -> str:
 
 def display_title(p: Dict[str, Any]) -> Optional[str]:
     return p.get("title") or p.get("heading") or None
+
+
+def inr(n: Any) -> str:
+    """Rupees with Indian digit grouping, as core.mjs inr(): 17998 -> "₹17,998", 115356 -> "₹1,15,356"."""
+    if not isinstance(n, (int, float)):
+        return ""
+    whole, paise = int(n), round((n - int(n)) * 100)
+    digits = str(whole)
+    head, tail = digits[:-3], digits[-3:]
+    groups = []
+    while len(head) > 2:
+        groups.insert(0, head[-2:])
+        head = head[:-2]
+    text = ",".join(([head] if head else []) + groups + [tail])
+    return "₹" + text + (f".{paise:02d}" if paise else "")
+
+
+def price_html(p: Dict[str, Any]) -> str:
+    """The MRP printed in the price list (core.mjs / app.mjs show the same), or nothing."""
+    pr = p.get("price")
+    if not pr:
+        return ""
+    moq = f" · minimum order {esc(pr['moq'])}" if pr.get("moq") is not None else ""
+    return (f'<p class="pp-price"><b>MRP {esc(inr(pr["mrp"]))}</b> incl. all taxes{moq}</p>\n'
+            f'      <p class="pp-small">{esc(pr["list"])}, page {esc(pr["page"])}. Prices are subject to change; those ruling '
+            "on the date of dispatch apply.</p>")
+
+
+def features_html(p: Dict[str, Any]) -> str:
+    feats = p.get("features") or []
+    return ('<ul class="pp-features">' + "".join(f"<li>{esc(f)}</li>" for f in feats) + "</ul>") if feats else ""
 
 
 def detail_rows(p: Dict[str, Any]) -> List[List[str]]:
@@ -221,7 +253,9 @@ def product_page(p: Dict[str, Any], proof: Optional[Dict[str, Any]] = None) -> s
     rows = detail_rows(p)
     group = GROUP_OF.get(p["category"])
     printed = p.get("printed_page") or p.get("page")
-    pdf_href = "../" + p["catalogue"]["href"]  # the data's links are relative to site/; these pages are in site/p/
+    # the data's links are relative to site/; these pages are in site/p/. The price list's PDF is not published.
+    pdf_href = "../" + p["catalogue"]["href"] if p["catalogue"].get("href") else None
+    source = p["catalogue"]["title"] if "Price List" in p["catalogue"]["title"] else f"{p['catalogue']['title']} catalogue"
 
     ld: Dict[str, Any] = OrderedDict([("@context", "https://schema.org"), ("@type", "Product"), ("name", name)])
     if image_url:
@@ -241,7 +275,7 @@ def product_page(p: Dict[str, Any], proof: Optional[Dict[str, Any]] = None) -> s
     size = picture_size(img["src"]) if img else None
     dims = f' width="{size[0]}" height="{size[1]}"' if size else ""
     figure = (f'<figure class="pp-pic"><img src="../{esc(img["src"])}" alt="{esc(name)}"{dims}/>'
-              f'<figcaption>Picture from the GROZ catalogue, page {esc(printed)}'
+              f'<figcaption>Picture from the {"GROZ catalogue" if pdf_href else esc(p["catalogue"]["title"])}, page {esc(printed)}'
               f'{" (the picture shared by this family of products)" if img.get("evidence") == "product_family" else ""}.</figcaption></figure>'
               if img else "")
     review = (f'<p class="pp-note"><b>Under review:</b> {esc(", ".join(u["label"] for u in p["under_review"]))}: '
@@ -259,15 +293,17 @@ def product_page(p: Dict[str, Any], proof: Optional[Dict[str, Any]] = None) -> s
       <p class="pp-eyebrow">{esc(p.get('brand') or 'GROZ')} · {esc(p['category'])}</p>
       <h1>{esc(title or p.get('cat_nr') or 'GROZ product')}</h1>
       <p class="pp-codes">{f"CAT NR <b>{esc(p['cat_nr'])}</b>" if p.get('cat_nr') else ""}{" · " if p.get('cat_nr') and p.get('ord_nr') else ""}{f"ORD NR <b>{esc(p['ord_nr'])}</b>" if p.get('ord_nr') else ""}</p>
-      <table class="pp-specs"><caption>As printed in the catalogue</caption>
+      {price_html(p)}
+      {features_html(p)}
+      <table class="pp-specs"><caption>As printed in the {"catalogue" if pdf_href else "price list"}</caption>
 {"".join(f"        <tr><th scope='row'>{esc(label)}</th><td>{esc(value)}</td></tr>{chr(10)}" for label, value in rows)}      </table>
       {review}
-      <p class="pp-actions"><a class="pp-btn" href="../#p-{esc(p['id'])}">Ask for a quote</a>
-        <a class="pp-link" href="{esc(pdf_href)}" target="_blank" rel="noopener">The catalogue PDF, page {esc(printed)}</a></p>
+      <p class="pp-actions"><a class="pp-btn" href="../#p-{esc(p['id'])}">Ask for a quote</a>{f'''
+        <a class="pp-link" href="{esc(pdf_href)}" target="_blank" rel="noopener">The catalogue PDF, page {esc(printed)}</a>''' if pdf_href else ""}</p>
       <p class="pp-small">“Ask for a quote” opens this product in the catalogue: add it to your quote and send it. Buyers from
         Africa, the Gulf and worldwide are welcome; prices in USD, EUR or INR.</p>
-      <p class="pp-small">From the {esc(p['catalogue']['title'])} catalogue. {esc(p.get('status_label') or '')}: these details were
-        read from the printed catalogue automatically; check the catalogue page before ordering.</p>
+      <p class="pp-small">From the {esc(source)}. {esc(p.get('status_label') or '')}: these details were
+        read from the printed {"catalogue automatically; check the catalogue page" if pdf_href else "price list automatically; confirm them with GROZ"} before ordering.</p>
     </div>
   </article>{proof_html(p, proof)}
 </main>

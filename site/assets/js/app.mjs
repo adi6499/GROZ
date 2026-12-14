@@ -438,7 +438,7 @@ function renderCatalogues() {
   $("#catalogueList").innerHTML = list.map((c) => `
     <div class="catalogue-row"><div class="catalogue-info"><div class="pdf-icon">${icon("file")}</div><div><strong>${esc(c.title)}</strong>
       <small>${esc(c.categories ? [...new Set(c.categories.map((x) => core.groupOf(x)?.name || x))].join(", ") : groupLabel(c.category))} · ${plural(c.records, "product")} · ${esc(c.pdf)}${c.size_mb ? ` · ${c.size_mb} MB` : ""}</small></div></div>
-      <div class="row-actions">${FLIPBOOK_PDFS.has(c.pdf) ? `<a class="btn primary" href="flipbook.html?pdf=${encodeURIComponent(c.pdf)}">Interactive Flipbook 📖</a>` : ""}<button class="btn soft" type="button" data-show-cat="${esc((c.categories || [c.category]).join("|"))}">Show products</button><a class="btn outline" href="${esc(c.href)}" target="_blank" rel="noopener">Open catalogue PDF ${icon("external")}<span class="sr-only">(opens in a new tab)</span></a></div></div>`).join("")
+      <div class="row-actions">${FLIPBOOK_PDFS.has(c.pdf) ? `<a class="btn primary" href="flipbook.html?pdf=${encodeURIComponent(c.pdf)}">Interactive Flipbook 📖</a>` : ""}<button class="btn soft" type="button" data-show-cat="${esc((c.categories || [c.category]).join("|"))}">Show products</button>${c.href ? `<a class="btn outline" href="${esc(c.href)}" target="_blank" rel="noopener">Open catalogue PDF ${icon("external")}<span class="sr-only">(opens in a new tab)</span></a>` : ""}</div></div>`).join("")
     + `<div class="catalogue-row pending"><div class="catalogue-info"><div class="pdf-icon">${icon("file")}</div><div><strong>More GROZ catalogues</strong>
       <small>The full GROZ Hand Tool catalogue is not on the site yet. Its products will appear once they have been extracted and reviewed.</small></div></div></div>`;
 }
@@ -594,6 +594,11 @@ function quoteBtnHtml(p) {
   return `<button class="btn ${inQ ? "in-quote" : "primary"}" type="button" data-quote>${inQ ? `${icon("check")} In quote` : "Add to quote"}</button>`;
 }
 
+/** The card's price line: the MRP printed in the price list, or nothing (the card then says no more than before). */
+function priceHtml(p) {
+  return p.price ? `<p class="price" title="${esc(core.PRICE_NOTE)}"><b>MRP ${esc(core.mrpText(p))}</b> <span>incl. all taxes</span></p>` : "";
+}
+
 function cardHtml(p) {
   const saved = state.saved.has(p.id);
   const specs = core.summarySpecs(p, 2);
@@ -606,6 +611,7 @@ function cardHtml(p) {
     ${titleHtml(p)}
     <h3><button class="title-btn" type="button" data-detail>${esc(p.cat_nr || "No catalogue number")}</button></h3>
     <div class="sku">${skuHtml(p)}</div>
+    ${priceHtml(p)}
     <dl class="spec">${specs.length ? specs.map((s) => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join("") : '<div><dt>Specifications</dt><dd class="v-missing">See details</dd></div>'}</dl>
     <div class="product-actions">${quoteBtnHtml(p)}${compareHtml(p)}</div>
   </article>`;
@@ -616,6 +622,7 @@ function rowHtml(p) {
       <td><button class="thumb" type="button" data-detail aria-label="View details for ${esc(p.cat_nr)}">${p.image ? `<img src="${esc(p.image.thumb || p.image.src)}" alt="" loading="lazy" decoding="async" width="54" height="44"/>` : art(state.artByCategory.get(p.category))}</button></td>
       <td><button class="title-btn code" type="button" data-detail>${esc(p.cat_nr)}</button>${titleHtml(p, "ptitle row")}</td>
       <td>${p.ord_nr ? esc(p.ord_nr) : '<span class="muted">Not printed</span>'}</td>
+      <td class="num">${p.price ? `<b>${esc(core.mrpText(p))}</b>` : '<span class="muted">Ask</span>'}</td>
       <td class="hide-sm">${core.summarySpecs(p, 2).map((s) => `${esc(s.label)}: <b>${esc(s.value)}</b>`).join("<br/>") || '<span class="muted">See details</span>'}</td>
       <td class="hide-sm">${esc(p.catalogue.title)}<br/><span class="muted">printed p. ${esc(p.printed_page ?? "—")}</span></td>
       <td class="hide-md">${statusHtml(p, { quiet: true })}</td>
@@ -624,7 +631,7 @@ function rowHtml(p) {
 }
 
 function tableHtml(list) {
-  return `<div class="ptable-wrap" tabindex="0" aria-label="Products table"><table class="ptable"><thead><tr><th scope="col"><span class="sr-only">Image</span></th><th scope="col">Product</th><th scope="col">ORD NR</th>
+  return `<div class="ptable-wrap" tabindex="0" aria-label="Products table"><table class="ptable"><thead><tr><th scope="col"><span class="sr-only">Image</span></th><th scope="col">Product</th><th scope="col">ORD NR</th><th scope="col" class="num" title="${esc(core.PRICE_NOTE)}">MRP (₹)</th>
     <th scope="col" class="hide-sm">Key specifications</th><th scope="col" class="hide-sm">Source</th><th scope="col" class="hide-md">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
     <tbody id="ptableBody">${list.map(rowHtml).join("")}</tbody></table></div>`;
 }
@@ -1220,6 +1227,8 @@ function showDetails(id, { focusNav = "", dir = 0, still = false } = {}) {
           <h2 class="pd-code" id="detailCode">${esc(p.cat_nr || "No catalogue number")}</h2>
           ${title ? `<p class="pd-title">${esc(title)}</p>` : ""}
           <p class="pd-meta">${skuHtml(p)}</p>
+          ${p.price ? `<div class="pd-price"><p class="pd-mrp"><b>MRP ${esc(core.mrpText(p))}</b><span>incl. all taxes${p.price.moq != null ? ` · minimum order ${esc(p.price.moq)}` : ""}</span></p>
+            <p class="pd-price-note">${esc(p.price.list)}, page ${esc(p.price.page)}. Prices are subject to change; those ruling on the date of dispatch apply.</p></div>` : ""}
           <div class="pd-status">${statusHtml(p)}</div>
           ${facts.length ? `<dl class="pd-facts">${facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join("")}</dl>` : ""}
           <div class="pd-actions">
@@ -1230,11 +1239,15 @@ function showDetails(id, { focusNav = "", dir = 0, still = false } = {}) {
               <button class="btn soft" type="button" data-modal-share="${esc(p.id)}" aria-label="Share a link to ${esc(p.cat_nr)}">${icon("share")}Share</button>
             </div>
             ${FLIPBOOK_PDFS.has(p.catalogue?.pdf) ? `<a class="pd-link" href="flipbook.html?pdf=${encodeURIComponent(p.catalogue?.pdf || '')}&page=${p.page || p.catalogue?.page || 1}" target="_blank" rel="noopener">Open in 3D Flipbook (page ${p.page || p.catalogue?.page || 1}) 📖</a>` : ""}
-            <a class="pd-link" href="${esc(p.catalogue.href)}" target="_blank" rel="noopener">View the catalogue PDF${state.pdfSize?.get(p.catalogue.pdf) >= 10 ? ` (${Math.round(state.pdfSize.get(p.catalogue.pdf))} MB)` : ""} ${icon("external")}<span class="sr-only">(opens the PDF in a new tab)</span></a>
+            ${p.catalogue.href ? `<a class="pd-link" href="${esc(p.catalogue.href)}" target="_blank" rel="noopener">View the catalogue PDF${state.pdfSize?.get(p.catalogue.pdf) >= 10 ? ` (${Math.round(state.pdfSize.get(p.catalogue.pdf))} MB)` : ""} ${icon("external")}<span class="sr-only">(opens the PDF in a new tab)</span></a>` : ""}
           </div>
         </div>
       </div>
       ${reviewList}${notes}
+      ${p.features?.length ? `<section class="pd-section" aria-labelledby="pdFeaturesTitle">
+        <h3 id="pdFeaturesTitle">Features</h3>
+        <ul class="pd-features">${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+      </section>` : ""}
       <section class="pd-section" aria-labelledby="pdSpecsTitle">
         <h3 id="pdSpecsTitle">Specifications</h3>
         <dl class="pd-specs">${rows.map((r) => `<div><dt>${esc(r.label)}</dt><dd>${valueCell(r)}</dd></div>`).join("")}</dl>

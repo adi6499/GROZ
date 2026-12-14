@@ -297,3 +297,53 @@ test("videos and field trials: an entry shows only when complete, and only on th
   assert.deepEqual(core.proofFor(other, proof), { videos: [], trials: [] });
   assert.deepEqual(core.proofFor(gun, null), { videos: [], trials: [] });
 });
+
+// Prices (14 Dec 2026): the MRP printed in the GROZ Industrial Price List 2026, in rupees with Indian digit grouping.
+test("rupees are shown with Indian digit grouping, paise only when printed", () => {
+  assert.equal(core.inr(186), "₹186");
+  assert.equal(core.inr(17998), "₹17,998");
+  assert.equal(core.inr(115356), "₹1,15,356");
+  assert.equal(core.inr(12.5), "₹12.50");
+  assert.equal(core.inr(null), "");
+  assert.equal(core.mrpText(A), ""); // no price printed: nothing shown, never a guess
+});
+
+test("the quote shows the price list's MRP per line and a total of the priced lines only", () => {
+  const priced = { ...A, price: { mrp: 4421, moq: 4, hsn: "82057000", gst: "18%", page: 12, list: "GROZ Industrial Price List 2026" } };
+  const byId = new Map([["a", priced], ["b", B]]);
+  const items = [{ id: "a", qty: 3 }, { id: "b", qty: 2 }];
+  const t = core.quoteTotals(items, byId);
+  assert.equal(t.mrp, 13263);
+  assert.equal(t.priced, 1);
+  const text = core.quoteText(items, byId, { name: "N", email: "n@x.com" });
+  assert.match(text, /MRP ₹4,421 each, ₹13,263 for 3 \(incl\. all taxes\)/);
+  assert.match(text, /MRP: not in the price list, ask for a quote/);
+  assert.match(text, /MRP total: ₹13,263 for the 1 priced line/);
+  assert.match(text, /inclusive of all taxes/);
+  const doc = core.quoteHtml(items, byId, { name: "N", email: "n@x.com" });
+  assert.match(doc, /₹13,263/);
+  assert.match(doc, /₹4,421 each/);
+  const csv = core.quoteCsv(items, byId);
+  assert.match(csv.split("\r\n")[1], /"4421","13263"/);
+  // without prices the quote reads as before
+  assert.doesNotMatch(core.quoteText([{ id: "b", qty: 2 }], byId, { name: "N", email: "n@x.com" }), /MRP total|inclusive of all taxes/);
+});
+
+test("sorting by price keeps unpriced products after the priced ones, in catalogue order", () => {
+  const p = (id, mrp) => ({ ...A, id, price: mrp == null ? undefined : { mrp } });
+  const list = [p("x", null), p("y", 500), p("z", 100), p("w", null)];
+  assert.deepEqual(core.sortProducts(list, "price-asc").map((q) => q.id), ["z", "y", "x", "w"]);
+  assert.deepEqual(core.sortProducts(list, "price-desc").map((q) => q.id), ["y", "z", "x", "w"]);
+});
+
+test("details and compare show the MRP and minimum order only when printed", () => {
+  const priced = { ...A, price: { mrp: 4421, moq: 4, hsn: "82057000", page: 12, list: "GROZ Industrial Price List 2026" } };
+  const rows = core.detailRows(priced);
+  assert.ok(rows.some((r) => r.label.startsWith("MRP") && r.text === "₹4,421"));
+  assert.ok(rows.some((r) => r.label === "Minimum order quantity" && r.text === "4"));
+  assert.ok(!core.detailRows(A).some((r) => r.label.startsWith("MRP")));
+  const cmp = core.compareRows([priced, B]);
+  const mrp = cmp.find((r) => r.label.startsWith("MRP"));
+  assert.equal(mrp.cells[0].text, "₹4,421");
+  assert.equal(mrp.cells[1].text, "Ask for a quote");
+});

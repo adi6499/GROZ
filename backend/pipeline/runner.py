@@ -26,12 +26,13 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import pymupdf
 
+from ..extractor import price_list
 from ..extractor.image_extractor import ImageExtractor
 from ..extractor.product_builder import ProductBuilder
 from ..validator.schema import ProductRecord
 from .batches import BATCHES, RESTRICTED_SOURCES, SUPPLEMENTARY_SOURCES, Batch
 
-PIPELINE_VERSION = "3.4.0"  # bump whenever extraction rules change (2.0.0 = recovery 4cf3417; 2.2.0 = decisions A, B, D, F; 2.3.0 = image evidence, decision G; 2.3.1 = clean pictures; 3.0.0 = column reader for Fluid Handling CC-07 / FUEL CAT 400, batch_3_fluid; 3.0.1 = its review fixes; 3.1.0 = worklight front view, decision I; 3.2.0 = Workshop Tools CB-05 hammers, batch_3_striking; 3.3.0 = the rest of CB-05, batch_3_workshop: sets and kits as tiles, side-by-side metric/imperial tables, tall rows, set rows, tidy column names, picture rules 7-8; 3.3.1 = rows of upright pictures as one picture, saw blades and rules; 3.3.2 = last-resort pictures, image_sections rule 10; 3.4.0 = pictures for Fluid Handling CC-07 products the grid rule left without one, grid_pictures.py)
+PIPELINE_VERSION = "4.0.0"  # bump whenever extraction rules change (2.0.0 = recovery 4cf3417; 2.2.0 = decisions A, B, D, F; 2.3.0 = image evidence, decision G; 2.3.1 = clean pictures; 3.0.0 = column reader for Fluid Handling CC-07 / FUEL CAT 400, batch_3_fluid; 3.0.1 = its review fixes; 3.1.0 = worklight front view, decision I; 3.2.0 = Workshop Tools CB-05 hammers, batch_3_striking; 3.3.0 = the rest of CB-05, batch_3_workshop: sets and kits as tiles, side-by-side metric/imperial tables, tall rows, set rows, tidy column names, picture rules 7-8; 3.3.1 = rows of upright pictures as one picture, saw blades and rules; 3.3.2 = last-resort pictures, image_sections rule 10; 3.4.0 = pictures for Fluid Handling CC-07 products the grid rule left without one, grid_pictures.py; 4.0.0 = the GROZ Industrial Price List 2026 reader, price_list.py, batch_4_pricelist)
 LEGACY_OUTPUT_DIR = "output"
 DEFAULT_OUTPUT_DIR = "output_v2"
 
@@ -143,7 +144,8 @@ def run_batch(name: str, out_dir: Optional[str] = None, allow_unapproved: bool =
               require_committed_code: bool = False, log=print) -> List[ProductRecord]:
     batch, out_dir = preflight(name, out_dir, allow_unapproved, require_committed_code)
 
-    builder = ProductBuilder(ImageExtractor(os.path.join(out_dir, "images")))
+    images = ImageExtractor(os.path.join(out_dir, "images"))
+    builder = ProductBuilder(images)
     records: List[ProductRecord] = []
     sources: Dict[str, Dict[str, Any]] = {}
     log(f"[{name}] {batch.description}")
@@ -152,10 +154,15 @@ def run_batch(name: str, out_dir: Optional[str] = None, allow_unapproved: bool =
             pages = list(src.pages) if src.pages else list(range(1, len(doc) + 1))
             sources[src.pdf] = {"sha256": sha256_file(src.pdf), "page_count": len(doc), "pages": pages}
             before = len(records)
-            for pno in pages:
-                for p in builder.process_page(doc[pno - 1], src.pdf, pno):
+            if batch.reader == "price_list":
+                for p in price_list.records(doc, src.pdf, images, pages):
                     p.extraction_batch = name
                     records.append(p)
+            else:
+                for pno in pages:
+                    for p in builder.process_page(doc[pno - 1], src.pdf, pno):
+                        p.extraction_batch = name
+                        records.append(p)
             log(f"  {src.pdf}: {len(pages)} pages -> {len(records) - before} records")
 
     path = batch_path(out_dir, name)

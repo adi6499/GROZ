@@ -22,6 +22,9 @@ class Batch:
     sources: Tuple[Source, ...]
     approved: bool = True  # unapproved batches refuse to run; approval = editing this flag in a commit
     output_dir: Optional[str] = None  # dedicated output folder; None = the main corrected dataset (output_v2)
+    # How the pages are read: "catalogue" (ordering tables, ProductBuilder) or "price_list" (the GROZ
+    # Industrial Price List's one-table layout, backend/extractor/price_list.py).
+    reader: str = "catalogue"
 
 
 BATCHES: Dict[str, Batch] = {
@@ -72,18 +75,36 @@ BATCHES: Dict[str, Batch] = {
         "a preview for your OK?\" - \"well do one and push it once\").",
         (Source("Hand_Tool_Catalogue_low_res_with_cover.pdf", tuple(range(48, 254))),),
     ),
+    "batch_4_pricelist": Batch(
+        "batch_4_pricelist",
+        "GROZ Industrial Price List 2026 (revised MRP, Aug 2026; the owner's file 'GROZ INDUSTRIAL AUG 26 REVISED "
+        "MRP..pdf', kept as GROZ_Industrial_Price_List_2026.pdf, not in git): its product pages, physical pages 4-40, "
+        "one record per priced row (rules 4.0.0, backend/extractor/price_list.py). The website shows only the rows no "
+        "catalogue prints (about 75: cordless tools, dead blow hammers, magnetic tool holders, new lights, DEF kits ...); "
+        "the MRP of every row is shown on the product with that CAT NR. Approved by the project owner on 14 Dec 2026 "
+        "(\"this is revised price lets update our website with this new price list\"; prices: \"Both\" = on the site "
+        "and in the quote emails; the 75 new items: \"Yes, add them\", shown on localhost first). Preview folder "
+        "until the owner's OK.",
+        (Source("GROZ_Industrial_Price_List_2026.pdf", tuple(range(4, 41))),),
+        approved=False,
+        output_dir="output_preview_pricelist",
+        reader="price_list",
+    ),
 }
 
-BATCH_ORDER = ("batch_1", "batch_2", "batch_3_pilot", "batch_3_fluid", "batch_3_striking", "batch_3_workshop")
+BATCH_ORDER = ("batch_1", "batch_2", "batch_3_pilot", "batch_3_fluid", "batch_3_striking", "batch_3_workshop",
+               "batch_4_pricelist")
 
 # Batch 3 catalogues: only the pages listed here may be processed, so no batch definition (or edit of
 # one) can run more of them by accident. Hand Tool: the striking-tools pages 8-47 approved for
 # batch_3_striking on 24 Nov 2026 and the product pages 48-253 approved for batch_3_workshop on 27 Nov
 # 2026 (the pilot pages 53 and 224 are among them); the index pages 254-257 and the covers stay closed.
-# Fluid Handling: every page, approved for batch_3_fluid on 21 Oct 2026.
+# Fluid Handling: every page, approved for batch_3_fluid on 21 Oct 2026. Price list 2026: its product pages
+# 4-40 (batch_4_pricelist, 14 Dec 2026); the cover, contents and terms pages stay closed.
 RESTRICTED_SOURCES: Dict[str, Tuple[int, ...]] = {
     "Hand_Tool_Catalogue_low_res_with_cover.pdf": tuple(range(8, 254)),
     "Fluid_Handling_Catalogue_spread.pdf": tuple(range(1, 373)),
+    "GROZ_Industrial_Price_List_2026.pdf": tuple(range(4, 41)),
 }
 
 # Brochure editions without order numbers. Policy (approved 14 Oct 2026): supplementary sources for

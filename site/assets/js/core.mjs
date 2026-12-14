@@ -40,7 +40,7 @@ export const GROUPS = [
   { name: "Hand Tools", art: "sledge", categories: ["Striking Tools", "Hacksaw Frames & Blades", "Vices & Clamps", "Woodworking Tools",
     "Spanners & Wrenches", "Pliers & Cutters", "Measuring & Marking", "Taps, Dies & Holders", "Specialty Hand Tools"] },
   { name: "Mechanic's Tools", art: "storage", categories: ["Tool Storage", "Sockets & Accessories", "Torque Tools", "Automotive Tools & Accessories"] },
-  { name: "Power Tools", art: "drill", categories: ["Battery Grease Guns"], range: "Cordless impact wrenches, drill drivers & grease guns" },
+  { name: "Power Tools", art: "drill", categories: ["Cordless Tools", "Battery Grease Guns"], range: "Cordless impact wrenches, drill drivers & grease guns" },
   { name: "New & Exciting", art: "spark", categories: [], range: "GROZ's newest products" },
   { name: "Precision Tools", art: "measure", categories: ["Precision Tools"] },
 ];
@@ -177,8 +177,31 @@ export function facetGroups(products) {
     .sort((a, b) => b.products - a.products);
 }
 
+/* Prices (14 Dec 2026): the MRP printed in the GROZ Industrial Price List 2026, in Indian rupees, inclusive of all
+   taxes. A product has `price` only when the price list prints its CAT NR. (backend/site/catalogue_export.py). */
+export const PRICE_NOTE = "MRP in Indian rupees, inclusive of all taxes, from the GROZ Industrial Price List 2026 (revised August 2026). "
+  + "Prices are subject to change; those ruling on the date of dispatch apply.";
+const INR = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
+
+/** "₹17,998" or "₹1,15,356" (Indian digit grouping); paise only when printed (₹12.50). "" without a price. */
+export function inr(n) {
+  if (typeof n !== "number" || !Number.isFinite(n)) return "";
+  return "₹" + (Number.isInteger(n) ? INR.format(n) : new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n));
+}
+
+/** The product's MRP as text, or "" when the price list does not print it. */
+export function mrpText(p) {
+  return p?.price ? inr(p.price.mrp) : "";
+}
+
 export function sortProducts(list, mode) {
   const a = [...list];
+  if (mode === "price-asc" || mode === "price-desc") {
+    // products without a price keep their catalogue order, after the priced ones
+    const dir = mode === "price-asc" ? 1 : -1;
+    return a.map((p, i) => [p, i]).sort(([x, i], [y, j]) => (x.price ? 0 : 1) - (y.price ? 0 : 1)
+      || (x.price && y.price ? dir * (x.price.mrp - y.price.mrp) : 0) || i - j).map(([p]) => p);
+  }
   if (mode === "code") a.sort((x, y) => naturalCompare(x.cat_nr, y.cat_nr));
   else if (mode === "ord") a.sort((x, y) => (x.ord_nr ? 0 : 1) - (y.ord_nr ? 0 : 1) || naturalCompare(x.ord_nr, y.ord_nr));
   else if (mode === "page") a.sort((x, y) => naturalCompare(x.catalogue?.title, y.catalogue?.title) || x.page - y.page);
@@ -221,6 +244,8 @@ export function detailRows(p) {
     ["Size (inch)", p.dimensions_inch],
     ["Size (mm)", p.dimensions_mm],
     ["Box quantity", p.box_qty == null ? null : String(p.box_qty)],
+    ...(p.price ? [["MRP (₹, incl. all taxes)", inr(p.price.mrp)], ["Minimum order quantity", p.price.moq == null ? null : String(p.price.moq)],
+      ["HSN code", p.price.hsn]] : []),
     ...(p.specs || []).map((s) => [s.label, s.value]),
   ].map(([label, value]) => ({ label, ...cell(value) }));
   for (const u of p.under_review || []) rows.push({ label: u.label, state: "review", text: "Under review" });
@@ -234,6 +259,7 @@ export function compareRows(products) {
     ["ORD NR", (p) => p.ord_nr], ["Size (inch)", (p) => p.dimensions_inch], ["Size (mm)", (p) => p.dimensions_mm],
     ["Box quantity", (p) => (p.box_qty == null ? null : String(p.box_qty))],
   ];
+  const priced = products.some((p) => p.price);
   const keys = [];
   const labels = new Map();
   for (const p of products) {
@@ -242,6 +268,7 @@ export function compareRows(products) {
     }
   }
   const rows = core.map(([label, get]) => ({ label, cells: products.map((p) => cell(get(p))) }));
+  if (priced) rows.push({ label: "MRP (₹, incl. all taxes)", cells: products.map((p) => (p.price ? cell(inr(p.price.mrp)) : { state: "missing", text: "Ask for a quote" })) });
   for (const key of keys) {
     rows.push({
       label: labels.get(key),
@@ -281,9 +308,27 @@ export function parseQty(v) {
   return n >= 1 && n <= MAX_QTY ? n : null;
 }
 
-export function quoteTotals(items) {
+/** Lines, units, invalid quantities; with byId also the MRP total of the lines that have a price. */
+export function quoteTotals(items, byId = null) {
   const valid = items.map((i) => parseQty(i.qty)).filter((q) => q != null);
-  return { lines: items.length, units: valid.reduce((a, b) => a + b, 0), invalid: items.length - valid.length };
+  const out = { lines: items.length, units: valid.reduce((a, b) => a + b, 0), invalid: items.length - valid.length };
+  if (byId) {
+    let mrp = 0, priced = 0;
+    for (const it of items) {
+      const p = byId.get(it.id), q = parseQty(it.qty);
+      if (p?.price && q != null) { mrp += p.price.mrp * q; priced += 1; }
+    }
+    out.mrp = Math.round(mrp * 100) / 100;
+    out.priced = priced;
+  }
+  return out;
+}
+
+/** A quote line's MRP: each and for the quantity, or null without a price. */
+export function lineMrp(p, qty) {
+  if (!p?.price) return null;
+  const q = parseQty(qty);
+  return { each: p.price.mrp, amount: q == null ? null : Math.round(p.price.mrp * q * 100) / 100 };
 }
 
 export function validateQuote(items, contact) {
@@ -320,7 +365,7 @@ export function quoteRef(when) {
 }
 
 export function quoteText(items, byId, contact, when = new Date(), { sent = false } = {}) {
-  const t = quoteTotals(items);
+  const t = quoteTotals(items, byId);
   const lines = [
     "GROZ QUOTATION REQUEST",
     sent ? `Sent to ${QUOTE_TO} from this catalogue website, which is not the official GROZ website.`
@@ -341,15 +386,28 @@ export function quoteText(items, byId, contact, when = new Date(), { sent = fals
     const l = productLine(p);
     lines.push(`${n + 1}. ${l.code}  |  ORD NR ${l.ord}  |  Quantity ${parseQty(it.qty) ?? "invalid"}`);
     if (l.heading) lines.push(`   ${l.heading}`);
+    const m = lineMrp(p, it.qty);
+    lines.push(m ? `   MRP ${inr(m.each)} each${m.amount != null ? `, ${inr(m.amount)} for ${parseQty(it.qty)}` : ""} (incl. all taxes)`
+      : "   MRP: not in the price list, ask for a quote");
     lines.push(`   Source: ${l.where}`);
   });
   lines.push("", `Total: ${t.lines} product line${t.lines === 1 ? "" : "s"}, ${t.units} unit${t.units === 1 ? "" : "s"}`);
+  if (t.priced) lines.push(`MRP total: ${inr(t.mrp)} for the ${t.priced === t.lines ? "" : `${t.priced} priced `}line${t.priced === 1 ? "" : "s"} (incl. all taxes)`);
   if (String(contact.notes ?? "").trim()) lines.push("", "NOTES", String(contact.notes).trim());
   lines.push("", "Product data was extracted from GROZ catalogues and has not been verified. Please confirm codes, order numbers and specifications with GROZ.");
+  if (t.priced) lines.push(PRICE_NOTE);
   return lines.join("\n");
 }
 
 const html = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+/** The quote table's MRP cell: the amount for the quantity, and the price each below it. */
+function mrpCell(m) {
+  if (!m) return '<span style="color:#8a5a00">Ask</span>';
+  return m.amount != null
+    ? `<b>${html(inr(m.amount))}</b><div style="color:#6a6a70;font-size:10px">${html(inr(m.each))} each</div>`
+    : html(inr(m.each));
+}
 
 /**
  * The request as a formatted document. Inline styles only, so it looks the same on screen, on paper
@@ -357,7 +415,7 @@ const html = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", 
  * (site.css .qd); the email copy leaves them out, as an email cannot load pictures from this site.
  */
 export function quoteHtml(items, byId, contact, when = new Date(), { screen = true, sent = false } = {}) {
-  const t = quoteTotals(items);
+  const t = quoteTotals(items, byId);
   const val = (k) => String(contact[k] ?? "").trim();
   const label = (s) => `<div style="font-size:9.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#c2410c;margin:0 0 5px">${s}</div>`;
   const muted = "color:#6a6a70";
@@ -379,7 +437,8 @@ export function quoteHtml(items, byId, contact, when = new Date(), { screen = tr
     return `<tr style="break-inside:avoid"><td style="${cell};${muted};width:22px">${n + 1}</td><td style="${cell}">${product}</td>`
       + `<td style="${cell};font-family:Consolas,ui-monospace,monospace;white-space:nowrap">${ord}</td>`
       + `<td class="qd-src" style="${cell};font-size:11px">${src}</td>`
-      + `<td style="${cell};text-align:right;font-weight:700;font-size:13px">${parseQty(it.qty) ?? "—"}</td></tr>`;
+      + `<td style="${cell};text-align:right;font-weight:700;font-size:13px">${parseQty(it.qty) ?? "—"}</td>`
+      + `<td style="${cell};text-align:right;white-space:nowrap;font-size:11.5px">${mrpCell(lineMrp(p, it.qty))}</td></tr>`;
   }).join("");
   const who = ["company", "email", "phone"].map((k) => val(k)).filter(Boolean).map((v) => `<div>${html(v)}</div>`).join("");
   const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
@@ -396,10 +455,11 @@ export function quoteHtml(items, byId, contact, when = new Date(), { screen = tr
 <td style="vertical-align:top;padding:0 0 16px">${place ? `${label("Delivery")}<div style="margin-bottom:10px">${html(place)}</div>` : ""}${label("Summary")}<div>${plural(t.lines, "product line")} · ${plural(t.units, "unit")}</div>${money ? `<div>Prices in ${html(money)}</div>` : ""}</td>
 </tr></table>
 <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
-<thead><tr><th style="${head}">#</th><th style="${head}">Product</th><th style="${head}">ORD NR</th><th class="qd-src" style="${head}">Catalogue</th><th style="${head};text-align:right">Qty</th></tr></thead>
+<thead><tr><th style="${head}">#</th><th style="${head}">Product</th><th style="${head}">ORD NR</th><th class="qd-src" style="${head}">Catalogue</th><th style="${head};text-align:right">Qty</th><th style="${head};text-align:right">MRP (₹)</th></tr></thead>
 <tbody>${rows}</tbody>
-<tfoot><tr><td colspan="4" style="padding:10px 8px;text-align:right;font-weight:700">Total units</td><td style="padding:10px 8px;text-align:right;font-weight:800;font-size:14px">${t.units}</td></tr></tfoot>
+<tfoot><tr><td colspan="4" style="padding:10px 8px;text-align:right;font-weight:700">Total units${t.priced ? ` · MRP total${t.priced === t.lines ? "" : ` (${t.priced} priced line${t.priced === 1 ? "" : "s"})`}` : ""}</td><td style="padding:10px 8px;text-align:right;font-weight:800;font-size:14px">${t.units}</td><td style="padding:10px 8px;text-align:right;font-weight:800;font-size:13px;white-space:nowrap">${t.priced ? html(inr(t.mrp)) : "—"}</td></tr></tfoot>
 </table>
+${t.priced ? `<div style="margin-top:8px;font-size:10.5px;${muted}">${html(PRICE_NOTE)}</div>` : ""}
 ${val("notes") ? `<div style="margin-top:16px;padding:10px 12px;border-left:3px solid #f4511e;background:#fff6f2;border-radius:0 8px 8px 0">${label("Notes")}<div style="white-space:pre-wrap">${html(val("notes"))}</div></div>` : ""}
 <div style="margin-top:20px;padding-top:10px;border-top:1px solid #e7e7ea;font-size:10.5px;${muted}">${sent ? `<b style="color:#1d1d1f">Sent</b> to ${QUOTE_TO} from this catalogue website, which is not the official GROZ website.`
     : '<b style="color:#1d1d1f">Not sent.</b> Prepared on this catalogue website, which is not the official GROZ website; please send it to your GROZ sales contact yourself.'}
@@ -430,11 +490,12 @@ function csvCell(v) {
 }
 
 export function quoteCsv(items, byId) {
-  const rows = [["Line", "CAT NR", "ORD NR", "Quantity", "Printed title", "Catalogue", "Printed page", "PDF page"]];
+  const rows = [["Line", "CAT NR", "ORD NR", "Quantity", "MRP each (INR, incl. taxes)", "MRP amount (INR)", "Printed title", "Catalogue", "Printed page", "PDF page"]];
   items.forEach((it, n) => {
     const p = byId.get(it.id);
     if (!p) return;
-    rows.push([n + 1, p.cat_nr ?? "", p.ord_nr ?? "", parseQty(it.qty) ?? "", displayTitle(p) ?? "", p.catalogue?.title ?? "", p.printed_page ?? "", p.page]);
+    const m = lineMrp(p, it.qty);
+    rows.push([n + 1, p.cat_nr ?? "", p.ord_nr ?? "", parseQty(it.qty) ?? "", m ? m.each : "", m?.amount ?? "", displayTitle(p) ?? "", p.catalogue?.title ?? "", p.printed_page ?? "", p.page]);
   });
   return rows.map((r) => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
 }

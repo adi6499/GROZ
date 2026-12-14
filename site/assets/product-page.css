@@ -61,3 +61,7 @@ h1{margin:6px 0 6px;font-size:28px;line-height:1.15;letter-spacing:-.01em}
 .pp-trial span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--link)}
 .pp-trial p{margin:6px 0 10px;font-size:15px;line-height:1.55}.pp-trial footer{font-size:12px;color:var(--muted)}.pp-trial footer b{color:var(--ink)}
 @media (max-width:700px){.pp-extra{padding:18px;border-radius:20px}}
+/* Prices (14 Dec 2026): the MRP from the GROZ Industrial Price List 2026 */
+.pp-price{margin:-8px 0 4px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.pp-price b{color:var(--ink);font-size:22px;font-weight:750;letter-spacing:-.02em;margin-right:6px}
+.pp-features{margin:12px 0 18px;padding-left:20px;font-size:14px;line-height:1.55}
