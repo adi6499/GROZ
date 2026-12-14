@@ -83,11 +83,11 @@ BATCHES: Dict[str, Batch] = {
         "catalogue prints (about 75: cordless tools, dead blow hammers, magnetic tool holders, new lights, DEF kits ...); "
         "the MRP of every row is shown on the product with that CAT NR. Approved by the project owner on 14 Dec 2026 "
         "(\"this is revised price lets update our website with this new price list\"; prices: \"Both\" = on the site "
-        "and in the quote emails; the 75 new items: \"Yes, add them\", shown on localhost first). Preview folder "
-        "until the owner's OK.",
+        "and in the quote emails; the 75 new items: \"Yes, add them\", shown on localhost first). The localhost "
+        "preview (output_preview_pricelist/) was approved for the website the same day (\"YES PUT IT LIVE\"), with "
+        "the India tag (\"put India tag if it's there in India\").",
         (Source("GROZ_Industrial_Price_List_2026.pdf", tuple(range(4, 41))),),
         approved=True,
-        output_dir="output_preview_pricelist",
         reader="price_list",
     ),
 }

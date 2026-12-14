@@ -37,16 +37,15 @@ DATASET = os.path.join("output_v2", "extracted_products.json")
 SITE_DATA = os.path.join("site", "data", "catalogue.json")
 # Extracted batches awaiting the owner's approval: (batch file, image folder), shown only in the local
 # preview (site/data/catalogue.preview.json, never deployed). None at the moment: batch_3_fluid (Fluid
-# Handling CC-07 / FUEL CAT 400) was previewed from output_preview_fluid/ and approved on 21 Oct 2026.
-PREVIEW_DATASETS: Tuple[Tuple[str, str], ...] = (
-    # batch_4_pricelist (GROZ Industrial Price List 2026), awaiting the owner's OK after the preview (14 Dec 2026)
-    (os.path.join("output_preview_pricelist", "batches", "batch_4_pricelist.json"), "output_preview_pricelist"),
-)
+# Handling CC-07 / FUEL CAT 400) was previewed from output_preview_fluid/ and approved on 21 Oct 2026;
+# batch_4_pricelist (GROZ Industrial Price List 2026) from output_preview_pricelist/, approved on 14 Dec 2026.
+PREVIEW_DATASETS: Tuple[Tuple[str, str], ...] = ()
 PREVIEW_SITE_DATA = os.path.join("site", "data", "catalogue.preview.json")
 
 # The price list (14 Dec 2026, owner: show the MRP on the site and in the quote emails). Its prices are attached to
-# every product whose CAT NR. it prints. PRICE_LISTS is what catalogue.json carries; PREVIEW_PRICE_LISTS what the
-# local preview carries until the owner approves it.
+# every product whose CAT NR. it prints. PRICE_LISTS is what catalogue.json carries (approved 14 Dec 2026: "YES PUT IT
+# LIVE"); PREVIEW_PRICE_LISTS what the local preview carries. The PDF is not in git: the site data is built on the
+# PC that has it, and the build stops (rather than dropping every price) when it is missing.
 PL_PDF = "GROZ_Industrial_Price_List_2026.pdf"
 PL_PAGES = tuple(range(4, 41))  # the product pages (1-3: cover and introduction; 41-42: contacts and terms)
 PL_TITLE = "GROZ Industrial Price List 2026"
@@ -56,7 +55,7 @@ PL_MARKET = "India"
 PL_NOTE = ("MRP in Indian rupees, inclusive of all taxes and duties, from the GROZ Industrial Price List 2026 "
            "(revised MRP, August 2026; effective from April 2026, for circulation in India and SAARC nations). "
            "Prices are subject to change; those ruling on the date of dispatch apply.")
-PRICE_LISTS: Tuple[str, ...] = ()
+PRICE_LISTS: Tuple[str, ...] = (PL_PDF,)
 PREVIEW_PRICE_LISTS: Tuple[str, ...] = (PL_PDF,)
 PRICES = os.path.join("site", "data", "prices.json")       # MRP by product id, read by site/quote.php
 PRICE_REPORT = os.path.join("review", "price_list_2026.csv")  # every price-list row and where it went
