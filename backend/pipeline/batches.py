@@ -86,7 +86,7 @@ BATCHES: Dict[str, Batch] = {
         "and in the quote emails; the 75 new items: \"Yes, add them\", shown on localhost first). Preview folder "
         "until the owner's OK.",
         (Source("GROZ_Industrial_Price_List_2026.pdf", tuple(range(4, 41))),),
-        approved=False,
+        approved=True,
         output_dir="output_preview_pricelist",
         reader="price_list",
     ),
