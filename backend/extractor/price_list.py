@@ -158,6 +158,7 @@ class State:
     last_product_heading: Optional[str] = None
     heading_features: List[str] = field(default_factory=list)
     group_features: List[str] = field(default_factory=list)
+    ungrouped_rows: bool = False  # the current heading printed rows directly under it (no group)
 
 
 def _join_features(rows: List[str]) -> List[str]:
@@ -226,6 +227,7 @@ def read_page(page: pymupdf.Page, pno: int, state: State) -> List[PriceRow]:
                 state.section = clean(" ".join(s.text for s in section))
             state.heading, state.group, state.heading_new = None, None, False
             state.heading_features, state.group_features = [], []
+            state.ungrouped_rows = False
             feature_target = None
             starts.append((i, "section"))
             continue
@@ -237,11 +239,19 @@ def read_page(page: pymupdf.Page, pno: int, state: State) -> List[PriceRow]:
             state.heading, state.group = text, None
             state.heading_new = any(s.text.strip().upper() == "NEW!" for s in ln.spans)
             state.heading_features, state.group_features = [], []
+            state.ungrouped_rows = False
             feature_target = "heading"
             starts.append((i, "heading"))
             continue
         if group:
             flush_features()
+            if not starts and state.ungrouped_rows:
+                # A group printed first on the page, after a heading whose block on the previous page listed its
+                # rows directly (no group), starts a block of its own: the heading's box closed on that page. It
+                # takes no heading or features from there ("WITH WHEELS" on p26 after ROTARY BARREL PUMP on p25).
+                state.heading, state.heading_new, state.heading_features = None, False, []
+                state.last_product_heading = None
+                state.ungrouped_rows = False
             state.group = clean(" ".join(s.text for s in group))
             state.group_features = []
             feature_target = "group"
@@ -253,6 +263,8 @@ def read_page(page: pymupdf.Page, pno: int, state: State) -> List[PriceRow]:
             row_lines.append((i, ln))
             starts.append((i, "row"))
             rows.append(_row(ln, cols, pno, state))
+            if state.group is None and state.heading not in (None, SPARES):
+                state.ungrouped_rows = True
             continue
         if feature_target and not rows_since(starts):
             t = ln.text(-1, cols.hsn_x)
@@ -321,11 +333,12 @@ def _row(ln: Line, cols: Columns, pno: int, state: State) -> PriceRow:
 def _pictures(page: pymupdf.Page) -> List[Tuple[int, pymupdf.Rect]]:
     """The pictures of the picture column: starting left of the CAT NR. column (a long thin tool, such as a
     magnetic tool holder bar, may reach into the description column). A picture drawn inside a bigger one (an
-    inset) is part of it."""
+    inset) is part of it. Inline images (xref 0, such as the grey panel behind the fuel meter on page 35) are not
+    pictures that can be saved: the picture drawn on them is taken instead."""
     found = []
     for info in page.get_image_info(xrefs=True):
         r = pymupdf.Rect(info["bbox"])
-        if r.x0 >= 130 or r.x1 > 300 or max(r.width, r.height) < 30 or r.get_area() < 400 or r.y0 > FOOTER_Y:
+        if not info["xref"] or r.x0 >= 130 or r.x1 > 300 or max(r.width, r.height) < 30 or r.get_area() < 400 or r.y0 > FOOTER_Y:
             continue
         found.append((info["xref"], r))
     found.sort(key=lambda t: -t[1].get_area())
@@ -354,7 +367,9 @@ def _assign_pictures(page: pymupdf.Page, rows: List[PriceRow], pno: int) -> None
             continue
         inside = beside(row.band)
         block = row.group or row.heading or row.section or "the table"
-        if not inside and row.group and not re.search(r"REPLACEMENT|SPARE", row.group, re.I):
+        # (Not for a block that runs on from the previous page: it keeps its own picture from there, see
+        # read_price_list; the heading's picture on this page belongs to another group, e.g. the drum kits on p38.)
+        if not inside and row.group and not row.continued and not re.search(r"REPLACEMENT|SPARE", row.group, re.I):
             whole = beside(row.heading_band)
             if len(whole) == 1:
                 xref, r = whole[0]

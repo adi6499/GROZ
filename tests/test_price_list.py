@@ -140,3 +140,21 @@ def test_thin_pictures_are_kept(tmp_path):
         recs = pl.records(doc, PL_PDF, ImageExtractor(str(tmp_path)), [9])
     pictured = {r.cat_nr: len(r.images) for r in recs if r.cat_nr.startswith("MTH/")}
     assert pictured and all(pictured.values()), pictured
+
+
+@needs_pdf
+def test_blocks_that_run_on_keep_their_own_picture_and_heading(rows):
+    """A block that runs on to the next page keeps the picture printed beside it (the tote kits on p38 are not
+    given the drum kits' picture, the 1" sockets on p14 not the deep sockets'); a group that opens a page after a
+    heading's closed box takes nothing from that heading (the wheeled pumps on p26 are not rotary barrel pumps);
+    the picture drawn on an inline panel is the one taken (the fuel meter on p35)."""
+    by = {r.cat_nr: r for r in rows}
+    for code in ("KIT/IBC/DEF/4/EU/D", "KIT/IBC/DEF/5/EU/D"):
+        assert by[code].picture["page"] == 37
+        assert by[code].picture["rect"] == by["KIT/IBC/DEF/1/EU"].picture["rect"]
+    assert by["KIT/DRM/DEF/1/EU"].picture["page"] == 38
+    assert by["ISKT/H/0-1/65"].picture["rect"] == by["ISKT/H/0-1/19"].picture["rect"]
+    for code in ("V12W", "V16W", "V30W"):
+        assert (by[code].heading, by[code].group, by[code].features) == (None, "WITH WHEELS", [])
+    assert by["V25/3R/SPL/F"].heading == "ROTARY BARREL PUMP"
+    assert by["FM/OV-10/BSP"].picture["xref"] != 0
