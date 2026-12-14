@@ -239,7 +239,8 @@ def describe(p: Dict[str, Any], title: Optional[str]) -> str:
     text = ", ".join(x for x in parts if x) + "."
     if facts:
         text += " " + "; ".join(facts) + "."
-    text += f" From the {p['catalogue']['title']} catalogue, page {p.get('printed_page') or p.get('page')}."
+    source = p["catalogue"]["title"] if "Price List" in p["catalogue"]["title"] else f"{p['catalogue']['title']} catalogue"
+    text += f" From the {source}, page {p.get('printed_page') or p.get('page')}."
     return text if len(text) <= 300 else text[:297].rstrip() + "…"
 
 

@@ -1316,14 +1316,14 @@ function quoteItemsHtml() {
       <button class="q-thumb" type="button" data-quote-view="${esc(id)}" aria-label="View details for ${esc(p.cat_nr)}" tabindex="-1">${p.image ? `<img src="${esc(p.image.thumb || p.image.src)}" alt="" width="56" height="56" decoding="async"/>` : art(state.artByCategory.get(p.category))}</button>
       <div class="q-info"><button class="q-code" type="button" data-quote-view="${esc(id)}">${esc(p.cat_nr)}</button>
         <div class="q-title">${esc(core.displayTitle(p) || p.category)}</div>
-        <div class="q-meta">ORD NR ${p.ord_nr ? `<b>${esc(p.ord_nr)}</b>` : '<span class="v-missing">not printed</span>'} · ${esc(p.category)}</div></div>
+        <div class="q-meta">ORD NR ${p.ord_nr ? `<b>${esc(p.ord_nr)}</b>` : '<span class="v-missing">not printed</span>'} · ${esc(p.category)}${p.price ? ` · <b class="q-mrp">MRP ${esc(core.mrpText(p))}</b> each` : ""}</div></div>
       <div class="q-qty"><div class="stepper"><button class="step" type="button" data-step="-1" data-step-id="${esc(id)}" aria-label="Decrease quantity for ${esc(p.cat_nr)}">${icon("minus")}</button><input class="qty" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${esc(qty)}" data-qty="${esc(id)}" aria-label="Quantity for ${esc(p.cat_nr)}" aria-describedby="qtyerr-${esc(id)}"/><button class="step" type="button" data-step="1" data-step-id="${esc(id)}" aria-label="Increase quantity for ${esc(p.cat_nr)}">${icon("plus")}</button></div><div class="err" id="qtyerr-${esc(id)}"></div></div>
       <button class="q-remove" type="button" data-quote-remove="${esc(id)}" aria-label="Remove ${esc(p.cat_nr)} from quote" title="Remove">${icon("x")}</button></li>`; }).join("")}</ul>`;
 }
 
 function totalsHtml(items = quoteItems()) {
-  const t = core.quoteTotals(items);
-  return `<span><b>${t.lines}</b> ${t.lines === 1 ? "product" : "products"}</span><span><b>${t.units}</b> ${t.units === 1 ? "unit" : "units"}</span>${t.invalid ? `<span class="v-review">${t.invalid} quantit${t.invalid > 1 ? "ies need" : "y needs"} fixing</span>` : ""}`;
+  const t = core.quoteTotals(items, state.byId);
+  return `<span><b>${t.lines}</b> ${t.lines === 1 ? "product" : "products"}</span><span><b>${t.units}</b> ${t.units === 1 ? "unit" : "units"}</span>${t.priced ? `<span title="${esc(core.PRICE_NOTE)}">MRP <b>${esc(core.inr(t.mrp))}</b>${t.priced < t.lines ? ` (${t.priced} of ${t.lines} priced)` : ""}</span>` : ""}${t.invalid ? `<span class="v-review">${t.invalid} quantit${t.invalid > 1 ? "ies need" : "y needs"} fixing</span>` : ""}`;
 }
 
 /** The drawer's three steps: products chosen, contact details given, ready to prepare. */
