@@ -116,3 +116,17 @@ def test_prices_file_has_only_printed_prices(tmp_path):
     out = json.loads(path.read_text(encoding="utf-8"))
     assert out["items"] == {"a": {"mrp": 4421.0, "moq": 4}}
     assert out["currency"] == "INR"
+
+
+@needs_pdf
+def test_no_invisible_characters_and_no_order_number_explained(tmp_path):
+    """The PDF's fonts map some list markers to control characters (U+0007 on page 37): they are dropped. The price
+    list prints no ORD NR., and every record says so instead of leaving the gap unexplained."""
+    import re
+    from backend.extractor.image_extractor import ImageExtractor
+    with pymupdf.open(PL_PDF) as doc:
+        rows = pl.read_price_list(doc, [37])
+        assert all(not re.search(r"[\x00-\x08\x0b-\x1f]", r.row_text + r.description) for r in rows)
+        assert any("2. Electric DEF Pump" in r.description for r in rows)
+        recs = pl.records(doc, PL_PDF, ImageExtractor(str(tmp_path)), [37])
+    assert recs and all(r.ord_nr is None and [n.field_name for n in r.editorial_notes] == ["ord_nr"] for r in recs)

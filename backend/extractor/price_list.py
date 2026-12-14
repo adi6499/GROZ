@@ -22,7 +22,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import pymupdf
 
-from ..validator.schema import BoundingBox, ProductRecord
+from ..validator.schema import BoundingBox, EditorialReviewNote, ProductRecord
 
 MONEY = re.compile(r"^\d{1,3}(?:,\d{2,3})*\.\d{2}$|^\d+\.\d{2}$")
 HSN = re.compile(r"^\d{8}$")
@@ -81,8 +81,14 @@ class PriceRow:
     continued: bool = False           # the row's heading or group block began on an earlier page
 
 
+CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
+
+
 def clean(s: str) -> str:
-    s = s.replace("\t", " ").replace(" ", " ")
+    """Whitespace collapsed; invisible control characters dropped (the PDF's fonts map some list markers to them,
+    e.g. U+0007 before "Electric DEF Pump" on page 37: nothing printed is lost)."""
+    s = CONTROL.sub("", s.replace("\t", " "))
+    s = s.replace(" ", " ")
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -477,6 +483,12 @@ def records(doc: pymupdf.Document, pdf: str, extractor, pages: Optional[Sequence
             confidence=0.9 if complete else 0.6,
             verification_status="unverified" if complete else "needs_review",
             images=images,
+            editorial_notes=[EditorialReviewNote(
+                field_name="ord_nr", published_value="[Not printed]",
+                suspected_issue="The price list prints no ORD NR. (order number) column: the product is identified by its CAT NR.",
+                suggested_correction=None,
+                source_page_reference=f"{pdf} Physical Page {row.page}, price list row {row.cat_nr}",
+                review_status="pending_review")],
             raw_text_snippet=" / ".join(x for x in (row.chapter, row.section, row.heading, row.group) if x) or None,
             source_row_text=row.row_text,
         ))
