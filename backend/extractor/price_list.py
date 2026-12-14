@@ -460,7 +460,9 @@ def records(doc: pymupdf.Document, pdf: str, extractor, pages: Optional[Sequence
             pic_page = row.picture["page"]
             key = (pic_page, row.picture["rect"])
             if key not in saved:
-                cands = extractor.extract_page_product_images(doc[pic_page - 1], pdf, pic_page, min_side=15, min_area=225,
+                # _pictures() already chose this picture (longest side >= 30 pt, area >= 400 pt2); the low min_side
+                # keeps thin pictures such as the magnetic tool holder bars on page 9 (94 x 12 pt).
+                cands = extractor.extract_page_product_images(doc[pic_page - 1], pdf, pic_page, min_side=5, min_area=225,
                                                               only=[row.picture["rect"]])
                 saved[key] = cands[0] if cands else None
             if saved[key] is not None:

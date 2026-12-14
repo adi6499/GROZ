@@ -130,3 +130,13 @@ def test_no_invisible_characters_and_no_order_number_explained(tmp_path):
         assert any("2. Electric DEF Pump" in r.description for r in rows)
         recs = pl.records(doc, PL_PDF, ImageExtractor(str(tmp_path)), [37])
     assert recs and all(r.ord_nr is None and [n.field_name for n in r.editorial_notes] == ["ord_nr"] for r in recs)
+
+
+@needs_pdf
+def test_thin_pictures_are_kept(tmp_path):
+    """The magnetic tool holders on page 9 are pictured as thin bars (94 x 12 pt and 180 x 10 pt)."""
+    from backend.extractor.image_extractor import ImageExtractor
+    with pymupdf.open(PL_PDF) as doc:
+        recs = pl.records(doc, PL_PDF, ImageExtractor(str(tmp_path)), [9])
+    pictured = {r.cat_nr: len(r.images) for r in recs if r.cat_nr.startswith("MTH/")}
+    assert pictured and all(pictured.values()), pictured
