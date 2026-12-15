@@ -11,6 +11,7 @@ All numbers in this file are computed from the JSON records and the source PDFs 
 | batch_3_fluid | Fluid Handling CC-07 (all 372 pages: lubrication, fuel & DEF, air handling) and FUEL CAT 400 (32 pages), read with the column reader of rules 3.0.x. Approved by the project owner on 21 Oct 2026 ("Extract all, preview"); the preview (output_preview_fluid/) was approved for the website the same day ("approve the preview and make it live"), so the batch is now part of the main dataset. | 2024 | f22393c1 | 2026-11-30T09:23:44+00:00 |
 | batch_3_striking | Workshop Tools CB-05 (the Hand Tool catalogue), its striking-tools pages with hammers, axes, mauls and mallets: physical pages 8-47 (printed 9-45; the chapter divider and introduction pages print no ordering table). Read with the column reader of rules 3.2.0. Approved by the project owner on 24 Nov 2026 to replace the Estwing hammers on the website ("replace the 131 Estwing hammers with GROZ hammers from CI 37"; "Yes, that's CI 37"; "do all things first and then push the codes one go"). | 183 | 36f9d12 | 2026-11-27T09:48:10+00:00 |
 | batch_3_workshop | Workshop Tools CB-05 (the Hand Tool catalogue), the rest of its product pages after the hammers: physical pages 48-253 (printed 46-251): punches, chisels and bars, hacksaws, vices and clamps, woodworking tools, automotive tools, sockets, impact and ratchet wrenches, torque tools, tool storage, spanners and wrenches, pliers and cutters, measuring and marking, taps and dies, specialty hand tools. The numerical index (pages 254-257) is a checklist, not product pages. Read with rules 3.3.0. Approved by the project owner on 27 Nov 2026 to add GROZ's missing hand and mechanic's tools to the website, as Mitul's groz.tools plan asked ("Shall I start on the Workshop Tools CB-05 pages next ... as a preview for your OK?" - "well do one and push it once"). | 1663 | 2074738d | 2026-11-27T12:22:12+00:00 |
+| batch_4_pricelist | GROZ Industrial Price List 2026 (revised MRP, Aug 2026; the owner's file 'GROZ INDUSTRIAL AUG 26 REVISED MRP..pdf', kept as GROZ_Industrial_Price_List_2026.pdf, not in git): its product pages, physical pages 4-40, one record per priced row (rules 4.0.0, backend/extractor/price_list.py). The website shows only the rows no catalogue prints (about 75: cordless tools, dead blow hammers, magnetic tool holders, new lights, DEF kits ...); the MRP of every row is shown on the product with that CAT NR. Approved by the project owner on 14 Dec 2026 ("this is revised price lets update our website with this new price list"; prices: "Both" = on the site and in the quote emails; the 75 new items: "Yes, add them", shown on localhost first). The localhost preview (output_preview_pricelist/) was approved for the website the same day ("YES PUT IT LIVE"), with the India tag ("put India tag if it's there in India"). | 390 | efa354a5 | 2026-12-15T04:33:22+00:00 |
 
 ## Records
 
@@ -19,16 +20,17 @@ All numbers in this file are computed from the JSON records and the source PDFs 
 | Estwing_Hammer_E-03_Interactive_1.pdf | 131 |
 | FUEL.pdf | 83 |
 | Fluid_Handling_Catalogue_spread.pdf | 1941 |
+| GROZ_Industrial_Price_List_2026.pdf | 390 |
 | GROZ_LIGHTING_GL-10_1.pdf | 68 |
 | Hand_Tool_Catalogue_low_res_with_cover.pdf | 1846 |
 | Precision_Catalogue_CA_03.pdf | 660 |
 | tools_storage.pdf | 82 |
-| **Total** | **4811** |
+| **Total** | **5201** |
 
-- Verification status: 4800 unverified, 11 needs_review, **0 verified** (automatic verification is impossible by design).
-- ORD NR: 4800 records carry one, 4663 unique; 11 records have none; 134 ORD values are printed more than once.
-- Box quantity present on 4071 records; dimensions on 580; printed column-group label (variant_label) on 1232.
-- Records without ORD NR: LED/616/US (GROZ_LIGHTING_GL-10_1.pd p12); LED/616/EU (GROZ_LIGHTING_GL-10_1.pd p12); EPAX-336F (Estwing_Hammer_E-03_Inte p15); HRE/AW/10M/3-8/B (Fluid_Handling_Catalogue p204); HRE/AW/10M/3-8/N (Fluid_Handling_Catalogue p204); HRE/AW/15M/3-8/B (Fluid_Handling_Catalogue p204); HRE/AW/15M/3-8/N (Fluid_Handling_Catalogue p204); HRE/AW/10M/1-2/B (Fluid_Handling_Catalogue p204); HRE/AW/10M/1-2/N (Fluid_Handling_Catalogue p204); HRE/AW/15M/1-2/B (Fluid_Handling_Catalogue p204); HRE/AW/15M/1-2/N (Fluid_Handling_Catalogue p204)
+- Verification status: 5189 unverified, 12 needs_review, **0 verified** (automatic verification is impossible by design).
+- ORD NR: 4800 records carry one, 4663 unique; 401 records have none; 134 ORD values are printed more than once.
+- Box quantity present on 4071 records; dimensions on 580; printed column-group label (variant_label) on 1238.
+- Records without ORD NR: LED/616/US (GROZ_LIGHTING_GL-10_1.pd p12); LED/616/EU (GROZ_LIGHTING_GL-10_1.pd p12); EPAX-336F (Estwing_Hammer_E-03_Inte p15); HRE/AW/10M/3-8/B (Fluid_Handling_Catalogue p204); HRE/AW/10M/3-8/N (Fluid_Handling_Catalogue p204); HRE/AW/15M/3-8/B (Fluid_Handling_Catalogue p204); HRE/AW/15M/3-8/N (Fluid_Handling_Catalogue p204); HRE/AW/10M/1-2/B (Fluid_Handling_Catalogue p204); HRE/AW/10M/1-2/N (Fluid_Handling_Catalogue p204); HRE/AW/15M/1-2/B (Fluid_Handling_Catalogue p204); HRE/AW/15M/1-2/N (Fluid_Handling_Catalogue p204); BID/13/20-2/L1/EU (GROZ_Industrial_Price_Li p4); BID/13/20-2/L2/EU (GROZ_Industrial_Price_Li p4); RB/BID/20L/2.0 (GROZ_Industrial_Price_Li p4); BC/BID/BIW/2.4A/EU (GROZ_Industrial_Price_Li p4); BIW/1-2/400/20-4/L1/EU (GROZ_Industrial_Price_Li p4); BIW/1-2/400/20-4/L2/EU (GROZ_Industrial_Price_Li p4); BIW/1-2/600/20-4/L1/EU (GROZ_Industrial_Price_Li p4); BIW/1-2/600/20-4/L2/EU (GROZ_Industrial_Price_Li p4); BIW/1-2/1000/20-8/L1/EU (GROZ_Industrial_Price_Li p4); BIW/1-2/1000/20-8/L2/EU (GROZ_Industrial_Price_Li p4); RB/BIW/20L/4.0 (GROZ_Industrial_Price_Li p4); RB/BIW/20L/8.0 (GROZ_Industrial_Price_Li p4); BC/BIW/4.5A/EU (GROZ_Industrial_Price_Li p4); CHID/2.5/12 (GROZ_Industrial_Price_Li p5); CHID/4/12 (GROZ_Industrial_Price_Li p5); CHID/4/16 (GROZ_Industrial_Price_Li p5); CHID/SF/2.5/12 (GROZ_Industrial_Price_Li p5); CHID/SF/4/12 (GROZ_Industrial_Price_Li p5); SHID/6/24 (GROZ_Industrial_Price_Li p5); SHID/6/30 (GROZ_Industrial_Price_Li p5); SHID/8/24 (GROZ_Industrial_Price_Li p5); SHID/8/30 (GROZ_Industrial_Price_Li p5); SHID/8/36 (GROZ_Industrial_Price_Li p5); SHID/10/30 (GROZ_Industrial_Price_Li p5); SHID/12/30 (GROZ_Industrial_Price_Li p5); SHID/14/30 (GROZ_Industrial_Price_Li p5); SHID/20/36 (GROZ_Industrial_Price_Li p5); SHID/SF/6/30 (GROZ_Industrial_Price_Li p5); SHID/SF/8/30 (GROZ_Industrial_Price_Li p5); SHID/SF/10/30 (GROZ_Industrial_Price_Li p5); SHID/SF/12/30 (GROZ_Industrial_Price_Li p5); SHID/SF/14/36 (GROZ_Industrial_Price_Li p5); CHID/2.5/12/CU (GROZ_Industrial_Price_Li p6); CHID/4/12/CU (GROZ_Industrial_Price_Li p6); SHID/8/24/CU (GROZ_Industrial_Price_Li p6); SHID/14/30/CU (GROZ_Industrial_Price_Li p6); SHID/2.5/12/BR (GROZ_Industrial_Price_Li p6); SHID/4/12/BR (GROZ_Industrial_Price_Li p6); SHID/4/16/BR (GROZ_Industrial_Price_Li p6); SHID/6/30/BR (GROZ_Industrial_Price_Li p6); SHID/8/30/BR (GROZ_Industrial_Price_Li p6); BPID/16/14 (GROZ_Industrial_Price_Li p6); BPID/20/14 (GROZ_Industrial_Price_Li p6); BPID/24/14 (GROZ_Industrial_Price_Li p6); BPID/32/14 (GROZ_Industrial_Price_Li p6); BPID/48/14 (GROZ_Industrial_Price_Li p6); BPID/SF/24/14 (GROZ_Industrial_Price_Li p6); CPID/2/16 (GROZ_Industrial_Price_Li p6); CPID/3/16 (GROZ_Industrial_Price_Li p6); CLID/16/13 (GROZ_Industrial_Price_Li p6); BPLV/32/15 (GROZ_Industrial_Price_Li p6); DHLV/2.5/12 (GROZ_Industrial_Price_Li p7); MLTR/16B/HW (GROZ_Industrial_Price_Li p7); MLTR/16W/HW (GROZ_Industrial_Price_Li p7); MLTR/20B/HW (GROZ_Industrial_Price_Li p7); MLTR/20W/HW (GROZ_Industrial_Price_Li p7); MLTR/16B/BW (GROZ_Industrial_Price_Li p7); MLTR/16W/BW (GROZ_Industrial_Price_Li p7); MLTR/20B/BW (GROZ_Industrial_Price_Li p7); MLTR/20W/BW (GROZ_Industrial_Price_Li p7); HMR/SF/25 (GROZ_Industrial_Price_Li p7); KIT/HMR/SF/4ST (GROZ_Industrial_Price_Li p7); HD/PR/HMR/25 (GROZ_Industrial_Price_Li p7); HD/RB/HMR/25 (GROZ_Industrial_Price_Li p7); HD/BR/HMR/25 (GROZ_Industrial_Price_Li p7); HD/CU/HMR/25 (GROZ_Industrial_Price_Li p7); IPW/201 (GROZ_Industrial_Price_Li p7); IPW/301 (GROZ_Industrial_Price_Li p7); IPW/401 (GROZ_Industrial_Price_Li p8); IPW/501 (GROZ_Industrial_Price_Li p8); RTC/27-10/3/GRZ (GROZ_Industrial_Price_Li p8); RTC/27-20/1/GRZ (GROZ_Industrial_Price_Li p8); RTC/27-10D/1/148/AU (GROZ_Industrial_Price_Li p8); RTC/27-10D/1/90/AU (GROZ_Industrial_Price_Li p8); MTB/5/84/AU (GROZ_Industrial_Price_Li p9); MTB/5/64/AU (GROZ_Industrial_Price_Li p9); MPAD/F/8-11 (GROZ_Industrial_Price_Li p9); MPAD/F/5-18 (GROZ_Industrial_Price_Li p9); MPAD/F/11-19 (GROZ_Industrial_Price_Li p9); MTH/12S/ST2 (GROZ_Industrial_Price_Li p9); MTH/24S/ST2 (GROZ_Industrial_Price_Li p9); TQW/RT/3-8/25 (GROZ_Industrial_Price_Li p9); TQW/RT/3-8/50 (GROZ_Industrial_Price_Li p9); TQW/RT/1-2/100 (GROZ_Industrial_Price_Li p9); TQW/RT/1-2/200 (GROZ_Industrial_Price_Li p9); TQW/RT/1-2/340 (GROZ_Industrial_Price_Li p9); TQW/RT/3-4/750 (GROZ_Industrial_Price_Li p9); TQW/RT/0-1/1000 (GROZ_Industrial_Price_Li p9); TQ/10S/38-140N/G (GROZ_Industrial_Price_Li p10); TQ/10S/12-200N/G (GROZ_Industrial_Price_Li p10); TQ/10S/12-340N/G (GROZ_Industrial_Price_Li p10); TQW/CL/1-2/135 (GROZ_Industrial_Price_Li p10); TQW/CL/1-2/225 (GROZ_Industrial_Price_Li p10); TQW/AL/3-4/760 (GROZ_Industrial_Price_Li p10); TQW/AL/0-1/2000 (GROZ_Industrial_Price_Li p10); TQM/A/1-2/3-4/15 (GROZ_Industrial_Price_Li p10); TQM/A/3-4/0-1/30 (GROZ_Industrial_Price_Li p10); BPL/2J/3 (GROZ_Industrial_Price_Li p10); BPL/2J/4 (GROZ_Industrial_Price_Li p10); BPL/2J/6 (GROZ_Industrial_Price_Li p10); BPL/2J/8 (GROZ_Industrial_Price_Li p10); BPL/3J/3 (GROZ_Industrial_Price_Li p11); BPL/3J/4 (GROZ_Industrial_Price_Li p11); BPL/3J/6 (GROZ_Industrial_Price_Li p11); BPL/3J/8 (GROZ_Industrial_Price_Li p11); BPL/RT/2T (GROZ_Industrial_Price_Li p11); BPL/RT/5T (GROZ_Industrial_Price_Li p11); BPL/RT/7T (GROZ_Industrial_Price_Li p11); JACK/BT/20W (GROZ_Industrial_Price_Li p11); JACK/BT/32W (GROZ_Industrial_Price_Li p11); JACK/BT/50W (GROZ_Industrial_Price_Li p11); BV/MP/125 (GROZ_Industrial_Price_Li p11); BV/F/75 (GROZ_Industrial_Price_Li p12); BV/F/100 (GROZ_Industrial_Price_Li p12); BV/F/125 (GROZ_Industrial_Price_Li p12); BV/F/150 (GROZ_Industrial_Price_Li p12); BV/F/200 (GROZ_Industrial_Price_Li p12); ISKT/H/1-2/10 (GROZ_Industrial_Price_Li p12); ISKT/H/1-2/11 (GROZ_Industrial_Price_Li p12); ISKT/H/1-2/12 (GROZ_Industrial_Price_Li p12); ISKT/H/1-2/13 (GROZ_Industrial_Price_Li p12); ISKT/H/1-2/14 (GROZ_Industrial_Price_Li p12); ISKT/H/1-2/15 (GROZ_Industrial_Price_Li p12); ISKT/H/1-2/16 (GROZ_Industrial_Price_Li p12); ISKT/H/1-2/17 (GROZ_Industrial_Price_Li p12); ISKT/H/1-2/18 (GROZ_Industrial_Price_Li p12); ISKT/H/1-2/19 (GROZ_Industrial_Price_Li p12); ISKT/H/1-2/21 (GROZ_Industrial_Price_Li p12); ISKT/H/1-2/24 (GROZ_Industrial_Price_Li p12); ISKT/H/1-2/27 (GROZ_Industrial_Price_Li p12); ISKT/H/1-2/14D (GROZ_Industrial_Price_Li p13); ISKT/H/1-2/17D (GROZ_Industrial_Price_Li p13); ISKT/H/1-2/18D (GROZ_Industrial_Price_Li p13); ISKT/H/1-2/19D (GROZ_Industrial_Price_Li p13); ISKT/H/1-2/20D (GROZ_Industrial_Price_Li p13); ISKT/H/1-2/21D (GROZ_Industrial_Price_Li p13); ISKT/H/1-2/23D (GROZ_Industrial_Price_Li p13); ISKT/H/1-2/24D (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/17 (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/19 (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/21 (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/22 (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/24 (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/27 (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/28 (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/29 (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/30 (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/33 (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/35 (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/36 (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/38 (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/41 (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/46 (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/24D (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/27D (GROZ_Industrial_Price_Li p13); ISKT/H/3-4/28D (GROZ_Industrial_Price_Li p13); ISKT/H/0-1/19 (GROZ_Industrial_Price_Li p13); ISKT/H/0-1/22 (GROZ_Industrial_Price_Li p13); ISKT/H/0-1/24 (GROZ_Industrial_Price_Li p13); ISKT/H/0-1/26 (GROZ_Industrial_Price_Li p13); ISKT/H/0-1/27 (GROZ_Industrial_Price_Li p13); ISKT/H/0-1/29 (GROZ_Industrial_Price_Li p13); ISKT/H/0-1/30 (GROZ_Industrial_Price_Li p13); ISKT/H/0-1/32 (GROZ_Industrial_Price_Li p13); ISKT/H/0-1/33 (GROZ_Industrial_Price_Li p14); ISKT/H/0-1/35 (GROZ_Industrial_Price_Li p14); ISKT/H/0-1/36 (GROZ_Industrial_Price_Li p14); ISKT/H/0-1/38 (GROZ_Industrial_Price_Li p14); ISKT/H/0-1/41 (GROZ_Industrial_Price_Li p14); ISKT/H/0-1/46 (GROZ_Industrial_Price_Li p14); ISKT/H/0-1/50 (GROZ_Industrial_Price_Li p14); ISKT/H/0-1/55 (GROZ_Industrial_Price_Li p14); ISKT/H/0-1/60 (GROZ_Industrial_Price_Li p14); ISKT/H/0-1/65 (GROZ_Industrial_Price_Li p14); ISKT/H/0-1/27D (GROZ_Industrial_Price_Li p14); ISKT/H/0-1/30D (GROZ_Industrial_Price_Li p14); ISKT/H/0-1/32D (GROZ_Industrial_Price_Li p14); ISKT/H/0-1/33D (GROZ_Industrial_Price_Li p14); LED/550 (GROZ_Industrial_Price_Li p14); LED/560 (GROZ_Industrial_Price_Li p14); LED/670 (GROZ_Industrial_Price_Li p14); LED/670T (GROZ_Industrial_Price_Li p15); LED/685 (GROZ_Industrial_Price_Li p15); LED/685T (GROZ_Industrial_Price_Li p15); LED/602/EU (GROZ_Industrial_Price_Li p15); LED/612/EU (GROZ_Industrial_Price_Li p16); LED/616/EU (GROZ_Industrial_Price_Li p16); LED/621 (GROZ_Industrial_Price_Li p16); LED/390 (GROZ_Industrial_Price_Li p16); LED/385 (GROZ_Industrial_Price_Li p16); LED/395 (GROZ_Industrial_Price_Li p17); LED/398 (GROZ_Industrial_Price_Li p17); LED/376U (GROZ_Industrial_Price_Li p17); LED/185 (GROZ_Industrial_Price_Li p17); LED/187 (GROZ_Industrial_Price_Li p17); LED/186 (GROZ_Industrial_Price_Li p17); LED/345A (GROZ_Industrial_Price_Li p18); LED/356 (GROZ_Industrial_Price_Li p18); LED/353 (GROZ_Industrial_Price_Li p18); LED/402 (GROZ_Industrial_Price_Li p18); LED/175 (GROZ_Industrial_Price_Li p18); LED/160 (GROZ_Industrial_Price_Li p18); LED/145 (GROZ_Industrial_Price_Li p19); LED/191 (GROZ_Industrial_Price_Li p19); LED/337 (GROZ_Industrial_Price_Li p19); LED/176 (GROZ_Industrial_Price_Li p19); LED/220 (GROZ_Industrial_Price_Li p19); LED/225 (GROZ_Industrial_Price_Li p19); LED/250HP/UV (GROZ_Industrial_Price_Li p20); LED/505 (GROZ_Industrial_Price_Li p20); LED/501 (GROZ_Industrial_Price_Li p20); LED/502 (GROZ_Industrial_Price_Li p20); LED/501S (GROZ_Industrial_Price_Li p20); LED/530 (GROZ_Industrial_Price_Li p20); LED/512 (GROZ_Industrial_Price_Li p20); LED/545 (GROZ_Industrial_Price_Li p20); LED/541 (GROZ_Industrial_Price_Li p20); LED/701 (GROZ_Industrial_Price_Li p21); LED/711 (GROZ_Industrial_Price_Li p21); LED/721 (GROZ_Industrial_Price_Li p21); G1R/HD/B (GROZ_Industrial_Price_Li p21); G1R/HD/B-CL (GROZ_Industrial_Price_Li p21); G77RF-18/B (GROZ_Industrial_Price_Li p21); AGG/1R/B (GROZ_Industrial_Price_Li p21); BGG/20-4/L1/EU (GROZ_Industrial_Price_Li p22); RB/BGG/20-4L1 (GROZ_Industrial_Price_Li p22); BC/BGG/20-4L1/EU (GROZ_Industrial_Price_Li p22); HOS/BG/40/N (GROZ_Industrial_Price_Li p22); RGG/12L (GROZ_Industrial_Price_Li p22); GAK/7 (GROZ_Industrial_Price_Li p22); GAK/P1/8ST/B (GROZ_Industrial_Price_Li p22); GAK/E1/11ST/B (GROZ_Industrial_Price_Li p22); BEP/10 (GROZ_Industrial_Price_Li p22); GFT/KIT/M-44 (GROZ_Industrial_Price_Li p23); GFT/KIT/M-80 (GROZ_Industrial_Price_Li p23); GFD/PA/1/B (GROZ_Industrial_Price_Li p23); GFD/PA/2/B (GROZ_Industrial_Price_Li p23); GFD/PA/6/B (GROZ_Industrial_Price_Li p23); VGP/HD/6A (GROZ_Industrial_Price_Li p23); VGP/HD/10A (GROZ_Industrial_Price_Li p23); GS/5 (GROZ_Industrial_Price_Li p23); GP1/ST/501/BSP (GROZ_Industrial_Price_Li p24); GP2/ST/501/BSP (GROZ_Industrial_Price_Li p24); GP3/ST4/501/BSP (GROZ_Industrial_Price_Li p24); GP3/501/BSP (GROZ_Industrial_Price_Li p24); GP3/501/N (GROZ_Industrial_Price_Li p24); TMK/GP1/A/BSP (GROZ_Industrial_Price_Li p24); TMK/GP2/A/BSP (GROZ_Industrial_Price_Li p24); TMK/GP3H/A/BSP (GROZ_Industrial_Price_Li p25); TMK1/GP3H/B/BSP (GROZ_Industrial_Price_Li p25); GPH/1/ST/BSP (GROZ_Industrial_Price_Li p25); GPH/2/ST/BSP (GROZ_Industrial_Price_Li p25); GPH/3/ST/BSP (GROZ_Industrial_Price_Li p25); APG/HD/Z/1-4F/B (GROZ_Industrial_Price_Li p25); APG/Z/1-4F/B (GROZ_Industrial_Price_Li p25); APG/HD/Z/1-4F/GM/B (GROZ_Industrial_Price_Li p25); V25/3R/SPL/F (GROZ_Industrial_Price_Li p25); V12W (GROZ_Industrial_Price_Li p26); V16W (GROZ_Industrial_Price_Li p26); V30W (GROZ_Industrial_Price_Li p26); ATP/1 (GROZ_Industrial_Price_Li p26); ATP/1H (GROZ_Industrial_Price_Li p26); ATP/SS/1 (GROZ_Industrial_Price_Li p26); ATP/SS/1H (GROZ_Industrial_Price_Li p26); OPH/S-T3/61B/BSP (GROZ_Industrial_Price_Li p26); OP/S/11B/BSP (GROZ_Industrial_Price_Li p26); OP/T3/11B/BSP (GROZ_Industrial_Price_Li p26); OPK/T3/11B/BSP (GROZ_Industrial_Price_Li p26); OP/S/31B/BSP (GROZ_Industrial_Price_Li p26); OP/T3/31B/BSP (GROZ_Industrial_Price_Li p26); OPK/T3/31B/BSP (GROZ_Industrial_Price_Li p26); OP/S/51B/BSP (GROZ_Industrial_Price_Li p27); OP/T3/51B/BSP (GROZ_Industrial_Price_Li p27); OPK/T3/51B/BSP (GROZ_Industrial_Price_Li p27); OP/T3/SS/BSP (GROZ_Industrial_Price_Li p27); TMK/OP3/A/BSP (GROZ_Industrial_Price_Li p27); TMK/OP5H/A/BSP (GROZ_Industrial_Price_Li p27); TMK1/OP3H/B1/BSP (GROZ_Industrial_Price_Li p27); TMK1/OP3/B1/BSP (GROZ_Industrial_Price_Li p27); TMK1/OP5/B1/BSP (GROZ_Industrial_Price_Li p27); OPM/220 (GROZ_Industrial_Price_Li p28); OPM/220/HF (GROZ_Industrial_Price_Li p28); OPM/12 (GROZ_Industrial_Price_Li p28); AODD/1-4/FPT/N (GROZ_Industrial_Price_Li p28); AODD/1-2/BAH/N (GROZ_Industrial_Price_Li p28); AODD/1-2/FPT/N (GROZ_Industrial_Price_Li p28); AODD/1-2/FPS/N (GROZ_Industrial_Price_Li p28); AODD/3-4/BAH/N (GROZ_Industrial_Price_Li p28); AODD/3-4/BPS/N (GROZ_Industrial_Price_Li p29); AODD/0-1/BAH/N (GROZ_Industrial_Price_Li p29); OM/10/1-2/BSP (GROZ_Industrial_Price_Li p29); OM/10/OGN/RM/B (GROZ_Industrial_Price_Li p29); OM/300/PS/RA/BSP (GROZ_Industrial_Price_Li p29); OGN/SA/1-2R/B (GROZ_Industrial_Price_Li p29); OGN/SM/1-2R/B (GROZ_Industrial_Price_Li p29); SG/20 (GROZ_Industrial_Price_Li p29); HR/AW/10M/3-8/B (GROZ_Industrial_Price_Li p30); HR/AW/15M/3-8/B (GROZ_Industrial_Price_Li p30); HR/AW/10M/1-2/B (GROZ_Industrial_Price_Li p30); HR/AW/15M/1-2/B (GROZ_Industrial_Price_Li p30); HR/OL/10M/3-8/B (GROZ_Industrial_Price_Li p30); HR/OL/15M/3-8/B (GROZ_Industrial_Price_Li p30); HR/OL/10M/1-2/B (GROZ_Industrial_Price_Li p30); HR/OL/15M/1-2/B (GROZ_Industrial_Price_Li p30); HR/GR/10M/1-4/B (GROZ_Industrial_Price_Li p30); HR/GR/15M/1-4/B (GROZ_Industrial_Price_Li p30); HR/GR/10M/3-8/B (GROZ_Industrial_Price_Li p30); HR/GR/15M/3-8/B (GROZ_Industrial_Price_Li p30); EWOP/220/EU (GROZ_Industrial_Price_Li p30); EWOP/12 (GROZ_Industrial_Price_Li p30); AODD/25/BAH/N (GROZ_Industrial_Price_Li p31); AODD/15/BAH/N (GROZ_Industrial_Price_Li p31); AODD/15/BPS/N (GROZ_Industrial_Price_Li p31); WOD/68A (GROZ_Industrial_Price_Li p31); WOD/P/18G (GROZ_Industrial_Price_Li p31); TD/68G (GROZ_Industrial_Price_Li p32); TD/90G (GROZ_Industrial_Price_Li p32); TD/68P (GROZ_Industrial_Price_Li p32); TD/90P (GROZ_Industrial_Price_Li p32); TD/68E/12 (GROZ_Industrial_Price_Li p32); TD/90E/12 (GROZ_Industrial_Price_Li p32); TD/17G (GROZ_Industrial_Price_Li p32); TD/17P (GROZ_Industrial_Price_Li p32); TD/17E/220/EU (GROZ_Industrial_Price_Li p33); TD/17E/12 (GROZ_Industrial_Price_Li p33); FPM/12/D (GROZ_Industrial_Price_Li p33); FPM/24/D (GROZ_Industrial_Price_Li p33); FPM/12/MT/D (GROZ_Industrial_Price_Li p33); FPM/12/FMT/D (GROZ_Industrial_Price_Li p33); FPM/12/FMT/2000/D (GROZ_Industrial_Price_Li p33); ZSA/HOS/FPM/12 (GROZ_Industrial_Price_Li p33); FD/60/12/D (GROZ_Industrial_Price_Li p33); FD/IOT/60/220 (GROZ_Industrial_Price_Li p33); CBN/220EU/L/A/D (GROZ_Industrial_Price_Li p34); OBN/60/220EU/L/A (GROZ_Industrial_Price_Li p34); OBN/80/220EU/L/A (GROZ_Industrial_Price_Li p34); DP/12 (GROZ_Industrial_Price_Li p34); DP/12M/ST (GROZ_Industrial_Price_Li p34); DP/12MD/ST (GROZ_Industrial_Price_Li p34); EDP/HD/24M/ST (GROZ_Industrial_Price_Li p34); RBP/3V (GROZ_Industrial_Price_Li p34); RBP/3V/H (GROZ_Industrial_Price_Li p34); RB/3H (GROZ_Industrial_Price_Li p35); FM/10/0-1/BSP (GROZ_Industrial_Price_Li p35); FM/OV-10/BSP (GROZ_Industrial_Price_Li p35); MFM/M10/BSP (GROZ_Industrial_Price_Li p35); FCN/S/3-4/3-4/N (GROZ_Industrial_Price_Li p35); FCN/S/0-1/0-1/N (GROZ_Industrial_Price_Li p35); FCNA/3-4A/N (GROZ_Industrial_Price_Li p35); FCNA/0-1/N (GROZ_Industrial_Price_Li p35); ZSA/HOS/FPM/12 (GROZ_Industrial_Price_Li p35); ZSA/HOS/FPM/12/HF (GROZ_Industrial_Price_Li p35); FW/FFL-02 (GROZ_Industrial_Price_Li p36); FFL-01/B (GROZ_Industrial_Price_Li p36); FFL/01/3-4/N (GROZ_Industrial_Price_Li p36); FF/FFL/10-ST (GROZ_Industrial_Price_Li p36); FF/FFL/10-WB/ST (GROZ_Industrial_Price_Li p36); ZSA/CON/FFL/01 (GROZ_Industrial_Price_Li p36); FFS/10/BSP (GROZ_Industrial_Price_Li p36); FFS/10WB/BSP (GROZ_Industrial_Price_Li p36); FF/FFS/10 (GROZ_Industrial_Price_Li p36); FF/FFS/10-WB (GROZ_Industrial_Price_Li p36); DEFP/12 (GROZ_Industrial_Price_Li p36); DEFP/220 (GROZ_Industrial_Price_Li p36); AD/40/220/D (GROZ_Industrial_Price_Li p37); AD/IOT/40/220 (GROZ_Industrial_Price_Li p37); EOP/DEF/DC/12 (GROZ_Industrial_Price_Li p37); EOP/DEF/AC/230 (GROZ_Industrial_Price_Li p37); KIT/IBC/DEF/1/EU (GROZ_Industrial_Price_Li p37); KIT/IBC/DEF/2/EU/D (GROZ_Industrial_Price_Li p37); KIT/IBC/DEF/3/EU/D (GROZ_Industrial_Price_Li p37); KIT/IBC/DEF/4/EU/D (GROZ_Industrial_Price_Li p38); KIT/IBC/DEF/5/EU/D (GROZ_Industrial_Price_Li p38); KIT/DRM/DEF/1/EU (GROZ_Industrial_Price_Li p38); KIT/DRM/DEF/2/EU/D (GROZ_Industrial_Price_Li p38); KIT/DRM/DEF/3/EU/D (GROZ_Industrial_Price_Li p38); KIT/DRM/DEF/4/EU/D (GROZ_Industrial_Price_Li p38); EDR/55T/AC/EU (GROZ_Industrial_Price_Li p39); GNB/SS/25/3R/SPL (GROZ_Industrial_Price_Li p39); CMP/12 (GROZ_Industrial_Price_Li p39); PRP/01 (GROZ_Industrial_Price_Li p39); FCN/NY/HB/3-4 (GROZ_Industrial_Price_Li p39); FCNA/SS/HB/3-4 (GROZ_Industrial_Price_Li p39); TRL/180H (GROZ_Industrial_Price_Li p40); CART/400P (GROZ_Industrial_Price_Li p40); CART/400 (GROZ_Industrial_Price_Li p40); ABG/1/1-4F/BSP (GROZ_Industrial_Price_Li p40); ABG/3/1-4F/BSP (GROZ_Industrial_Price_Li p40); FRCLM136134-S/WG (GROZ_Industrial_Price_Li p40); FRCLM156334-S/WG (GROZ_Industrial_Price_Li p40)
 - ORD 01000 printed for: SS/A/2 (Precision_Catalogue_CA_0 p7); SS/A/2 (Hand_Tool_Catalogue_low_ p226)
 - ORD 01001 printed for: SS/A/3 (Precision_Catalogue_CA_0 p7); SS/A/3 (Hand_Tool_Catalogue_low_ p226)
 - ORD 01002 printed for: SS/A/4 (Precision_Catalogue_CA_0 p7); SS/A/4 (Hand_Tool_Catalogue_low_ p226)
@@ -169,10 +171,10 @@ All numbers in this file are computed from the JSON records and the source PDFs 
 | Association | Count |
 | --- | --- |
 | Direct product image | 337 |
-| Product-family image | 4291 |
+| Product-family image | 4671 |
 | Unresolved candidate | 134 |
-| Records with a direct or family image | 4628 |
-| Records with no image candidate | 49 |
+| Records with a direct or family image | 5008 |
+| Records with no image candidate | 59 |
 
 Unresolved candidates are linked by page position only and must not be shown as the product's image.
 
@@ -273,6 +275,396 @@ Unresolved candidates are linked by page position only and must not be shown as 
 | HRE/AW/10M/1-2/N / — | Fluid_Handling_Catalogue_spr p204 | ord_nr | [Not in table] | pending_review |
 | HRE/AW/15M/1-2/B / — | Fluid_Handling_Catalogue_spr p204 | ord_nr | [Not in table] | pending_review |
 | HRE/AW/15M/1-2/N / — | Fluid_Handling_Catalogue_spr p204 | ord_nr | [Not in table] | pending_review |
+| BID/13/20-2/L1/EU / — | GROZ_Industrial_Price_List_2 p4 | ord_nr | [Not printed] | pending_review |
+| BID/13/20-2/L2/EU / — | GROZ_Industrial_Price_List_2 p4 | ord_nr | [Not printed] | pending_review |
+| RB/BID/20L/2.0 / — | GROZ_Industrial_Price_List_2 p4 | ord_nr | [Not printed] | pending_review |
+| BC/BID/BIW/2.4A/EU / — | GROZ_Industrial_Price_List_2 p4 | ord_nr | [Not printed] | pending_review |
+| BIW/1-2/400/20-4/L1/EU / — | GROZ_Industrial_Price_List_2 p4 | ord_nr | [Not printed] | pending_review |
+| BIW/1-2/400/20-4/L2/EU / — | GROZ_Industrial_Price_List_2 p4 | ord_nr | [Not printed] | pending_review |
+| BIW/1-2/600/20-4/L1/EU / — | GROZ_Industrial_Price_List_2 p4 | ord_nr | [Not printed] | pending_review |
+| BIW/1-2/600/20-4/L2/EU / — | GROZ_Industrial_Price_List_2 p4 | ord_nr | [Not printed] | pending_review |
+| BIW/1-2/1000/20-8/L1/EU / — | GROZ_Industrial_Price_List_2 p4 | ord_nr | [Not printed] | pending_review |
+| BIW/1-2/1000/20-8/L2/EU / — | GROZ_Industrial_Price_List_2 p4 | ord_nr | [Not printed] | pending_review |
+| RB/BIW/20L/4.0 / — | GROZ_Industrial_Price_List_2 p4 | ord_nr | [Not printed] | pending_review |
+| RB/BIW/20L/8.0 / — | GROZ_Industrial_Price_List_2 p4 | ord_nr | [Not printed] | pending_review |
+| BC/BIW/4.5A/EU / — | GROZ_Industrial_Price_List_2 p4 | ord_nr | [Not printed] | pending_review |
+| CHID/2.5/12 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| CHID/4/12 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| CHID/4/16 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| CHID/SF/2.5/12 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| CHID/SF/4/12 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| SHID/6/24 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| SHID/6/30 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| SHID/8/24 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| SHID/8/30 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| SHID/8/36 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| SHID/10/30 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| SHID/12/30 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| SHID/14/30 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| SHID/20/36 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| SHID/SF/6/30 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| SHID/SF/8/30 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| SHID/SF/10/30 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| SHID/SF/12/30 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| SHID/SF/14/36 / — | GROZ_Industrial_Price_List_2 p5 | ord_nr | [Not printed] | pending_review |
+| CHID/2.5/12/CU / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| CHID/4/12/CU / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| SHID/8/24/CU / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| SHID/14/30/CU / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| SHID/2.5/12/BR / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| SHID/4/12/BR / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| SHID/4/16/BR / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| SHID/6/30/BR / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| SHID/8/30/BR / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| BPID/16/14 / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| BPID/20/14 / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| BPID/24/14 / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| BPID/32/14 / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| BPID/48/14 / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| BPID/SF/24/14 / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| CPID/2/16 / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| CPID/3/16 / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| CLID/16/13 / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| BPLV/32/15 / — | GROZ_Industrial_Price_List_2 p6 | ord_nr | [Not printed] | pending_review |
+| DHLV/2.5/12 / — | GROZ_Industrial_Price_List_2 p7 | ord_nr | [Not printed] | pending_review |
+| MLTR/16B/HW / — | GROZ_Industrial_Price_List_2 p7 | ord_nr | [Not printed] | pending_review |
+| MLTR/16W/HW / — | GROZ_Industrial_Price_List_2 p7 | ord_nr | [Not printed] | pending_review |
+| MLTR/20B/HW / — | GROZ_Industrial_Price_List_2 p7 | ord_nr | [Not printed] | pending_review |
+| MLTR/20W/HW / — | GROZ_Industrial_Price_List_2 p7 | ord_nr | [Not printed] | pending_review |
+| MLTR/16B/BW / — | GROZ_Industrial_Price_List_2 p7 | ord_nr | [Not printed] | pending_review |
+| MLTR/16W/BW / — | GROZ_Industrial_Price_List_2 p7 | ord_nr | [Not printed] | pending_review |
+| MLTR/20B/BW / — | GROZ_Industrial_Price_List_2 p7 | ord_nr | [Not printed] | pending_review |
+| MLTR/20W/BW / — | GROZ_Industrial_Price_List_2 p7 | ord_nr | [Not printed] | pending_review |
+| HMR/SF/25 / — | GROZ_Industrial_Price_List_2 p7 | ord_nr | [Not printed] | pending_review |
+| KIT/HMR/SF/4ST / — | GROZ_Industrial_Price_List_2 p7 | ord_nr | [Not printed] | pending_review |
+| HD/PR/HMR/25 / — | GROZ_Industrial_Price_List_2 p7 | ord_nr | [Not printed] | pending_review |
+| HD/RB/HMR/25 / — | GROZ_Industrial_Price_List_2 p7 | ord_nr | [Not printed] | pending_review |
+| HD/BR/HMR/25 / — | GROZ_Industrial_Price_List_2 p7 | ord_nr | [Not printed] | pending_review |
+| HD/CU/HMR/25 / — | GROZ_Industrial_Price_List_2 p7 | ord_nr | [Not printed] | pending_review |
+| IPW/201 / — | GROZ_Industrial_Price_List_2 p7 | ord_nr | [Not printed] | pending_review |
+| IPW/301 / — | GROZ_Industrial_Price_List_2 p7 | ord_nr | [Not printed] | pending_review |
+| IPW/401 / — | GROZ_Industrial_Price_List_2 p8 | ord_nr | [Not printed] | pending_review |
+| IPW/501 / — | GROZ_Industrial_Price_List_2 p8 | ord_nr | [Not printed] | pending_review |
+| RTC/27-10/3/GRZ / — | GROZ_Industrial_Price_List_2 p8 | ord_nr | [Not printed] | pending_review |
+| RTC/27-20/1/GRZ / — | GROZ_Industrial_Price_List_2 p8 | ord_nr | [Not printed] | pending_review |
+| RTC/27-10D/1/148/AU / — | GROZ_Industrial_Price_List_2 p8 | ord_nr | [Not printed] | pending_review |
+| RTC/27-10D/1/90/AU / — | GROZ_Industrial_Price_List_2 p8 | ord_nr | [Not printed] | pending_review |
+| MTB/5/84/AU / — | GROZ_Industrial_Price_List_2 p9 | ord_nr | [Not printed] | pending_review |
+| MTB/5/64/AU / — | GROZ_Industrial_Price_List_2 p9 | ord_nr | [Not printed] | pending_review |
+| MPAD/F/8-11 / — | GROZ_Industrial_Price_List_2 p9 | ord_nr | [Not printed] | pending_review |
+| MPAD/F/5-18 / — | GROZ_Industrial_Price_List_2 p9 | ord_nr | [Not printed] | pending_review |
+| MPAD/F/11-19 / — | GROZ_Industrial_Price_List_2 p9 | ord_nr | [Not printed] | pending_review |
+| MTH/12S/ST2 / — | GROZ_Industrial_Price_List_2 p9 | ord_nr | [Not printed] | pending_review |
+| MTH/24S/ST2 / — | GROZ_Industrial_Price_List_2 p9 | ord_nr | [Not printed] | pending_review |
+| TQW/RT/3-8/25 / — | GROZ_Industrial_Price_List_2 p9 | ord_nr | [Not printed] | pending_review |
+| TQW/RT/3-8/50 / — | GROZ_Industrial_Price_List_2 p9 | ord_nr | [Not printed] | pending_review |
+| TQW/RT/1-2/100 / — | GROZ_Industrial_Price_List_2 p9 | ord_nr | [Not printed] | pending_review |
+| TQW/RT/1-2/200 / — | GROZ_Industrial_Price_List_2 p9 | ord_nr | [Not printed] | pending_review |
+| TQW/RT/1-2/340 / — | GROZ_Industrial_Price_List_2 p9 | ord_nr | [Not printed] | pending_review |
+| TQW/RT/3-4/750 / — | GROZ_Industrial_Price_List_2 p9 | ord_nr | [Not printed] | pending_review |
+| TQW/RT/0-1/1000 / — | GROZ_Industrial_Price_List_2 p9 | ord_nr | [Not printed] | pending_review |
+| TQ/10S/38-140N/G / — | GROZ_Industrial_Price_List_2 p10 | ord_nr | [Not printed] | pending_review |
+| TQ/10S/12-200N/G / — | GROZ_Industrial_Price_List_2 p10 | ord_nr | [Not printed] | pending_review |
+| TQ/10S/12-340N/G / — | GROZ_Industrial_Price_List_2 p10 | ord_nr | [Not printed] | pending_review |
+| TQW/CL/1-2/135 / — | GROZ_Industrial_Price_List_2 p10 | ord_nr | [Not printed] | pending_review |
+| TQW/CL/1-2/225 / — | GROZ_Industrial_Price_List_2 p10 | ord_nr | [Not printed] | pending_review |
+| TQW/AL/3-4/760 / — | GROZ_Industrial_Price_List_2 p10 | ord_nr | [Not printed] | pending_review |
+| TQW/AL/0-1/2000 / — | GROZ_Industrial_Price_List_2 p10 | ord_nr | [Not printed] | pending_review |
+| TQM/A/1-2/3-4/15 / — | GROZ_Industrial_Price_List_2 p10 | ord_nr | [Not printed] | pending_review |
+| TQM/A/3-4/0-1/30 / — | GROZ_Industrial_Price_List_2 p10 | ord_nr | [Not printed] | pending_review |
+| BPL/2J/3 / — | GROZ_Industrial_Price_List_2 p10 | ord_nr | [Not printed] | pending_review |
+| BPL/2J/4 / — | GROZ_Industrial_Price_List_2 p10 | ord_nr | [Not printed] | pending_review |
+| BPL/2J/6 / — | GROZ_Industrial_Price_List_2 p10 | ord_nr | [Not printed] | pending_review |
+| BPL/2J/8 / — | GROZ_Industrial_Price_List_2 p10 | ord_nr | [Not printed] | pending_review |
+| BPL/3J/3 / — | GROZ_Industrial_Price_List_2 p11 | ord_nr | [Not printed] | pending_review |
+| BPL/3J/4 / — | GROZ_Industrial_Price_List_2 p11 | ord_nr | [Not printed] | pending_review |
+| BPL/3J/6 / — | GROZ_Industrial_Price_List_2 p11 | ord_nr | [Not printed] | pending_review |
+| BPL/3J/8 / — | GROZ_Industrial_Price_List_2 p11 | ord_nr | [Not printed] | pending_review |
+| BPL/RT/2T / — | GROZ_Industrial_Price_List_2 p11 | ord_nr | [Not printed] | pending_review |
+| BPL/RT/5T / — | GROZ_Industrial_Price_List_2 p11 | ord_nr | [Not printed] | pending_review |
+| BPL/RT/7T / — | GROZ_Industrial_Price_List_2 p11 | ord_nr | [Not printed] | pending_review |
+| JACK/BT/20W / — | GROZ_Industrial_Price_List_2 p11 | ord_nr | [Not printed] | pending_review |
+| JACK/BT/32W / — | GROZ_Industrial_Price_List_2 p11 | ord_nr | [Not printed] | pending_review |
+| JACK/BT/50W / — | GROZ_Industrial_Price_List_2 p11 | ord_nr | [Not printed] | pending_review |
+| BV/MP/125 / — | GROZ_Industrial_Price_List_2 p11 | ord_nr | [Not printed] | pending_review |
+| BV/F/75 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| BV/F/100 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| BV/F/125 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| BV/F/150 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| BV/F/200 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/10 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/11 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/12 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/13 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/14 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/15 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/16 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/17 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/18 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/19 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/21 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/24 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/27 / — | GROZ_Industrial_Price_List_2 p12 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/14D / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/17D / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/18D / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/19D / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/20D / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/21D / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/23D / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/1-2/24D / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/17 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/19 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/21 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/22 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/24 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/27 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/28 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/29 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/30 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/33 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/35 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/36 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/38 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/41 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/46 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/24D / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/27D / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/3-4/28D / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/19 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/22 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/24 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/26 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/27 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/29 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/30 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/32 / — | GROZ_Industrial_Price_List_2 p13 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/33 / — | GROZ_Industrial_Price_List_2 p14 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/35 / — | GROZ_Industrial_Price_List_2 p14 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/36 / — | GROZ_Industrial_Price_List_2 p14 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/38 / — | GROZ_Industrial_Price_List_2 p14 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/41 / — | GROZ_Industrial_Price_List_2 p14 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/46 / — | GROZ_Industrial_Price_List_2 p14 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/50 / — | GROZ_Industrial_Price_List_2 p14 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/55 / — | GROZ_Industrial_Price_List_2 p14 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/60 / — | GROZ_Industrial_Price_List_2 p14 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/65 / — | GROZ_Industrial_Price_List_2 p14 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/27D / — | GROZ_Industrial_Price_List_2 p14 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/30D / — | GROZ_Industrial_Price_List_2 p14 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/32D / — | GROZ_Industrial_Price_List_2 p14 | ord_nr | [Not printed] | pending_review |
+| ISKT/H/0-1/33D / — | GROZ_Industrial_Price_List_2 p14 | ord_nr | [Not printed] | pending_review |
+| LED/550 / — | GROZ_Industrial_Price_List_2 p14 | ord_nr | [Not printed] | pending_review |
+| LED/560 / — | GROZ_Industrial_Price_List_2 p14 | ord_nr | [Not printed] | pending_review |
+| LED/670 / — | GROZ_Industrial_Price_List_2 p14 | ord_nr | [Not printed] | pending_review |
+| LED/670T / — | GROZ_Industrial_Price_List_2 p15 | ord_nr | [Not printed] | pending_review |
+| LED/685 / — | GROZ_Industrial_Price_List_2 p15 | ord_nr | [Not printed] | pending_review |
+| LED/685T / — | GROZ_Industrial_Price_List_2 p15 | ord_nr | [Not printed] | pending_review |
+| LED/602/EU / — | GROZ_Industrial_Price_List_2 p15 | ord_nr | [Not printed] | pending_review |
+| LED/612/EU / — | GROZ_Industrial_Price_List_2 p16 | ord_nr | [Not printed] | pending_review |
+| LED/616/EU / — | GROZ_Industrial_Price_List_2 p16 | ord_nr | [Not printed] | pending_review |
+| LED/621 / — | GROZ_Industrial_Price_List_2 p16 | ord_nr | [Not printed] | pending_review |
+| LED/390 / — | GROZ_Industrial_Price_List_2 p16 | ord_nr | [Not printed] | pending_review |
+| LED/385 / — | GROZ_Industrial_Price_List_2 p16 | ord_nr | [Not printed] | pending_review |
+| LED/395 / — | GROZ_Industrial_Price_List_2 p17 | ord_nr | [Not printed] | pending_review |
+| LED/398 / — | GROZ_Industrial_Price_List_2 p17 | ord_nr | [Not printed] | pending_review |
+| LED/376U / — | GROZ_Industrial_Price_List_2 p17 | ord_nr | [Not printed] | pending_review |
+| LED/185 / — | GROZ_Industrial_Price_List_2 p17 | ord_nr | [Not printed] | pending_review |
+| LED/187 / — | GROZ_Industrial_Price_List_2 p17 | ord_nr | [Not printed] | pending_review |
+| LED/186 / — | GROZ_Industrial_Price_List_2 p17 | ord_nr | [Not printed] | pending_review |
+| LED/345A / — | GROZ_Industrial_Price_List_2 p18 | ord_nr | [Not printed] | pending_review |
+| LED/356 / — | GROZ_Industrial_Price_List_2 p18 | ord_nr | [Not printed] | pending_review |
+| LED/353 / — | GROZ_Industrial_Price_List_2 p18 | ord_nr | [Not printed] | pending_review |
+| LED/402 / — | GROZ_Industrial_Price_List_2 p18 | ord_nr | [Not printed] | pending_review |
+| LED/175 / — | GROZ_Industrial_Price_List_2 p18 | ord_nr | [Not printed] | pending_review |
+| LED/160 / — | GROZ_Industrial_Price_List_2 p18 | ord_nr | [Not printed] | pending_review |
+| LED/145 / — | GROZ_Industrial_Price_List_2 p19 | ord_nr | [Not printed] | pending_review |
+| LED/191 / — | GROZ_Industrial_Price_List_2 p19 | ord_nr | [Not printed] | pending_review |
+| LED/337 / — | GROZ_Industrial_Price_List_2 p19 | ord_nr | [Not printed] | pending_review |
+| LED/176 / — | GROZ_Industrial_Price_List_2 p19 | ord_nr | [Not printed] | pending_review |
+| LED/220 / — | GROZ_Industrial_Price_List_2 p19 | ord_nr | [Not printed] | pending_review |
+| LED/225 / — | GROZ_Industrial_Price_List_2 p19 | ord_nr | [Not printed] | pending_review |
+| LED/250HP/UV / — | GROZ_Industrial_Price_List_2 p20 | ord_nr | [Not printed] | pending_review |
+| LED/505 / — | GROZ_Industrial_Price_List_2 p20 | ord_nr | [Not printed] | pending_review |
+| LED/501 / — | GROZ_Industrial_Price_List_2 p20 | ord_nr | [Not printed] | pending_review |
+| LED/502 / — | GROZ_Industrial_Price_List_2 p20 | ord_nr | [Not printed] | pending_review |
+| LED/501S / — | GROZ_Industrial_Price_List_2 p20 | ord_nr | [Not printed] | pending_review |
+| LED/530 / — | GROZ_Industrial_Price_List_2 p20 | ord_nr | [Not printed] | pending_review |
+| LED/512 / — | GROZ_Industrial_Price_List_2 p20 | ord_nr | [Not printed] | pending_review |
+| LED/545 / — | GROZ_Industrial_Price_List_2 p20 | ord_nr | [Not printed] | pending_review |
+| LED/541 / — | GROZ_Industrial_Price_List_2 p20 | ord_nr | [Not printed] | pending_review |
+| LED/701 / — | GROZ_Industrial_Price_List_2 p21 | ord_nr | [Not printed] | pending_review |
+| LED/711 / — | GROZ_Industrial_Price_List_2 p21 | ord_nr | [Not printed] | pending_review |
+| LED/721 / — | GROZ_Industrial_Price_List_2 p21 | ord_nr | [Not printed] | pending_review |
+| G1R/HD/B / — | GROZ_Industrial_Price_List_2 p21 | ord_nr | [Not printed] | pending_review |
+| G1R/HD/B-CL / — | GROZ_Industrial_Price_List_2 p21 | ord_nr | [Not printed] | pending_review |
+| G77RF-18/B / — | GROZ_Industrial_Price_List_2 p21 | ord_nr | [Not printed] | pending_review |
+| AGG/1R/B / — | GROZ_Industrial_Price_List_2 p21 | ord_nr | [Not printed] | pending_review |
+| BGG/20-4/L1/EU / — | GROZ_Industrial_Price_List_2 p22 | ord_nr | [Not printed] | pending_review |
+| RB/BGG/20-4L1 / — | GROZ_Industrial_Price_List_2 p22 | ord_nr | [Not printed] | pending_review |
+| BC/BGG/20-4L1/EU / — | GROZ_Industrial_Price_List_2 p22 | ord_nr | [Not printed] | pending_review |
+| HOS/BG/40/N / — | GROZ_Industrial_Price_List_2 p22 | ord_nr | [Not printed] | pending_review |
+| RGG/12L / — | GROZ_Industrial_Price_List_2 p22 | ord_nr | [Not printed] | pending_review |
+| GAK/7 / — | GROZ_Industrial_Price_List_2 p22 | ord_nr | [Not printed] | pending_review |
+| GAK/P1/8ST/B / — | GROZ_Industrial_Price_List_2 p22 | ord_nr | [Not printed] | pending_review |
+| GAK/E1/11ST/B / — | GROZ_Industrial_Price_List_2 p22 | ord_nr | [Not printed] | pending_review |
+| BEP/10 / — | GROZ_Industrial_Price_List_2 p22 | ord_nr | [Not printed] | pending_review |
+| GFT/KIT/M-44 / — | GROZ_Industrial_Price_List_2 p23 | ord_nr | [Not printed] | pending_review |
+| GFT/KIT/M-80 / — | GROZ_Industrial_Price_List_2 p23 | ord_nr | [Not printed] | pending_review |
+| GFD/PA/1/B / — | GROZ_Industrial_Price_List_2 p23 | ord_nr | [Not printed] | pending_review |
+| GFD/PA/2/B / — | GROZ_Industrial_Price_List_2 p23 | ord_nr | [Not printed] | pending_review |
+| GFD/PA/6/B / — | GROZ_Industrial_Price_List_2 p23 | ord_nr | [Not printed] | pending_review |
+| VGP/HD/6A / — | GROZ_Industrial_Price_List_2 p23 | ord_nr | [Not printed] | pending_review |
+| VGP/HD/10A / — | GROZ_Industrial_Price_List_2 p23 | ord_nr | [Not printed] | pending_review |
+| GS/5 / — | GROZ_Industrial_Price_List_2 p23 | ord_nr | [Not printed] | pending_review |
+| GP1/ST/501/BSP / — | GROZ_Industrial_Price_List_2 p24 | ord_nr | [Not printed] | pending_review |
+| GP2/ST/501/BSP / — | GROZ_Industrial_Price_List_2 p24 | ord_nr | [Not printed] | pending_review |
+| GP3/ST4/501/BSP / — | GROZ_Industrial_Price_List_2 p24 | ord_nr | [Not printed] | pending_review |
+| GP3/501/BSP / — | GROZ_Industrial_Price_List_2 p24 | ord_nr | [Not printed] | pending_review |
+| GP3/501/N / — | GROZ_Industrial_Price_List_2 p24 | ord_nr | [Not printed] | pending_review |
+| TMK/GP1/A/BSP / — | GROZ_Industrial_Price_List_2 p24 | ord_nr | [Not printed] | pending_review |
+| TMK/GP2/A/BSP / — | GROZ_Industrial_Price_List_2 p24 | ord_nr | [Not printed] | pending_review |
+| TMK/GP3H/A/BSP / — | GROZ_Industrial_Price_List_2 p25 | ord_nr | [Not printed] | pending_review |
+| TMK1/GP3H/B/BSP / — | GROZ_Industrial_Price_List_2 p25 | ord_nr | [Not printed] | pending_review |
+| GPH/1/ST/BSP / — | GROZ_Industrial_Price_List_2 p25 | ord_nr | [Not printed] | pending_review |
+| GPH/2/ST/BSP / — | GROZ_Industrial_Price_List_2 p25 | ord_nr | [Not printed] | pending_review |
+| GPH/3/ST/BSP / — | GROZ_Industrial_Price_List_2 p25 | ord_nr | [Not printed] | pending_review |
+| APG/HD/Z/1-4F/B / — | GROZ_Industrial_Price_List_2 p25 | ord_nr | [Not printed] | pending_review |
+| APG/Z/1-4F/B / — | GROZ_Industrial_Price_List_2 p25 | ord_nr | [Not printed] | pending_review |
+| APG/HD/Z/1-4F/GM/B / — | GROZ_Industrial_Price_List_2 p25 | ord_nr | [Not printed] | pending_review |
+| V25/3R/SPL/F / — | GROZ_Industrial_Price_List_2 p25 | ord_nr | [Not printed] | pending_review |
+| V12W / — | GROZ_Industrial_Price_List_2 p26 | ord_nr | [Not printed] | pending_review |
+| V16W / — | GROZ_Industrial_Price_List_2 p26 | ord_nr | [Not printed] | pending_review |
+| V30W / — | GROZ_Industrial_Price_List_2 p26 | ord_nr | [Not printed] | pending_review |
+| ATP/1 / — | GROZ_Industrial_Price_List_2 p26 | ord_nr | [Not printed] | pending_review |
+| ATP/1H / — | GROZ_Industrial_Price_List_2 p26 | ord_nr | [Not printed] | pending_review |
+| ATP/SS/1 / — | GROZ_Industrial_Price_List_2 p26 | ord_nr | [Not printed] | pending_review |
+| ATP/SS/1H / — | GROZ_Industrial_Price_List_2 p26 | ord_nr | [Not printed] | pending_review |
+| OPH/S-T3/61B/BSP / — | GROZ_Industrial_Price_List_2 p26 | ord_nr | [Not printed] | pending_review |
+| OP/S/11B/BSP / — | GROZ_Industrial_Price_List_2 p26 | ord_nr | [Not printed] | pending_review |
+| OP/T3/11B/BSP / — | GROZ_Industrial_Price_List_2 p26 | ord_nr | [Not printed] | pending_review |
+| OPK/T3/11B/BSP / — | GROZ_Industrial_Price_List_2 p26 | ord_nr | [Not printed] | pending_review |
+| OP/S/31B/BSP / — | GROZ_Industrial_Price_List_2 p26 | ord_nr | [Not printed] | pending_review |
+| OP/T3/31B/BSP / — | GROZ_Industrial_Price_List_2 p26 | ord_nr | [Not printed] | pending_review |
+| OPK/T3/31B/BSP / — | GROZ_Industrial_Price_List_2 p26 | ord_nr | [Not printed] | pending_review |
+| OP/S/51B/BSP / — | GROZ_Industrial_Price_List_2 p27 | ord_nr | [Not printed] | pending_review |
+| OP/T3/51B/BSP / — | GROZ_Industrial_Price_List_2 p27 | ord_nr | [Not printed] | pending_review |
+| OPK/T3/51B/BSP / — | GROZ_Industrial_Price_List_2 p27 | ord_nr | [Not printed] | pending_review |
+| OP/T3/SS/BSP / — | GROZ_Industrial_Price_List_2 p27 | ord_nr | [Not printed] | pending_review |
+| TMK/OP3/A/BSP / — | GROZ_Industrial_Price_List_2 p27 | ord_nr | [Not printed] | pending_review |
+| TMK/OP5H/A/BSP / — | GROZ_Industrial_Price_List_2 p27 | ord_nr | [Not printed] | pending_review |
+| TMK1/OP3H/B1/BSP / — | GROZ_Industrial_Price_List_2 p27 | ord_nr | [Not printed] | pending_review |
+| TMK1/OP3/B1/BSP / — | GROZ_Industrial_Price_List_2 p27 | ord_nr | [Not printed] | pending_review |
+| TMK1/OP5/B1/BSP / — | GROZ_Industrial_Price_List_2 p27 | ord_nr | [Not printed] | pending_review |
+| OPM/220 / — | GROZ_Industrial_Price_List_2 p28 | ord_nr | [Not printed] | pending_review |
+| OPM/220/HF / — | GROZ_Industrial_Price_List_2 p28 | ord_nr | [Not printed] | pending_review |
+| OPM/12 / — | GROZ_Industrial_Price_List_2 p28 | ord_nr | [Not printed] | pending_review |
+| AODD/1-4/FPT/N / — | GROZ_Industrial_Price_List_2 p28 | ord_nr | [Not printed] | pending_review |
+| AODD/1-2/BAH/N / — | GROZ_Industrial_Price_List_2 p28 | ord_nr | [Not printed] | pending_review |
+| AODD/1-2/FPT/N / — | GROZ_Industrial_Price_List_2 p28 | ord_nr | [Not printed] | pending_review |
+| AODD/1-2/FPS/N / — | GROZ_Industrial_Price_List_2 p28 | ord_nr | [Not printed] | pending_review |
+| AODD/3-4/BAH/N / — | GROZ_Industrial_Price_List_2 p28 | ord_nr | [Not printed] | pending_review |
+| AODD/3-4/BPS/N / — | GROZ_Industrial_Price_List_2 p29 | ord_nr | [Not printed] | pending_review |
+| AODD/0-1/BAH/N / — | GROZ_Industrial_Price_List_2 p29 | ord_nr | [Not printed] | pending_review |
+| OM/10/1-2/BSP / — | GROZ_Industrial_Price_List_2 p29 | ord_nr | [Not printed] | pending_review |
+| OM/10/OGN/RM/B / — | GROZ_Industrial_Price_List_2 p29 | ord_nr | [Not printed] | pending_review |
+| OM/300/PS/RA/BSP / — | GROZ_Industrial_Price_List_2 p29 | ord_nr | [Not printed] | pending_review |
+| OGN/SA/1-2R/B / — | GROZ_Industrial_Price_List_2 p29 | ord_nr | [Not printed] | pending_review |
+| OGN/SM/1-2R/B / — | GROZ_Industrial_Price_List_2 p29 | ord_nr | [Not printed] | pending_review |
+| SG/20 / — | GROZ_Industrial_Price_List_2 p29 | ord_nr | [Not printed] | pending_review |
+| HR/AW/10M/3-8/B / — | GROZ_Industrial_Price_List_2 p30 | ord_nr | [Not printed] | pending_review |
+| HR/AW/15M/3-8/B / — | GROZ_Industrial_Price_List_2 p30 | ord_nr | [Not printed] | pending_review |
+| HR/AW/10M/1-2/B / — | GROZ_Industrial_Price_List_2 p30 | ord_nr | [Not printed] | pending_review |
+| HR/AW/15M/1-2/B / — | GROZ_Industrial_Price_List_2 p30 | ord_nr | [Not printed] | pending_review |
+| HR/OL/10M/3-8/B / — | GROZ_Industrial_Price_List_2 p30 | ord_nr | [Not printed] | pending_review |
+| HR/OL/15M/3-8/B / — | GROZ_Industrial_Price_List_2 p30 | ord_nr | [Not printed] | pending_review |
+| HR/OL/10M/1-2/B / — | GROZ_Industrial_Price_List_2 p30 | ord_nr | [Not printed] | pending_review |
+| HR/OL/15M/1-2/B / — | GROZ_Industrial_Price_List_2 p30 | ord_nr | [Not printed] | pending_review |
+| HR/GR/10M/1-4/B / — | GROZ_Industrial_Price_List_2 p30 | ord_nr | [Not printed] | pending_review |
+| HR/GR/15M/1-4/B / — | GROZ_Industrial_Price_List_2 p30 | ord_nr | [Not printed] | pending_review |
+| HR/GR/10M/3-8/B / — | GROZ_Industrial_Price_List_2 p30 | ord_nr | [Not printed] | pending_review |
+| HR/GR/15M/3-8/B / — | GROZ_Industrial_Price_List_2 p30 | ord_nr | [Not printed] | pending_review |
+| EWOP/220/EU / — | GROZ_Industrial_Price_List_2 p30 | ord_nr | [Not printed] | pending_review |
+| EWOP/12 / — | GROZ_Industrial_Price_List_2 p30 | ord_nr | [Not printed] | pending_review |
+| AODD/25/BAH/N / — | GROZ_Industrial_Price_List_2 p31 | ord_nr | [Not printed] | pending_review |
+| AODD/15/BAH/N / — | GROZ_Industrial_Price_List_2 p31 | ord_nr | [Not printed] | pending_review |
+| AODD/15/BPS/N / — | GROZ_Industrial_Price_List_2 p31 | ord_nr | [Not printed] | pending_review |
+| WOD/68A / — | GROZ_Industrial_Price_List_2 p31 | ord_nr | [Not printed] | pending_review |
+| WOD/P/18G / — | GROZ_Industrial_Price_List_2 p31 | ord_nr | [Not printed] | pending_review |
+| TD/68G / — | GROZ_Industrial_Price_List_2 p32 | ord_nr | [Not printed] | pending_review |
+| TD/90G / — | GROZ_Industrial_Price_List_2 p32 | ord_nr | [Not printed] | pending_review |
+| TD/68P / — | GROZ_Industrial_Price_List_2 p32 | ord_nr | [Not printed] | pending_review |
+| TD/90P / — | GROZ_Industrial_Price_List_2 p32 | ord_nr | [Not printed] | pending_review |
+| TD/68E/12 / — | GROZ_Industrial_Price_List_2 p32 | ord_nr | [Not printed] | pending_review |
+| TD/90E/12 / — | GROZ_Industrial_Price_List_2 p32 | ord_nr | [Not printed] | pending_review |
+| TD/17G / — | GROZ_Industrial_Price_List_2 p32 | ord_nr | [Not printed] | pending_review |
+| TD/17P / — | GROZ_Industrial_Price_List_2 p32 | ord_nr | [Not printed] | pending_review |
+| TD/17E/220/EU / — | GROZ_Industrial_Price_List_2 p33 | ord_nr | [Not printed] | pending_review |
+| TD/17E/12 / — | GROZ_Industrial_Price_List_2 p33 | ord_nr | [Not printed] | pending_review |
+| FPM/12/D / — | GROZ_Industrial_Price_List_2 p33 | ord_nr | [Not printed] | pending_review |
+| FPM/24/D / — | GROZ_Industrial_Price_List_2 p33 | ord_nr | [Not printed] | pending_review |
+| FPM/12/MT/D / — | GROZ_Industrial_Price_List_2 p33 | ord_nr | [Not printed] | pending_review |
+| FPM/12/FMT/D / — | GROZ_Industrial_Price_List_2 p33 | ord_nr | [Not printed] | pending_review |
+| FPM/12/FMT/2000/D / — | GROZ_Industrial_Price_List_2 p33 | ord_nr | [Not printed] | pending_review |
+| ZSA/HOS/FPM/12 / — | GROZ_Industrial_Price_List_2 p33 | ord_nr | [Not printed] | pending_review |
+| FD/60/12/D / — | GROZ_Industrial_Price_List_2 p33 | ord_nr | [Not printed] | pending_review |
+| FD/IOT/60/220 / — | GROZ_Industrial_Price_List_2 p33 | ord_nr | [Not printed] | pending_review |
+| CBN/220EU/L/A/D / — | GROZ_Industrial_Price_List_2 p34 | ord_nr | [Not printed] | pending_review |
+| OBN/60/220EU/L/A / — | GROZ_Industrial_Price_List_2 p34 | ord_nr | [Not printed] | pending_review |
+| OBN/80/220EU/L/A / — | GROZ_Industrial_Price_List_2 p34 | ord_nr | [Not printed] | pending_review |
+| DP/12 / — | GROZ_Industrial_Price_List_2 p34 | ord_nr | [Not printed] | pending_review |
+| DP/12M/ST / — | GROZ_Industrial_Price_List_2 p34 | ord_nr | [Not printed] | pending_review |
+| DP/12MD/ST / — | GROZ_Industrial_Price_List_2 p34 | ord_nr | [Not printed] | pending_review |
+| EDP/HD/24M/ST / — | GROZ_Industrial_Price_List_2 p34 | ord_nr | [Not printed] | pending_review |
+| RBP/3V / — | GROZ_Industrial_Price_List_2 p34 | ord_nr | [Not printed] | pending_review |
+| RBP/3V/H / — | GROZ_Industrial_Price_List_2 p34 | ord_nr | [Not printed] | pending_review |
+| RB/3H / — | GROZ_Industrial_Price_List_2 p35 | ord_nr | [Not printed] | pending_review |
+| FM/10/0-1/BSP / — | GROZ_Industrial_Price_List_2 p35 | ord_nr | [Not printed] | pending_review |
+| FM/OV-10/BSP / — | GROZ_Industrial_Price_List_2 p35 | ord_nr | [Not printed] | pending_review |
+| MFM/M10/BSP / — | GROZ_Industrial_Price_List_2 p35 | ord_nr | [Not printed] | pending_review |
+| FCN/S/3-4/3-4/N / — | GROZ_Industrial_Price_List_2 p35 | ord_nr | [Not printed] | pending_review |
+| FCN/S/0-1/0-1/N / — | GROZ_Industrial_Price_List_2 p35 | ord_nr | [Not printed] | pending_review |
+| FCNA/3-4A/N / — | GROZ_Industrial_Price_List_2 p35 | ord_nr | [Not printed] | pending_review |
+| FCNA/0-1/N / — | GROZ_Industrial_Price_List_2 p35 | ord_nr | [Not printed] | pending_review |
+| ZSA/HOS/FPM/12 / — | GROZ_Industrial_Price_List_2 p35 | ord_nr | [Not printed] | pending_review |
+| ZSA/HOS/FPM/12/HF / — | GROZ_Industrial_Price_List_2 p35 | ord_nr | [Not printed] | pending_review |
+| FW/FFL-02 / — | GROZ_Industrial_Price_List_2 p36 | ord_nr | [Not printed] | pending_review |
+| FFL-01/B / — | GROZ_Industrial_Price_List_2 p36 | ord_nr | [Not printed] | pending_review |
+| FFL/01/3-4/N / — | GROZ_Industrial_Price_List_2 p36 | ord_nr | [Not printed] | pending_review |
+| FF/FFL/10-ST / — | GROZ_Industrial_Price_List_2 p36 | ord_nr | [Not printed] | pending_review |
+| FF/FFL/10-WB/ST / — | GROZ_Industrial_Price_List_2 p36 | ord_nr | [Not printed] | pending_review |
+| ZSA/CON/FFL/01 / — | GROZ_Industrial_Price_List_2 p36 | ord_nr | [Not printed] | pending_review |
+| FFS/10/BSP / — | GROZ_Industrial_Price_List_2 p36 | ord_nr | [Not printed] | pending_review |
+| FFS/10WB/BSP / — | GROZ_Industrial_Price_List_2 p36 | ord_nr | [Not printed] | pending_review |
+| FF/FFS/10 / — | GROZ_Industrial_Price_List_2 p36 | ord_nr | [Not printed] | pending_review |
+| FF/FFS/10-WB / — | GROZ_Industrial_Price_List_2 p36 | ord_nr | [Not printed] | pending_review |
+| DEFP/12 / — | GROZ_Industrial_Price_List_2 p36 | ord_nr | [Not printed] | pending_review |
+| DEFP/220 / — | GROZ_Industrial_Price_List_2 p36 | ord_nr | [Not printed] | pending_review |
+| AD/40/220/D / — | GROZ_Industrial_Price_List_2 p37 | ord_nr | [Not printed] | pending_review |
+| AD/IOT/40/220 / — | GROZ_Industrial_Price_List_2 p37 | ord_nr | [Not printed] | pending_review |
+| EOP/DEF/DC/12 / — | GROZ_Industrial_Price_List_2 p37 | ord_nr | [Not printed] | pending_review |
+| EOP/DEF/AC/230 / — | GROZ_Industrial_Price_List_2 p37 | ord_nr | [Not printed] | pending_review |
+| KIT/IBC/DEF/1/EU / — | GROZ_Industrial_Price_List_2 p37 | ord_nr | [Not printed] | pending_review |
+| KIT/IBC/DEF/2/EU/D / — | GROZ_Industrial_Price_List_2 p37 | ord_nr | [Not printed] | pending_review |
+| KIT/IBC/DEF/3/EU/D / — | GROZ_Industrial_Price_List_2 p37 | ord_nr | [Not printed] | pending_review |
+| KIT/IBC/DEF/4/EU/D / — | GROZ_Industrial_Price_List_2 p38 | ord_nr | [Not printed] | pending_review |
+| KIT/IBC/DEF/5/EU/D / — | GROZ_Industrial_Price_List_2 p38 | ord_nr | [Not printed] | pending_review |
+| KIT/DRM/DEF/1/EU / — | GROZ_Industrial_Price_List_2 p38 | ord_nr | [Not printed] | pending_review |
+| KIT/DRM/DEF/2/EU/D / — | GROZ_Industrial_Price_List_2 p38 | ord_nr | [Not printed] | pending_review |
+| KIT/DRM/DEF/3/EU/D / — | GROZ_Industrial_Price_List_2 p38 | ord_nr | [Not printed] | pending_review |
+| KIT/DRM/DEF/4/EU/D / — | GROZ_Industrial_Price_List_2 p38 | ord_nr | [Not printed] | pending_review |
+| EDR/55T/AC/EU / — | GROZ_Industrial_Price_List_2 p39 | ord_nr | [Not printed] | pending_review |
+| GNB/SS/25/3R/SPL / — | GROZ_Industrial_Price_List_2 p39 | ord_nr | [Not printed] | pending_review |
+| CMP/12 / — | GROZ_Industrial_Price_List_2 p39 | ord_nr | [Not printed] | pending_review |
+| PRP/01 / — | GROZ_Industrial_Price_List_2 p39 | ord_nr | [Not printed] | pending_review |
+| FCN/NY/HB/3-4 / — | GROZ_Industrial_Price_List_2 p39 | ord_nr | [Not printed] | pending_review |
+| FCNA/SS/HB/3-4 / — | GROZ_Industrial_Price_List_2 p39 | ord_nr | [Not printed] | pending_review |
+| TRL/180H / — | GROZ_Industrial_Price_List_2 p40 | ord_nr | [Not printed] | pending_review |
+| CART/400P / — | GROZ_Industrial_Price_List_2 p40 | ord_nr | [Not printed] | pending_review |
+| CART/400 / — | GROZ_Industrial_Price_List_2 p40 | ord_nr | [Not printed] | pending_review |
+| ABG/1/1-4F/BSP / — | GROZ_Industrial_Price_List_2 p40 | ord_nr | [Not printed] | pending_review |
+| ABG/3/1-4F/BSP / — | GROZ_Industrial_Price_List_2 p40 | ord_nr | [Not printed] | pending_review |
+| FRCLM136134-S/WG / — | GROZ_Industrial_Price_List_2 p40 | ord_nr | [Not printed] | pending_review |
+| FRCLM156334-S/WG / — | GROZ_Industrial_Price_List_2 p40 | ord_nr | [Not printed] | pending_review |
 
 ## Coverage against the PDFs
 
@@ -285,8 +677,9 @@ Unresolved candidates are linked by page position only and must not be shown as 
 | Fluid_Handling_Catalogue_spread.pdf | 372 | 1962 | 1933 | 29 | 0 | 20 | 1942 indexed, 49 missing |
 | FUEL.pdf | 32 | 93 | 83 | 10 | 0 | 0 | — |
 | Hand_Tool_Catalogue_low_res_with_cover.pdf | 246 | 1852 | 1845 | 7 | 0 | 0 | 1781 indexed, 29 missing |
+| GROZ_Industrial_Price_List_2026.pdf | 37 | 1 | 0 | 1 | 0 | 0 | — |
 
-**Gate findings: 119**
+**Gate findings: 120**
 
 - Precision_Catalogue_CA_03.pdf: indexed ORD 01217 (index page ref 12) not in dataset (printed on physical pages none)
 - Precision_Catalogue_CA_03.pdf: indexed ORD 35044 (index page ref 75) not in dataset (printed on physical pages none)
@@ -407,3 +800,4 @@ Unresolved candidates are linked by page position only and must not be shown as 
 - Hand_Tool_Catalogue_low_res_with_cover.pdf: indexed ORD 36619 (index page ref 36) not in dataset (printed on physical pages none)
 - Hand_Tool_Catalogue_low_res_with_cover.pdf: indexed ORD 36636 (index page ref 38) not in dataset (printed on physical pages none)
 - Hand_Tool_Catalogue_low_res_with_cover.pdf: indexed ORD 36637 (index page ref 38) not in dataset (printed on physical pages none)
+- GROZ_Industrial_Price_List_2026.pdf p37: printed ORD not extracted: 22241
