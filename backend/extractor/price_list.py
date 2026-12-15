@@ -79,6 +79,8 @@ class PriceRow:
     picture: Optional[Dict[str, Any]] = None   # {"xref", "rect", "evidence", "page"}
     new: bool = False                 # a red NEW! tag is printed on the row's heading
     continued: bool = False           # the row's heading or group block began on an earlier page
+    heading_page: int = 0             # the page its heading is printed on (an earlier page when the block runs on)
+    group_page: int = 0               # ... and its group heading
 
 
 CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
@@ -154,7 +156,9 @@ class State:
     section: Optional[str] = None
     heading: Optional[str] = None
     heading_new: bool = False
+    heading_page: int = 0
     group: Optional[str] = None
+    group_page: int = 0
     last_product_heading: Optional[str] = None
     heading_features: List[str] = field(default_factory=list)
     group_features: List[str] = field(default_factory=list)
@@ -236,7 +240,7 @@ def read_page(page: pymupdf.Page, pno: int, state: State) -> List[PriceRow]:
             text = clean(" ".join(s.text for s in heading))
             if text != SPARES:
                 state.last_product_heading = text
-            state.heading, state.group = text, None
+            state.heading, state.group, state.heading_page = text, None, pno
             state.heading_new = any(s.text.strip().upper() == "NEW!" for s in ln.spans)
             state.heading_features, state.group_features = [], []
             state.ungrouped_rows = False
@@ -252,7 +256,7 @@ def read_page(page: pymupdf.Page, pno: int, state: State) -> List[PriceRow]:
                 state.heading, state.heading_new, state.heading_features = None, False, []
                 state.last_product_heading = None
                 state.ungrouped_rows = False
-            state.group = clean(" ".join(s.text for s in group))
+            state.group, state.group_page = clean(" ".join(s.text for s in group)), pno
             state.group_features = []
             feature_target = "group"
             starts.append((i, "group"))
@@ -327,6 +331,8 @@ def _row(ln: Line, cols: Columns, pno: int, state: State) -> PriceRow:
         features=list(state.heading_features) + list(state.group_features),
         description="", row_text="", rect=(0, 0, 0, 0), band=(0, 0),
         new=state.heading_new,
+        heading_page=state.heading_page if state.heading else 0,
+        group_page=state.group_page if state.group else 0,
     )
 
 
@@ -453,6 +459,18 @@ def title_of(row: PriceRow) -> Tuple[Optional[str], Optional[str]]:
     return row.heading or row.group, None
 
 
+def title_page(row: PriceRow) -> int:
+    """The page the product's title (title_of) is printed on: the row's own page, or for a block that runs on to
+    the next page the page its heading or group heading is printed on."""
+    if row.heading == SPARES:
+        return row.page  # a spare's title is its own row's description
+    if row.group and ":" not in row.group:
+        return row.group_page or row.page
+    if row.heading:
+        return row.heading_page or row.page
+    return row.group_page or row.page
+
+
 def records(doc: pymupdf.Document, pdf: str, extractor, pages: Optional[Sequence[int]] = None) -> List[ProductRecord]:
     """One product record per price-list row (the website shows only those no catalogue prints)."""
     rows = read_price_list(doc, pages)
@@ -470,6 +488,9 @@ def records(doc: pymupdf.Document, pdf: str, extractor, pages: Optional[Sequence
             specs["price_list_heading"] = range_heading
         if row.section or row.chapter:
             specs["catalogue_section"] = row.section or row.chapter
+        printed_on = title_page(row)
+        if printed_on != row.page:  # the title is the heading of a block that began on an earlier page (p37 -> p38)
+            specs["title_page"] = printed_on
         images = []
         if row.picture:
             pic_page = row.picture["page"]

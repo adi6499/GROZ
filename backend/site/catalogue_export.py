@@ -240,8 +240,8 @@ SPEC_LABELS: Dict[str, str] = {
 }
 SPEC_ORDER = list(SPEC_LABELS)
 # Kept in the record (where it was printed) but not listed as a specification: the price list section decides the
-# product's category.
-HIDDEN_SPECS = {"catalogue_section"}
+# product's category; title_page is the page a run-on block's heading is printed on (its title's evidence).
+HIDDEN_SPECS = {"catalogue_section", "title_page"}
 
 EVIDENCE_LABELS = {
     "direct_product": "Catalogue image labelled with this product's code",
@@ -462,10 +462,18 @@ def price_list_title(r: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     """A price-list product's title, as printed (backend/extractor/price_list.py title_of)."""
     if not r.get("sub_title"):
         return None
-    page = r["physical_page_number"]
-    spare_of = (r.get("specifications") or {}).get("price_list_heading")
-    evidence = (f"printed in the product's own row under the SPARES heading of \"{spare_of}\" on page {page} of the {PL_TITLE}"
-                if spare_of else f"the heading printed above the product's row on page {page} of the {PL_TITLE}")
+    row_page = r["physical_page_number"]
+    specs = r.get("specifications") or {}
+    page = int(specs.get("title_page") or row_page)
+    spare_of = specs.get("price_list_heading")
+    if spare_of:
+        evidence = (f"Printed in the product's own row under the SPARES heading of \"{spare_of}\" (PDF page {page} of the "
+                    f"{PL_TITLE}).")
+    elif page != row_page:
+        evidence = (f"Heading printed above the product's block in the {PL_TITLE} (PDF page {page}); the block runs on to "
+                    f"the next page, where the product's row is (PDF page {row_page}).")
+    else:
+        evidence = f"Heading printed above the product's row in the {PL_TITLE} (PDF page {page})."
     return {"text": r["sub_title"], "rule": "price list heading", "pdf_page": page, "evidence": evidence}
 
 
@@ -473,6 +481,9 @@ def read_prices(pdfs: Tuple[str, ...], pdf_root: str = ".") -> Tuple[List[price_
     """(every price-list row, {code: row} of the codes with one price, conflicts) of the given price lists."""
     rows: List[price_list.PriceRow] = []
     for pdf in pdfs:
+        if not os.path.isfile(os.path.join(pdf_root, pdf)):
+            raise FileNotFoundError(f"{pdf} is not in this folder (it is not in git): the site data needs it for the "
+                                    "prices. Copy the price list PDF here under that name, then build again.")
         with pymupdf.open(os.path.join(pdf_root, pdf)) as doc:
             rows += price_list.read_price_list(doc, PL_PAGES)
     index, conflicts = price_list.price_index(rows)

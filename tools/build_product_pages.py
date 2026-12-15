@@ -296,9 +296,7 @@ def product_page(p: Dict[str, Any], proof: Optional[Dict[str, Any]] = None) -> s
       <p class="pp-eyebrow">{esc(p.get('brand') or 'GROZ')} · {esc(p['category'])}</p>
       <h1>{esc(title or p.get('cat_nr') or 'GROZ product')}</h1>
       <p class="pp-codes">{f"CAT NR <b>{esc(p['cat_nr'])}</b>" if p.get('cat_nr') else ""}{" · " if p.get('cat_nr') and p.get('ord_nr') else ""}{f"ORD NR <b>{esc(p['ord_nr'])}</b>" if p.get('ord_nr') else ""}</p>
-      {price_html(p)}
-      {features_html(p)}
-      <table class="pp-specs"><caption>As printed in the {"catalogue" if pdf_href else "price list"}</caption>
+{"".join(f"      {x}{chr(10)}" for x in (price_html(p), features_html(p)) if x)}      <table class="pp-specs"><caption>As printed in the {"catalogue" if pdf_href else "price list"}</caption>
 {"".join(f"        <tr><th scope='row'>{esc(label)}</th><td>{esc(value)}</td></tr>{chr(10)}" for label, value in rows)}      </table>
       {review}
       <p class="pp-actions"><a class="pp-btn" href="../#p-{esc(p['id'])}">Ask for a quote</a>{f'''

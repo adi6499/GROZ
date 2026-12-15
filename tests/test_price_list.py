@@ -160,3 +160,12 @@ def test_blocks_that_run_on_keep_their_own_picture_and_heading(rows):
         assert (by[code].heading, by[code].group, by[code].features) == (None, "WITH WHEELS", [])
     assert by["V25/3R/SPL/F"].heading == "ROTARY BARREL PUMP"
     assert by["FM/OV-10/BSP"].picture["xref"] != 0
+
+
+def test_a_run_on_block_keeps_the_page_its_heading_is_printed_on(rows):
+    """TOTE TRANSFER KITS is printed on page 37; two of its kits are on page 38 (rules 4.0.3)."""
+    kits = {r.cat_nr: r for r in rows if r.cat_nr.startswith("KIT/IBC/DEF/")}
+    assert kits["KIT/IBC/DEF/4/EU/D"].page == 38 and pl.title_of(kits["KIT/IBC/DEF/4/EU/D"])[0] == "TOTE TRANSFER KITS"
+    assert pl.title_page(kits["KIT/IBC/DEF/4/EU/D"]) == pl.title_page(kits["KIT/IBC/DEF/5/EU/D"]) == 37
+    assert pl.title_page(kits["KIT/IBC/DEF/1/EU"]) == kits["KIT/IBC/DEF/1/EU"].page == 37
+    assert all(pl.title_page(r) == r.page for r in rows if not r.continued)

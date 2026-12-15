@@ -9,8 +9,9 @@ import re
 import pymupdf
 import pytest
 
-from backend.site.catalogue_export import (CATALOGUES, DATASET, LEFT_OUT, SITE_DATA, TITLE_REVIEW, build, category_for, display_methods,
-                                           export_record, fuel_duplicates, workshop_repeats, heading_text, load_pending_corrections,
+from backend.site.catalogue_export import (CATALOGUES, DATASET, HIDDEN_SPECS, LEFT_OUT, PL_PDF, PL_SECTIONS, SITE_DATA, TITLE_REVIEW,
+                                           build, category_for, display_methods, export_record, fuel_duplicates,
+                                           price_list_repeats, workshop_repeats, heading_text, load_pending_corrections,
                                            title_review_rows)
 from backend.site.titles import relation
 
@@ -24,13 +25,16 @@ def dataset():
 @pytest.fixture(scope="module")
 def source(dataset):
     """The dataset records the site shows: every one, except the Fuel CAT 400 products that CC-07 also
-    prints (same order number), which are shown once, from CC-07, and the catalogues left out of the site
-    (Estwing, replaced by GROZ's own hammers on 24 Nov 2026)."""
+    prints (same order number), which are shown once, from CC-07, the catalogues left out of the site
+    (Estwing, replaced by GROZ's own hammers on 24 Nov 2026), Workshop Tools CB-05 products printed again, and
+    price-list rows whose CAT NR a catalogue prints (14 Dec 2026: the catalogue's product carries their MRP)."""
     shown = [r for r in dataset if r["source_pdf"] not in LEFT_OUT]
     dups = {id(r) for r in fuel_duplicates(shown)}
     shown = [r for r in shown if id(r) not in dups]
     repeats = {id(r) for r in workshop_repeats(shown)}  # Workshop Tools CB-05 products shown once
-    return [r for r in shown if id(r) not in repeats]
+    shown = [r for r in shown if id(r) not in repeats]
+    pl_repeats = {id(r) for r in price_list_repeats(shown)}  # price-list rows a catalogue already prints
+    return [r for r in shown if id(r) not in pl_repeats]
 
 
 @pytest.fixture(scope="module")
@@ -51,7 +55,10 @@ def test_only_estwing_and_fuel_cat_400_duplicates_of_cc07_products_are_left_out(
     assert not any(c["pdf"] in LEFT_OUT for c in site["catalogues"])
     left_out = fuel_duplicates(dataset)
     repeats = site["meta"]["workshop_repeats_left_out"]
-    assert len(dataset) - len(estwing) - len(source) - repeats == len(left_out) == site["meta"]["fuel_duplicates_left_out"] == 73
+    pl_repeats = site["meta"]["price_list_repeats_left_out"]
+    assert pl_repeats == 315  # GROZ Industrial Price List 2026 rows a catalogue already prints (one printed twice)
+    assert (len(dataset) - len(estwing) - len(source) - repeats - pl_repeats == len(left_out)
+            == site["meta"]["fuel_duplicates_left_out"] == 73)
     cc07 = [r for r in dataset if r["source_pdf"] == "Fluid_Handling_Catalogue_spread.pdf"]
     ords, cats = {r["ord_nr"] for r in cc07 if r["ord_nr"]}, {r["cat_nr"] for r in cc07 if r["cat_nr"]}
     assert all(r["source_pdf"] == "FUEL.pdf" and (r["ord_nr"] in ords if r["ord_nr"] else r["cat_nr"] in cats) for r in left_out)
@@ -71,7 +78,8 @@ def test_no_specification_is_invented(source, site):
     for r, p in zip(source, site["products"]):
         shown = {s["key"]: s["value"] for s in p["specs"]}
         withheld = {u["key"] for u in p["under_review"]}
-        assert set(shown) | withheld == {k for k, v in r["specifications"].items() if v not in (None, "")}
+        assert set(shown) | withheld == {k for k, v in r["specifications"].items()
+                                         if v not in (None, "") and k not in HIDDEN_SPECS}
         for key, value in shown.items():
             assert value == str(r["specifications"][key])
 
@@ -146,7 +154,9 @@ def test_categories_follow_the_source_catalogue(source, site):
     names a battery)."""
     for r, p in zip(source, site["products"]):
         assert p["category"] == category_for(r, p["title"])
-        if r["source_pdf"] not in ("Fluid_Handling_Catalogue_spread.pdf", "Hand_Tool_Catalogue_low_res_with_cover.pdf"):
+        if r["source_pdf"] == PL_PDF:  # the price list: the section (chapter) the row is printed in
+            assert p["category"] in set(PL_SECTIONS.values()) | {"Battery Grease Guns"}, (p["cat_nr"], p["category"])
+        elif r["source_pdf"] not in ("Fluid_Handling_Catalogue_spread.pdf", "Hand_Tool_Catalogue_low_res_with_cover.pdf"):
             assert p["category"] == CATALOGUES[r["source_pdf"]]["category"]
     assert sum(c["records"] for c in site["categories"]) == len(source)
 
@@ -202,7 +212,7 @@ def test_every_display_title_is_printed_on_its_cited_page(site):
             assert p["title_source"] is None and p["catalogue"]["pdf"] in ("Fluid_Handling_Catalogue_spread.pdf",
                                                                            "Hand_Tool_Catalogue_low_res_with_cover.pdf")
             continue
-        assert p["title_source"]["rule"] in {"above", "page", "spread", "facing", "contents"}
+        assert p["title_source"]["rule"] in {"above", "page", "spread", "facing", "contents", "price list heading"}
         key = (p["catalogue"]["pdf"], p["title_source"]["pdf_page"])
         if key not in pages:
             with pymupdf.open(key[0]) as doc:
@@ -212,7 +222,10 @@ def test_every_display_title_is_printed_on_its_cited_page(site):
             assert f"contents on PDF page {key[1]}" in p["title_source"]["evidence"]
             continue
         assert f"PDF page {key[1]}" in p["title_source"]["evidence"]
-        if p["title_source"]["rule"] != "facing":
+        if p["title_source"]["rule"] == "price list heading" and key[1] != p["page"]:
+            # a price-list block that runs on to the next page: its heading is printed on the page before the row
+            assert key[1] == p["page"] - 1 and f"row is (PDF page {p['page']})" in p["title_source"]["evidence"]
+        elif p["title_source"]["rule"] != "facing":
             assert key[1] == p["page"]
 
 
