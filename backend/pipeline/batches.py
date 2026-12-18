@@ -90,10 +90,21 @@ BATCHES: Dict[str, Batch] = {
         approved=True,
         reader="price_list",
     ),
+    "batch_5_powertools": Batch(
+        "batch_5_powertools",
+        "GROZ Power Tools catalogue (Cordless & Corded, printed December 2026; the owner's file 'Power Tools - Cordless & "
+        "Corded.pdf', kept as GROZ_Power_Tools_2026.pdf): all 26 pages, one record per CAT NR. row of an ORDERING "
+        "INFORMATION table (rules 4.1.0, backend/extractor/power_tools.py): cordless impact wrenches and drill driver, "
+        "angle grinders, rotary hammers, marble cutters, cut-off saw, blower, heat gun, drills and demolition hammers. "
+        "Approved by the project owner on 18 Dec 2026 (\"Can you add these new products to Groz and sales booth app\").",
+        (Source("GROZ_Power_Tools_2026.pdf"),),
+        approved=True,
+        reader="power_tools",
+    ),
 }
 
 BATCH_ORDER = ("batch_1", "batch_2", "batch_3_pilot", "batch_3_fluid", "batch_3_striking", "batch_3_workshop",
-               "batch_4_pricelist")
+               "batch_4_pricelist", "batch_5_powertools")
 
 # Batch 3 catalogues: only the pages listed here may be processed, so no batch definition (or edit of
 # one) can run more of them by accident. Hand Tool: the striking-tools pages 8-47 approved for

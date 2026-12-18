@@ -57,6 +57,19 @@ PL_NOTE = ("MRP in Indian rupees, inclusive of all taxes and duties, from the GR
            "Prices are subject to change; those ruling on the date of dispatch apply.")
 PRICE_LISTS: Tuple[str, ...] = (PL_PDF,)
 PREVIEW_PRICE_LISTS: Tuple[str, ...] = (PL_PDF,)
+
+# The GROZ Power Tools catalogue (Cordless & Corded, December 2026; batch_5_powertools, 18 Dec 2026). Published like
+# the other catalogues.
+PT_PDF = "GROZ_Power_Tools_2026.pdf"
+PT_TITLE = "GROZ Power Tools 2026"
+# Codes a catalogue prints differently from the price list, for the same product: the catalogue's code -> the price
+# list's. The Power Tools catalogue (Dec 2026) prints the 400 Nm impact wrench as BIW/1-2/400X/... ("400 NM
+# (X-RANGE)"), the price list (Aug 2026) as BIW/1-2/400/...: the same 1/2" drive, 400 Nm, 20V 4000 mAh battery and
+# the same 1-battery (L1) / 2-battery (L2) kits. The catalogue's product is shown with the price list's MRP.
+PRICE_ALIASES: Dict[str, str] = {
+    "BIW/1-2/400X/20-4/L1/EU": "BIW/1-2/400/20-4/L1/EU",
+    "BIW/1-2/400X/20-4/L2/EU": "BIW/1-2/400/20-4/L2/EU",
+}
 PRICES = os.path.join("site", "data", "prices.json")       # MRP by product id, read by site/quote.php
 PRICE_REPORT = os.path.join("review", "price_list_2026.csv")  # every price-list row and where it went
 PREVIEW_GLOB = os.path.join("review", "preview_*.csv")
@@ -101,6 +114,11 @@ CATALOGUES: Dict[str, Dict[str, str]] = {
     "FUEL.pdf": {
         "category": "Fuel & DEF Handling", "brand": "GROZ", "title": "GROZ Fuel Equipment CAT 400",
         "art": "fuel", "blurb": "Fuel pumps, meters, nozzles & filters"},
+    # The Power Tools catalogue (December 2026, batch_5_powertools): its cordless chapters are Cordless Tools, the
+    # corded ones Corded Power Tools (category_for).
+    PT_PDF: {
+        "category": "Corded Power Tools", "brand": "GROZ", "title": PT_TITLE,
+        "art": "drill", "blurb": "Cordless impact wrenches & drill driver, grinders, hammers, drills, cutters, blower & heat gun"},
     # The price list: the products no catalogue prints (cordless tools, new lights, DEF kits ...). Its PDF is a
     # dealer copy for India and SAARC nations, so it is not published: no link to it (`public` False).
     PL_PDF: {
@@ -108,7 +126,7 @@ CATALOGUES: Dict[str, Dict[str, str]] = {
         "art": "drill", "blurb": "Products from GROZ's newest price list that no catalogue here prints", "public": False},
 }
 CATALOGUE_ORDER = ("tools_storage.pdf", "GROZ_LIGHTING_GL-10_1.pdf", "Hand_Tool_Catalogue_low_res_with_cover.pdf",
-                   "Precision_Catalogue_CA_03.pdf", "Fluid_Handling_Catalogue_spread.pdf", "FUEL.pdf", PL_PDF)
+                   "Precision_Catalogue_CA_03.pdf", "Fluid_Handling_Catalogue_spread.pdf", "FUEL.pdf", PT_PDF, PL_PDF)
 
 # Catalogues whose records stay in the dataset but are not shown on the website, with the reason.
 LEFT_OUT: Dict[str, str] = {
@@ -144,6 +162,7 @@ CATEGORY_INFO: Dict[str, Tuple[str, str]] = {
     "Air Handling": ("air", "Regulators, filters, lubricators, blow guns, couplers & tyre gauges"),
     "Battery Grease Guns": ("drill", "Battery powered & rechargeable grease guns"),
     "Cordless Tools": ("drill", "Cordless drill drivers & impact wrenches, batteries & chargers"),
+    "Corded Power Tools": ("drill", "Angle grinders, rotary & demolition hammers, drills, cutters, blower & heat gun"),
 }
 
 # The price list's printed sections (9 pt headings and orange chapter labels) and the category each is filed under.
@@ -217,6 +236,9 @@ def category_for(r: Dict[str, Any], title: Optional[str]) -> str:
         m = re.match(r"\d+", str(r.get("catalog_page_label") or ""))
         printed = int(m.group()) if m else int(r.get("physical_page_number") or 0) - 2
         cat = next((name for lo, hi, name in HT_SECTIONS if lo <= printed <= hi), cat)
+    elif r["source_pdf"] == PT_PDF:
+        cordless = (r.get("specifications") or {}).get("catalogue_section") == "CORDLESS"
+        cat = "Cordless Tools" if cordless else "Corded Power Tools"
     elif r["source_pdf"] == PL_PDF:
         cat = PL_SECTIONS.get((r.get("specifications") or {}).get("catalogue_section"), "Other")
         if title and re.search(r"battery", title, re.I) and re.search(r"grease gun", title, re.I):
@@ -237,6 +259,7 @@ SPEC_LABELS: Dict[str, str] = {
     "head_weight": "Head weight", "weight": "Weight", "overall_length": "Overall length", "length": "Length",
     "handle_length": "Handle length", "spring_steel_bars": "Spring steel bars",
     "price_list_heading": "Spare part for (printed heading)",
+    "accessories_included": "Accessories included", "applications": "Applications",
 }
 SPEC_ORDER = list(SPEC_LABELS)
 # Kept in the record (where it was printed) but not listed as a specification: the price list section decides the
@@ -446,7 +469,7 @@ def price_list_repeats(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Price-list products that a catalogue on the site also prints (the same CAT NR.): the catalogue's product
     is shown (with the price list's MRP), the price list's record is not. Also a code the price list prints twice
     is shown once."""
-    shown = {price_list.code_key(r.get("cat_nr")) for r in records if r["source_pdf"] != PL_PDF and r.get("cat_nr")}
+    shown = {price_code(r.get("cat_nr")) for r in records if r["source_pdf"] != PL_PDF and r.get("cat_nr")}
     out, seen = [], set()
     for r in records:
         if r["source_pdf"] != PL_PDF:
@@ -475,6 +498,23 @@ def price_list_title(r: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     else:
         evidence = f"Heading printed above the product's row in the {PL_TITLE} (PDF page {page})."
     return {"text": r["sub_title"], "rule": "price list heading", "pdf_page": page, "evidence": evidence}
+
+
+def power_tools_title(r: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """A Power Tools catalogue product's title: its chapter title, as printed (backend/extractor/power_tools.py)."""
+    if not r.get("sub_title"):
+        return None
+    page = int((r.get("specifications") or {}).get("title_page") or r["physical_page_number"])
+    return {"text": r["sub_title"], "rule": "chapter title", "pdf_page": page,
+            "evidence": f"Chapter title printed at the top of PDF page {page} of the {PT_TITLE} catalogue, whose ordering "
+                        f"table lists this product."}
+
+
+def price_code(cat_nr: Optional[str]) -> str:
+    """The code a product's MRP is looked up under in the price list: its own CAT NR., or the price list's name for it
+    (PRICE_ALIASES)."""
+    k = price_list.code_key(cat_nr)
+    return PRICE_ALIASES.get(k, k)
 
 
 def read_prices(pdfs: Tuple[str, ...], pdf_root: str = ".") -> Tuple[List[price_list.PriceRow], Dict[str, price_list.PriceRow], Dict[str, Any]]:
@@ -521,7 +561,8 @@ def build(dataset_path: str = DATASET, preview_glob: str = PREVIEW_GLOB, pdf_roo
     reader = TitleReader(pdf_root)
     try:
         display = display_methods()
-        items = [export_record(r, pending, price_list_title(r) if r["source_pdf"] == PL_PDF else reader.title_for(r),
+        items = [export_record(r, pending, price_list_title(r) if r["source_pdf"] == PL_PDF
+                               else power_tools_title(r) if r["source_pdf"] == PT_PDF else reader.title_for(r),
                                verification.state_for(ledger, record_id(r), r), base, display)
                  for r, base in sources]
     finally:
@@ -533,7 +574,7 @@ def build(dataset_path: str = DATASET, preview_glob: str = PREVIEW_GLOB, pdf_roo
         raise ValueError(f"Record ids are not unique: {duplicates[:5]}")
     price_rows, prices, conflicts = read_prices(price_lists, pdf_root) if price_lists else ([], {}, {})
     for i in items:
-        row = prices.get(price_list.code_key(i["cat_nr"])) if i["cat_nr"] else None
+        row = prices.get(price_code(i["cat_nr"])) if i["cat_nr"] else None
         if row is not None:
             i["price"] = price_of(row)
     by_cat = Counter(i["category"] for i in items)
@@ -647,7 +688,7 @@ def write_price_report(data: Dict[str, Any], price_lists: Tuple[str, ...], path:
     by_code: Dict[str, List[Dict[str, Any]]] = {}
     for p in data["products"]:
         if p.get("cat_nr"):
-            by_code.setdefault(price_list.code_key(p["cat_nr"]), []).append(p)
+            by_code.setdefault(price_code(p["cat_nr"]), []).append(p)
     out = []
     for r in rows:
         k = price_list.code_key(r.cat_nr)

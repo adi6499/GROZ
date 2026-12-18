@@ -287,7 +287,8 @@ function renderError(err) {
 
 // The catalogues the flipbook can show (flipbook.mjs CATALOGUES); others get no flipbook link.
 const FLIPBOOK_PDFS = new Set(["GROZ_LIGHTING_GL-10_1.pdf", "tools_storage.pdf", "Hand_Tool_Catalogue_low_res_with_cover.pdf",
-  "Precision_Catalogue_CA_03.pdf", "groz-lubrication-equipments.pdf", "Fluid_Handling_Catalogue_spread.pdf", "FUEL.pdf"]);
+  "Precision_Catalogue_CA_03.pdf", "groz-lubrication-equipments.pdf", "Fluid_Handling_Catalogue_spread.pdf", "FUEL.pdf",
+  "GROZ_Power_Tools_2026.pdf"]);
 
 // ?data=preview: the local preview of newly extracted products that are not approved yet
 // (site/data/catalogue.preview.json, built by build_site_data.py --preview; never deployed).

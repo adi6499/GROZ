@@ -91,6 +91,18 @@ const CATALOGUES = {
     art: "fuel",
     companionText: "Fuel & DEF Handling",
   },
+  // GROZ Power Tools (Cordless & Corded, December 2026), added 18 Dec 2026 with its products (batch_5_powertools).
+  "GROZ_Power_Tools_2026.pdf": {
+    id: "powertools",
+    title: "GROZ Power Tools 2026",
+    pdf: "GROZ_Power_Tools_2026.pdf",
+    href: "../GROZ_Power_Tools_2026.pdf",
+    folder: "assets/flipbook/powertools",
+    pageCount: 26,
+    size: "6.3 MB",
+    art: "drill",
+    companionText: "Cordless & Corded Power Tools",
+  },
 };
 
 // ---------------------------------------------------------------- Audio Synthesis (Web Audio API)

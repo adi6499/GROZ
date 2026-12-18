@@ -156,6 +156,8 @@ def test_categories_follow_the_source_catalogue(source, site):
         assert p["category"] == category_for(r, p["title"])
         if r["source_pdf"] == PL_PDF:  # the price list: the section (chapter) the row is printed in
             assert p["category"] in set(PL_SECTIONS.values()) | {"Battery Grease Guns"}, (p["cat_nr"], p["category"])
+        elif r["source_pdf"] == "GROZ_Power_Tools_2026.pdf":  # its cordless and corded sections
+            assert p["category"] in {"Cordless Tools", "Corded Power Tools"}, (p["cat_nr"], p["category"])
         elif r["source_pdf"] not in ("Fluid_Handling_Catalogue_spread.pdf", "Hand_Tool_Catalogue_low_res_with_cover.pdf"):
             assert p["category"] == CATALOGUES[r["source_pdf"]]["category"]
     assert sum(c["records"] for c in site["categories"]) == len(source)
@@ -212,7 +214,8 @@ def test_every_display_title_is_printed_on_its_cited_page(site):
             assert p["title_source"] is None and p["catalogue"]["pdf"] in ("Fluid_Handling_Catalogue_spread.pdf",
                                                                            "Hand_Tool_Catalogue_low_res_with_cover.pdf")
             continue
-        assert p["title_source"]["rule"] in {"above", "page", "spread", "facing", "contents", "price list heading"}
+        assert p["title_source"]["rule"] in {"above", "page", "spread", "facing", "contents", "price list heading",
+                                             "chapter title"}
         key = (p["catalogue"]["pdf"], p["title_source"]["pdf_page"])
         if key not in pages:
             with pymupdf.open(key[0]) as doc:
@@ -225,6 +228,8 @@ def test_every_display_title_is_printed_on_its_cited_page(site):
         if p["title_source"]["rule"] == "price list heading" and key[1] != p["page"]:
             # a price-list block that runs on to the next page: its heading is printed on the page before the row
             assert key[1] == p["page"] - 1 and f"row is (PDF page {p['page']})" in p["title_source"]["evidence"]
+        elif p["title_source"]["rule"] == "chapter title" and key[1] != p["page"]:
+            assert key[1] == p["page"] - 1   # Power Tools: the ordering table is on the page after the chapter page
         elif p["title_source"]["rule"] != "facing":
             assert key[1] == p["page"]
 

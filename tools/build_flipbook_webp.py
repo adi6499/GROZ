@@ -43,8 +43,9 @@ FOLDER_PDFS = {
     "lubrication": "groz-lubrication-equipments.pdf",
     "fluid": "Fluid_Handling_Catalogue_spread.pdf",
     "fuel": "FUEL.pdf",
+    "powertools": "GROZ_Power_Tools_2026.pdf",
 }
-PDF_ONLY = ("fluid", "fuel", "handtool")  # added 21 Oct 2026 / 24 Nov 2026, when their products went live
+PDF_ONLY = ("fluid", "fuel", "handtool", "powertools")  # added 21 Oct / 24 Nov / 18 Dec 2026, with their products
 
 
 def stale(src, dst, force):
