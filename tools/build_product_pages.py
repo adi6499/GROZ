@@ -55,6 +55,7 @@ GROUP_OF = {
     "Waste Oil Handling": "Lubrication", "Drum Handling": "Lubrication", "Fuel & DEF Handling": "Fuel & DEF",
     "Air Handling": "Air Tools", "LED Worklights": "Lighting", "Striking Tools": "Hand Tools",
     "Tool Storage": "Mechanic's Tools", "Battery Grease Guns": "Power Tools", "Cordless Tools": "Power Tools",
+    "Corded Power Tools": "Power Tools",
     "Precision Tools": "Precision Tools",
 }
 # Same theme as the catalogue page: the visitor's choice if any, else the device setting.

@@ -261,7 +261,17 @@ SPEC_LABELS: Dict[str, str] = {
     "price_list_heading": "Spare part for (printed heading)",
     "accessories_included": "Accessories included", "applications": "Applications",
 }
-SPEC_ORDER = list(SPEC_LABELS)
+# Long lists go after the measured specifications (power, speed, capacity), which come first on a card.
+SPEC_LAST = ("accessories_included", "applications")
+SPEC_ORDER = [k for k in SPEC_LABELS if k not in SPEC_LAST]
+
+
+def spec_rank(key: str) -> Tuple[int, str]:
+    """Where a specification is listed: the known ones in SPEC_LABELS order, then the printed labels (A-Z), then
+    the long lists (SPEC_LAST)."""
+    if key in SPEC_LAST:
+        return len(SPEC_ORDER) + 1 + SPEC_LAST.index(key), key
+    return (SPEC_ORDER.index(key) if key in SPEC_ORDER else len(SPEC_ORDER)), key
 # Kept in the record (where it was printed) but not listed as a specification: the price list section decides the
 # product's category; title_page is the page a run-on block's heading is printed on (its title's evidence).
 HIDDEN_SPECS = {"catalogue_section", "title_page"}
@@ -387,7 +397,7 @@ def export_record(r: Dict[str, Any], pending: Dict[Tuple[str, int, str, str], st
     status, status_label, review_notes, verified_info = _review_overlay(r, decision)
     specs_in = r.get("specifications") or {}
     specs, under_review = [], []
-    for key in sorted(specs_in, key=lambda k: (SPEC_ORDER.index(k) if k in SPEC_ORDER else len(SPEC_ORDER), k)):
+    for key in sorted(specs_in, key=spec_rank):
         value = specs_in[key]
         if value is None or value == "" or key in HIDDEN_SPECS:
             continue
@@ -553,8 +563,17 @@ def build(dataset_path: str = DATASET, preview_glob: str = PREVIEW_GLOB, pdf_roo
     sources = [(r, b) for r, b in sources if id(r) not in dups]
     repeats = {id(r) for r in workshop_repeats([r for r, _ in sources])}
     sources = [(r, b) for r, b in sources if id(r) not in repeats]
-    pl_repeats = {id(r) for r in price_list_repeats([r for r, _ in sources])}
+    pl_repeat_records = price_list_repeats([r for r, _ in sources])
+    pl_repeats = {id(r) for r in pl_repeat_records}
     sources = [(r, b) for r, b in sources if id(r) not in pl_repeats]
+    # Price-list products that had their own page until a later catalogue printed them keep working links: old id ->
+    # the catalogue product's id (site/assets/js/app.mjs opens the new one). So far: the cordless tools, shown from the
+    # price list from 15 Dec 2026 and from the Power Tools catalogue since 18 Dec 2026. (Price-list rows that an older
+    # catalogue already printed never had a page, so they are not listed.)
+    by_price_code = {price_code(r.get("cat_nr")): record_id(r) for r, _ in sources
+                     if r["source_pdf"] == PT_PDF and r.get("cat_nr")}
+    moved = {record_id(r): by_price_code[price_code(r.get("cat_nr"))] for r in pl_repeat_records
+             if price_code(r.get("cat_nr")) in by_price_code}
     records = [r for r, _ in sources]
     pending = load_pending_corrections(preview_glob)
     ledger = verification.load_ledger(ledger_path)
@@ -608,6 +627,7 @@ def build(dataset_path: str = DATASET, preview_glob: str = PREVIEW_GLOB, pdf_roo
             "fuel_duplicates_left_out": len(fuel_dups),
             "workshop_repeats_left_out": len(repeats),
             "price_list_repeats_left_out": len(pl_repeats),
+            "moved": dict(sorted(moved.items())),
             **({"prices": {"list": PL_TITLE, "currency": "INR", "market": PL_MARKET, "note": PL_NOTE, "rows": len(price_rows),
                            "codes_priced": len(prices), "codes_with_two_prices": sorted(conflicts),
                            "products_priced": sum(1 for i in items if i.get("price"))}} if price_lists else {}),

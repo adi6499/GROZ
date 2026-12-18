@@ -164,7 +164,10 @@ function setProductHash(id) {
 
 /** Opens the product a "#p-<id>" address names (on load, or when the address changes). */
 function openFromHash() {
-  const id = core.idFromHash(location.hash);
+  let id = core.idFromHash(location.hash);
+  // a product now shown from another catalogue (meta.moved: old id -> new id) opens under its new id
+  const moved = state.data?.meta?.moved?.[id];
+  if (moved && state.byId.has(moved)) { id = moved; setProductHash(id); }
   if (!id || !state.products.length || state.detailId === id) return;
   if (!state.byId.has(id)) {
     notify("That product is not in the catalogue any more.");

@@ -85,7 +85,7 @@ class ReviewStore:
             {"key": "box_qty", "label": "Box quantity", "value": None if r.get("box_qty") is None else str(r["box_qty"])},
         ]
         specs = r.get("specifications") or {}
-        for key in sorted(specs, key=lambda k: (cx.SPEC_ORDER.index(k) if k in cx.SPEC_ORDER else len(cx.SPEC_ORDER), k)):
+        for key in sorted(specs, key=cx.spec_rank):
             if specs[key] not in (None, ""):
                 values.append({"key": f"specifications.{key}", "label": cx.spec_label(key), "value": str(specs[key])})
         image = cx._image(r)

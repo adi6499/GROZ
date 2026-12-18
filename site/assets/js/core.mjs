@@ -40,7 +40,8 @@ export const GROUPS = [
   { name: "Hand Tools", art: "sledge", categories: ["Striking Tools", "Hacksaw Frames & Blades", "Vices & Clamps", "Woodworking Tools",
     "Spanners & Wrenches", "Pliers & Cutters", "Measuring & Marking", "Taps, Dies & Holders", "Specialty Hand Tools"] },
   { name: "Mechanic's Tools", art: "storage", categories: ["Tool Storage", "Sockets & Accessories", "Torque Tools", "Automotive Tools & Accessories"] },
-  { name: "Power Tools", art: "drill", categories: ["Cordless Tools", "Battery Grease Guns"], range: "Cordless impact wrenches, drill drivers & grease guns" },
+  // + Corded Power Tools: the corded chapters of the Power Tools catalogue (18 Dec 2026).
+  { name: "Power Tools", art: "drill", categories: ["Cordless Tools", "Corded Power Tools", "Battery Grease Guns"], range: "Cordless and corded power tools & battery grease guns" },
   { name: "New & Exciting", art: "spark", categories: [], range: "GROZ's newest products" },
   { name: "Precision Tools", art: "measure", categories: ["Precision Tools"] },
 ];
