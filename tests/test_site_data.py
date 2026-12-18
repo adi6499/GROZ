@@ -56,7 +56,9 @@ def test_only_estwing_and_fuel_cat_400_duplicates_of_cc07_products_are_left_out(
     left_out = fuel_duplicates(dataset)
     repeats = site["meta"]["workshop_repeats_left_out"]
     pl_repeats = site["meta"]["price_list_repeats_left_out"]
-    assert pl_repeats == 315  # GROZ Industrial Price List 2026 rows a catalogue already prints (one printed twice)
+    # GROZ Industrial Price List 2026 rows a catalogue already prints (one printed twice): 315, + 8 cordless tools
+    # since the Power Tools catalogue (18 Dec 2026)
+    assert pl_repeats == 323
     assert (len(dataset) - len(estwing) - len(source) - repeats - pl_repeats == len(left_out)
             == site["meta"]["fuel_duplicates_left_out"] == 73)
     cc07 = [r for r in dataset if r["source_pdf"] == "Fluid_Handling_Catalogue_spread.pdf"]
