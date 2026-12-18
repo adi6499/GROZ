@@ -1,0 +1,2556 @@
+[
+  {
+    "product_name": "BIW/1-2/400X/20-4/L1/EU",
+    "cat_nr": "BIW/1-2/400X/20-4/L1/EU",
+    "ord_nr": null,
+    "sub_title": "Cordless Impact Wrenches",
+    "description": "Strong yet lightweight composite construction, evenly balanced design & compact profile makes the GROZ Cordless Impact Wrenches ideal to get THE JOB DONE",
+    "features": [
+      "Ideal for loosening & tightening lug nuts, driving long bolts & assembling heavy structures",
+      "Lightweight Construction: Minimizes user fatigue in continuous applications, overhead applications etc.",
+      "BLDC Motor Technology: High efficiency, consistent power output, reduced downtime ensuring lower maintenance and longer tool life",
+      "Advanced Battery Management System: Protects against overcharging, overheating and short circuits, ensuring longer battery life and reliable performance",
+      "Reverse Auto Brake Switch: Enhances user safety and operational control by automatically stopping tool rotation immediately after the fastener is loosened",
+      "3 Variable Speed Settings: Optimized speed and torque control, for efficient performance in heavy-duty and precision tasks",
+      "One-Hand Forward/Reverse Control: Enables quick and effortless directional change",
+      "Lock–off Trigger: Prevents accidental start ensuring user safety",
+      "Press button to switch speed modes. Each mode is indicated via the LED light"
+    ],
+    "specifications": {
+      "DRIVE_SIZE": "1/2\"",
+      "MAX._TORQUE": "High 400 Nm, Medium 320 Nm, Low 250 Nm",
+      "NO_LOAD_SPEED": "High 0-2800 RPM, Medium 0-2300 RPM, Low 0-1800 RPM",
+      "IMPACT_RATE": "High 0-3500 BPM, Medium 0-2700 BPM, Low 0-2400 BPM",
+      "BATTERY": "20V 4000 mAh Li-Ion",
+      "CHARGING_TIME": "2 Hours",
+      "CHARGER": "Input: 220-240V, 50-60Hz, 70W; Output: 20V=2.4A",
+      "MAX._BOLT_CAPACITY": "M22",
+      "NET_WEIGHT_(INCL._BATTERY)": "1.9 kg",
+      "BARE_TOOL": "Yes",
+      "LITHIUM-ION_BATTERY": "1 pc",
+      "BATTERY_CHARGER": "Yes",
+      "variant_label": "400 NM TORQUE - 1/2\" DRIVE",
+      "catalogue_section": "CORDLESS",
+      "title_page": 4
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 5,
+    "catalog_page_label": "5",
+    "bounding_box": {
+      "x0": 38.02,
+      "y0": 648.25,
+      "x1": 265.09,
+      "y1": 658.19,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p5_xref81_118_143",
+        "file_path": "images/groz_power_tools_2026_p5_xref81_118_143.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 5,
+        "bounding_box": {
+          "x0": 118.63,
+          "y0": 143.57,
+          "x1": 183.42,
+          "y1": 241.36,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the picture printed above the \"400 NM ( X-RANGE)\" column of the VARIANTS table on page 5, the variant this product belongs to (400 NM TORQUE - 1/2\" DRIVE)",
+        "confidence": 0.85,
+        "caption_or_label": "400 NM ( X-RANGE)\n1/2\"\nG\nO"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 5, ORDERING INFORMATION row BIW/1-2/400X/20-4/L1/EU",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDLESS / 01 Cordless Impact Wrenches / 400 NM TORQUE - 1/2\" DRIVE",
+    "source_row_text": "BIW/1-2/400X/20-4/L1/EU Yes 1 pc Yes",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "BIW/1-2/400X/20-4/L2/EU",
+    "cat_nr": "BIW/1-2/400X/20-4/L2/EU",
+    "ord_nr": null,
+    "sub_title": "Cordless Impact Wrenches",
+    "description": "Strong yet lightweight composite construction, evenly balanced design & compact profile makes the GROZ Cordless Impact Wrenches ideal to get THE JOB DONE",
+    "features": [
+      "Ideal for loosening & tightening lug nuts, driving long bolts & assembling heavy structures",
+      "Lightweight Construction: Minimizes user fatigue in continuous applications, overhead applications etc.",
+      "BLDC Motor Technology: High efficiency, consistent power output, reduced downtime ensuring lower maintenance and longer tool life",
+      "Advanced Battery Management System: Protects against overcharging, overheating and short circuits, ensuring longer battery life and reliable performance",
+      "Reverse Auto Brake Switch: Enhances user safety and operational control by automatically stopping tool rotation immediately after the fastener is loosened",
+      "3 Variable Speed Settings: Optimized speed and torque control, for efficient performance in heavy-duty and precision tasks",
+      "One-Hand Forward/Reverse Control: Enables quick and effortless directional change",
+      "Lock–off Trigger: Prevents accidental start ensuring user safety",
+      "Press button to switch speed modes. Each mode is indicated via the LED light"
+    ],
+    "specifications": {
+      "DRIVE_SIZE": "1/2\"",
+      "MAX._TORQUE": "High 400 Nm, Medium 320 Nm, Low 250 Nm",
+      "NO_LOAD_SPEED": "High 0-2800 RPM, Medium 0-2300 RPM, Low 0-1800 RPM",
+      "IMPACT_RATE": "High 0-3500 BPM, Medium 0-2700 BPM, Low 0-2400 BPM",
+      "BATTERY": "20V 4000 mAh Li-Ion",
+      "CHARGING_TIME": "2 Hours",
+      "CHARGER": "Input: 220-240V, 50-60Hz, 70W; Output: 20V=2.4A",
+      "MAX._BOLT_CAPACITY": "M22",
+      "NET_WEIGHT_(INCL._BATTERY)": "1.9 kg",
+      "BARE_TOOL": "Yes",
+      "LITHIUM-ION_BATTERY": "2 pcs",
+      "BATTERY_CHARGER": "Yes",
+      "variant_label": "400 NM TORQUE - 1/2\" DRIVE",
+      "catalogue_section": "CORDLESS",
+      "title_page": 4
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 5,
+    "catalog_page_label": "5",
+    "bounding_box": {
+      "x0": 38.02,
+      "y0": 661.33,
+      "x1": 265.09,
+      "y1": 671.26,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p5_xref81_118_143",
+        "file_path": "images/groz_power_tools_2026_p5_xref81_118_143.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 5,
+        "bounding_box": {
+          "x0": 118.63,
+          "y0": 143.57,
+          "x1": 183.42,
+          "y1": 241.36,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the picture printed above the \"400 NM ( X-RANGE)\" column of the VARIANTS table on page 5, the variant this product belongs to (400 NM TORQUE - 1/2\" DRIVE)",
+        "confidence": 0.85,
+        "caption_or_label": "400 NM ( X-RANGE)\n1/2\"\nG\nO"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 5, ORDERING INFORMATION row BIW/1-2/400X/20-4/L2/EU",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDLESS / 01 Cordless Impact Wrenches / 400 NM TORQUE - 1/2\" DRIVE",
+    "source_row_text": "BIW/1-2/400X/20-4/L2/EU Yes 2 pcs Yes",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "BIW/1-2/600/20-4/L1/EU",
+    "cat_nr": "BIW/1-2/600/20-4/L1/EU",
+    "ord_nr": null,
+    "sub_title": "Cordless Impact Wrenches",
+    "description": "Strong yet lightweight composite construction, evenly balanced design & compact profile makes the GROZ Cordless Impact Wrenches ideal to get THE JOB DONE",
+    "features": [
+      "Ideal for loosening & tightening lug nuts, driving long bolts & assembling heavy structures",
+      "Lightweight Construction: Minimizes user fatigue in continuous applications, overhead applications etc.",
+      "BLDC Motor Technology: High efficiency, consistent power output, reduced downtime ensuring lower maintenance and longer tool life",
+      "Advanced Battery Management System: Protects against overcharging, overheating and short circuits, ensuring longer battery life and reliable performance",
+      "Reverse Auto Brake Switch: Enhances user safety and operational control by automatically stopping tool rotation immediately after the fastener is loosened",
+      "3 Variable Speed Settings: Optimized speed and torque control, for efficient performance in heavy-duty and precision tasks",
+      "One-Hand Forward/Reverse Control: Enables quick and effortless directional change",
+      "Lock–off Trigger: Prevents accidental start ensuring user safety",
+      "Press button to switch speed modes. Each mode is indicated via the LED light"
+    ],
+    "specifications": {
+      "DRIVE_SIZE": "1/2\"",
+      "MAX._TORQUE": "High 600 Nm, Medium 500 Nm, Low 350 Nm",
+      "NO_LOAD_SPEED": "High 0-2200 RPM, Medium 0-1900 RPM, Low 0-1400 RPM",
+      "IMPACT_RATE": "High 0-2000 BPM, Medium 0-1800 BPM, Low 0-1500 BPM",
+      "BATTERY": "20V 4000 mAh Li-Ion",
+      "CHARGING_TIME": "2 Hours",
+      "CHARGER": "Input: 220-240V, 50-60Hz, 70W; Output: 20V=2.4A",
+      "MAX._BOLT_CAPACITY": "M24",
+      "NET_WEIGHT_(INCL._BATTERY)": "2.5 kg",
+      "BARE_TOOL": "Yes",
+      "LITHIUM-ION_BATTERY": "1 pc",
+      "BATTERY_CHARGER": "Yes",
+      "variant_label": "600 NM TORQUE - 1/2\" DRIVE",
+      "catalogue_section": "CORDLESS",
+      "title_page": 4
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 5,
+    "catalog_page_label": "5",
+    "bounding_box": {
+      "x0": 38.02,
+      "y0": 687.48,
+      "x1": 265.09,
+      "y1": 697.41,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p5_xref85_231_143",
+        "file_path": "images/groz_power_tools_2026_p5_xref85_231_143.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 5,
+        "bounding_box": {
+          "x0": 231.3,
+          "y0": 143.57,
+          "x1": 296.39,
+          "y1": 242.4,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the picture printed above the \"600 NM\" column of the VARIANTS table on page 5, the variant this product belongs to (600 NM TORQUE - 1/2\" DRIVE)",
+        "confidence": 0.85,
+        "caption_or_label": "600 NM\n1/2\"\nW\nHIGH\nMEDIUM\nLOW\nHI"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 5, ORDERING INFORMATION row BIW/1-2/600/20-4/L1/EU",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDLESS / 01 Cordless Impact Wrenches / 600 NM TORQUE - 1/2\" DRIVE",
+    "source_row_text": "BIW/1-2/600/20-4/L1/EU Yes 1 pc Yes",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "BIW/1-2/600/20-4/L2/EU",
+    "cat_nr": "BIW/1-2/600/20-4/L2/EU",
+    "ord_nr": null,
+    "sub_title": "Cordless Impact Wrenches",
+    "description": "Strong yet lightweight composite construction, evenly balanced design & compact profile makes the GROZ Cordless Impact Wrenches ideal to get THE JOB DONE",
+    "features": [
+      "Ideal for loosening & tightening lug nuts, driving long bolts & assembling heavy structures",
+      "Lightweight Construction: Minimizes user fatigue in continuous applications, overhead applications etc.",
+      "BLDC Motor Technology: High efficiency, consistent power output, reduced downtime ensuring lower maintenance and longer tool life",
+      "Advanced Battery Management System: Protects against overcharging, overheating and short circuits, ensuring longer battery life and reliable performance",
+      "Reverse Auto Brake Switch: Enhances user safety and operational control by automatically stopping tool rotation immediately after the fastener is loosened",
+      "3 Variable Speed Settings: Optimized speed and torque control, for efficient performance in heavy-duty and precision tasks",
+      "One-Hand Forward/Reverse Control: Enables quick and effortless directional change",
+      "Lock–off Trigger: Prevents accidental start ensuring user safety",
+      "Press button to switch speed modes. Each mode is indicated via the LED light"
+    ],
+    "specifications": {
+      "DRIVE_SIZE": "1/2\"",
+      "MAX._TORQUE": "High 600 Nm, Medium 500 Nm, Low 350 Nm",
+      "NO_LOAD_SPEED": "High 0-2200 RPM, Medium 0-1900 RPM, Low 0-1400 RPM",
+      "IMPACT_RATE": "High 0-2000 BPM, Medium 0-1800 BPM, Low 0-1500 BPM",
+      "BATTERY": "20V 4000 mAh Li-Ion",
+      "CHARGING_TIME": "2 Hours",
+      "CHARGER": "Input: 220-240V, 50-60Hz, 70W; Output: 20V=2.4A",
+      "MAX._BOLT_CAPACITY": "M24",
+      "NET_WEIGHT_(INCL._BATTERY)": "2.5 kg",
+      "BARE_TOOL": "Yes",
+      "LITHIUM-ION_BATTERY": "2 pcs",
+      "BATTERY_CHARGER": "Yes",
+      "variant_label": "600 NM TORQUE - 1/2\" DRIVE",
+      "catalogue_section": "CORDLESS",
+      "title_page": 4
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 5,
+    "catalog_page_label": "5",
+    "bounding_box": {
+      "x0": 38.02,
+      "y0": 700.55,
+      "x1": 265.09,
+      "y1": 710.48,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p5_xref85_231_143",
+        "file_path": "images/groz_power_tools_2026_p5_xref85_231_143.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 5,
+        "bounding_box": {
+          "x0": 231.3,
+          "y0": 143.57,
+          "x1": 296.39,
+          "y1": 242.4,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the picture printed above the \"600 NM\" column of the VARIANTS table on page 5, the variant this product belongs to (600 NM TORQUE - 1/2\" DRIVE)",
+        "confidence": 0.85,
+        "caption_or_label": "600 NM\n1/2\"\nW\nHIGH\nMEDIUM\nLOW\nHI"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 5, ORDERING INFORMATION row BIW/1-2/600/20-4/L2/EU",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDLESS / 01 Cordless Impact Wrenches / 600 NM TORQUE - 1/2\" DRIVE",
+    "source_row_text": "BIW/1-2/600/20-4/L2/EU Yes 2 pcs Yes",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "BIW/1-2/1000/20-8/L1/EU",
+    "cat_nr": "BIW/1-2/1000/20-8/L1/EU",
+    "ord_nr": null,
+    "sub_title": "Cordless Impact Wrenches",
+    "description": "Strong yet lightweight composite construction, evenly balanced design & compact profile makes the GROZ Cordless Impact Wrenches ideal to get THE JOB DONE",
+    "features": [
+      "Ideal for loosening & tightening lug nuts, driving long bolts & assembling heavy structures",
+      "Lightweight Construction: Minimizes user fatigue in continuous applications, overhead applications etc.",
+      "BLDC Motor Technology: High efficiency, consistent power output, reduced downtime ensuring lower maintenance and longer tool life",
+      "Advanced Battery Management System: Protects against overcharging, overheating and short circuits, ensuring longer battery life and reliable performance",
+      "Reverse Auto Brake Switch: Enhances user safety and operational control by automatically stopping tool rotation immediately after the fastener is loosened",
+      "3 Variable Speed Settings: Optimized speed and torque control, for efficient performance in heavy-duty and precision tasks",
+      "One-Hand Forward/Reverse Control: Enables quick and effortless directional change",
+      "Lock–off Trigger: Prevents accidental start ensuring user safety",
+      "Press button to switch speed modes. Each mode is indicated via the LED light"
+    ],
+    "specifications": {
+      "DRIVE_SIZE": "1/2\"",
+      "MAX._TORQUE": "High 1000 Nm, Medium 750 Nm, Low 650 Nm",
+      "NO_LOAD_SPEED": "High 0-1400 RPM, Medium 0-1000 RPM, Low 0-650 RPM",
+      "IMPACT_RATE": "High 0-2100 BPM, Medium 0-1500 BPM, Low 0-900 BPM",
+      "BATTERY": "20V 8000 mAh Li-Ion",
+      "CHARGING_TIME": "2 Hours",
+      "CHARGER": "Input: 220-240V, 50-60Hz, 130W; Output: 20V=4.5A",
+      "MAX._BOLT_CAPACITY": "M30",
+      "NET_WEIGHT_(INCL._BATTERY)": "3.8 kg",
+      "BARE_TOOL": "Yes",
+      "LITHIUM-ION_BATTERY": "1 pc",
+      "BATTERY_CHARGER": "Yes",
+      "variant_label": "1000 NM TORQUE - 1/2\" DRIVE",
+      "catalogue_section": "CORDLESS",
+      "title_page": 4
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 5,
+    "catalog_page_label": "5",
+    "bounding_box": {
+      "x0": 38.02,
+      "y0": 726.7,
+      "x1": 265.09,
+      "y1": 736.63,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p5_xref89_335_143",
+        "file_path": "images/groz_power_tools_2026_p5_xref89_335_143.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 5,
+        "bounding_box": {
+          "x0": 335.32,
+          "y0": 143.57,
+          "x1": 418.01,
+          "y1": 242.14,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the picture printed above the \"1000 NM\" column of the VARIANTS table on page 5, the variant this product belongs to (1000 NM TORQUE - 1/2\" DRIVE)",
+        "confidence": 0.85,
+        "caption_or_label": "1000 NM\n1/2\"\nLOW\nHIGH\nMEDIUM\nLOW\nHIGH"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 5, ORDERING INFORMATION row BIW/1-2/1000/20-8/L1/EU",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDLESS / 01 Cordless Impact Wrenches / 1000 NM TORQUE - 1/2\" DRIVE",
+    "source_row_text": "BIW/1-2/1000/20-8/L1/EU Yes 1 pc Yes",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "BIW/1-2/1000/20-8/L2/EU",
+    "cat_nr": "BIW/1-2/1000/20-8/L2/EU",
+    "ord_nr": null,
+    "sub_title": "Cordless Impact Wrenches",
+    "description": "Strong yet lightweight composite construction, evenly balanced design & compact profile makes the GROZ Cordless Impact Wrenches ideal to get THE JOB DONE",
+    "features": [
+      "Ideal for loosening & tightening lug nuts, driving long bolts & assembling heavy structures",
+      "Lightweight Construction: Minimizes user fatigue in continuous applications, overhead applications etc.",
+      "BLDC Motor Technology: High efficiency, consistent power output, reduced downtime ensuring lower maintenance and longer tool life",
+      "Advanced Battery Management System: Protects against overcharging, overheating and short circuits, ensuring longer battery life and reliable performance",
+      "Reverse Auto Brake Switch: Enhances user safety and operational control by automatically stopping tool rotation immediately after the fastener is loosened",
+      "3 Variable Speed Settings: Optimized speed and torque control, for efficient performance in heavy-duty and precision tasks",
+      "One-Hand Forward/Reverse Control: Enables quick and effortless directional change",
+      "Lock–off Trigger: Prevents accidental start ensuring user safety",
+      "Press button to switch speed modes. Each mode is indicated via the LED light"
+    ],
+    "specifications": {
+      "DRIVE_SIZE": "1/2\"",
+      "MAX._TORQUE": "High 1000 Nm, Medium 750 Nm, Low 650 Nm",
+      "NO_LOAD_SPEED": "High 0-1400 RPM, Medium 0-1000 RPM, Low 0-650 RPM",
+      "IMPACT_RATE": "High 0-2100 BPM, Medium 0-1500 BPM, Low 0-900 BPM",
+      "BATTERY": "20V 8000 mAh Li-Ion",
+      "CHARGING_TIME": "2 Hours",
+      "CHARGER": "Input: 220-240V, 50-60Hz, 130W; Output: 20V=4.5A",
+      "MAX._BOLT_CAPACITY": "M30",
+      "NET_WEIGHT_(INCL._BATTERY)": "3.8 kg",
+      "BARE_TOOL": "Yes",
+      "LITHIUM-ION_BATTERY": "2 pcs",
+      "BATTERY_CHARGER": "Yes",
+      "variant_label": "1000 NM TORQUE - 1/2\" DRIVE",
+      "catalogue_section": "CORDLESS",
+      "title_page": 4
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 5,
+    "catalog_page_label": "5",
+    "bounding_box": {
+      "x0": 38.02,
+      "y0": 739.77,
+      "x1": 265.09,
+      "y1": 749.71,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p5_xref89_335_143",
+        "file_path": "images/groz_power_tools_2026_p5_xref89_335_143.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 5,
+        "bounding_box": {
+          "x0": 335.32,
+          "y0": 143.57,
+          "x1": 418.01,
+          "y1": 242.14,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the picture printed above the \"1000 NM\" column of the VARIANTS table on page 5, the variant this product belongs to (1000 NM TORQUE - 1/2\" DRIVE)",
+        "confidence": 0.85,
+        "caption_or_label": "1000 NM\n1/2\"\nLOW\nHIGH\nMEDIUM\nLOW\nHIGH"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 5, ORDERING INFORMATION row BIW/1-2/1000/20-8/L2/EU",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDLESS / 01 Cordless Impact Wrenches / 1000 NM TORQUE - 1/2\" DRIVE",
+    "source_row_text": "BIW/1-2/1000/20-8/L2/EU Yes 2 pcs Yes",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "BIW/3-4/1000/20-8/L1/EU",
+    "cat_nr": "BIW/3-4/1000/20-8/L1/EU",
+    "ord_nr": null,
+    "sub_title": "Cordless Impact Wrenches",
+    "description": "Strong yet lightweight composite construction, evenly balanced design & compact profile makes the GROZ Cordless Impact Wrenches ideal to get THE JOB DONE",
+    "features": [
+      "Ideal for loosening & tightening lug nuts, driving long bolts & assembling heavy structures",
+      "Lightweight Construction: Minimizes user fatigue in continuous applications, overhead applications etc.",
+      "BLDC Motor Technology: High efficiency, consistent power output, reduced downtime ensuring lower maintenance and longer tool life",
+      "Advanced Battery Management System: Protects against overcharging, overheating and short circuits, ensuring longer battery life and reliable performance",
+      "Reverse Auto Brake Switch: Enhances user safety and operational control by automatically stopping tool rotation immediately after the fastener is loosened",
+      "3 Variable Speed Settings: Optimized speed and torque control, for efficient performance in heavy-duty and precision tasks",
+      "One-Hand Forward/Reverse Control: Enables quick and effortless directional change",
+      "Lock–off Trigger: Prevents accidental start ensuring user safety",
+      "Press button to switch speed modes. Each mode is indicated via the LED light"
+    ],
+    "specifications": {
+      "DRIVE_SIZE": "3/4\"",
+      "MAX._TORQUE": "High 1000 Nm, Medium 750 Nm, Low 650 Nm",
+      "NO_LOAD_SPEED": "High 0-1400 RPM, Medium 0-1000 RPM, Low 0-650 RPM",
+      "IMPACT_RATE": "High 0-2100 BPM, Medium 0-1500 BPM, Low 0-900 BPM",
+      "BATTERY": "20V 8000 mAh Li-Ion",
+      "CHARGING_TIME": "2 Hours",
+      "CHARGER": "Input: 220-240V, 50-60Hz, 130W; Output: 20V=4.5A",
+      "MAX._BOLT_CAPACITY": "M30",
+      "NET_WEIGHT_(INCL._BATTERY)": "3.8 kg",
+      "BARE_TOOL": "Yes",
+      "LITHIUM-ION_BATTERY": "1 pc",
+      "BATTERY_CHARGER": "Yes",
+      "variant_label": "1000 NM TORQUE - 3/4\" DRIVE",
+      "catalogue_section": "CORDLESS",
+      "title_page": 4
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 5,
+    "catalog_page_label": "5",
+    "bounding_box": {
+      "x0": 38.02,
+      "y0": 765.92,
+      "x1": 265.09,
+      "y1": 775.86,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p5_xref89_447_143",
+        "file_path": "images/groz_power_tools_2026_p5_xref89_447_143.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 5,
+        "bounding_box": {
+          "x0": 447.32,
+          "y0": 143.57,
+          "x1": 530.01,
+          "y1": 242.14,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the picture printed above the \"1000 NM\" column of the VARIANTS table on page 5, the variant this product belongs to (1000 NM TORQUE - 3/4\" DRIVE)",
+        "confidence": 0.85,
+        "caption_or_label": "1000 NM\n3/4\"\nLOW\nHIGH\nMEDIUM\nLOW"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 5, ORDERING INFORMATION row BIW/3-4/1000/20-8/L1/EU",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDLESS / 01 Cordless Impact Wrenches / 1000 NM TORQUE - 3/4\" DRIVE",
+    "source_row_text": "BIW/3-4/1000/20-8/L1/EU Yes 1 pc Yes",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "BIW/3-4/1000/20-8/L2/EU",
+    "cat_nr": "BIW/3-4/1000/20-8/L2/EU",
+    "ord_nr": null,
+    "sub_title": "Cordless Impact Wrenches",
+    "description": "Strong yet lightweight composite construction, evenly balanced design & compact profile makes the GROZ Cordless Impact Wrenches ideal to get THE JOB DONE",
+    "features": [
+      "Ideal for loosening & tightening lug nuts, driving long bolts & assembling heavy structures",
+      "Lightweight Construction: Minimizes user fatigue in continuous applications, overhead applications etc.",
+      "BLDC Motor Technology: High efficiency, consistent power output, reduced downtime ensuring lower maintenance and longer tool life",
+      "Advanced Battery Management System: Protects against overcharging, overheating and short circuits, ensuring longer battery life and reliable performance",
+      "Reverse Auto Brake Switch: Enhances user safety and operational control by automatically stopping tool rotation immediately after the fastener is loosened",
+      "3 Variable Speed Settings: Optimized speed and torque control, for efficient performance in heavy-duty and precision tasks",
+      "One-Hand Forward/Reverse Control: Enables quick and effortless directional change",
+      "Lock–off Trigger: Prevents accidental start ensuring user safety",
+      "Press button to switch speed modes. Each mode is indicated via the LED light"
+    ],
+    "specifications": {
+      "DRIVE_SIZE": "3/4\"",
+      "MAX._TORQUE": "High 1000 Nm, Medium 750 Nm, Low 650 Nm",
+      "NO_LOAD_SPEED": "High 0-1400 RPM, Medium 0-1000 RPM, Low 0-650 RPM",
+      "IMPACT_RATE": "High 0-2100 BPM, Medium 0-1500 BPM, Low 0-900 BPM",
+      "BATTERY": "20V 8000 mAh Li-Ion",
+      "CHARGING_TIME": "2 Hours",
+      "CHARGER": "Input: 220-240V, 50-60Hz, 130W; Output: 20V=4.5A",
+      "MAX._BOLT_CAPACITY": "M30",
+      "NET_WEIGHT_(INCL._BATTERY)": "3.8 kg",
+      "BARE_TOOL": "Yes",
+      "LITHIUM-ION_BATTERY": "2 pcs",
+      "BATTERY_CHARGER": "Yes",
+      "variant_label": "1000 NM TORQUE - 3/4\" DRIVE",
+      "catalogue_section": "CORDLESS",
+      "title_page": 4
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 5,
+    "catalog_page_label": "5",
+    "bounding_box": {
+      "x0": 38.02,
+      "y0": 779.0,
+      "x1": 265.09,
+      "y1": 788.93,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p5_xref89_447_143",
+        "file_path": "images/groz_power_tools_2026_p5_xref89_447_143.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 5,
+        "bounding_box": {
+          "x0": 447.32,
+          "y0": 143.57,
+          "x1": 530.01,
+          "y1": 242.14,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the picture printed above the \"1000 NM\" column of the VARIANTS table on page 5, the variant this product belongs to (1000 NM TORQUE - 3/4\" DRIVE)",
+        "confidence": 0.85,
+        "caption_or_label": "1000 NM\n3/4\"\nLOW\nHIGH\nMEDIUM\nLOW"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 5, ORDERING INFORMATION row BIW/3-4/1000/20-8/L2/EU",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDLESS / 01 Cordless Impact Wrenches / 1000 NM TORQUE - 3/4\" DRIVE",
+    "source_row_text": "BIW/3-4/1000/20-8/L2/EU Yes 2 pcs Yes",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "BID/13/20-2/L1/EU",
+    "cat_nr": "BID/13/20-2/L1/EU",
+    "ord_nr": null,
+    "sub_title": "Cordless Impact Drill Driver 13mm (1/2\")",
+    "description": "The Groz 20V Cordless Impact Drill Driver is a compact and powerful tool built for versatility and precision",
+    "features": [
+      "Lightweight Composite Construction: Minimizes user fatigue in continuous applications, overhead applications etc.",
+      "BLDC Motor Technology: High efficiency, consistent power output, reduced downtime ensuring lower maintenance and longer tool life",
+      "Advanced Battery Management System: Protects against overcharging, overheating and short circuits, ensuring longer battery life and reliable performance",
+      "23 Pre-set Torque Settings: Ensures precise fastening control, standardizes torque, prevents over driving screws & panel damage with clean finish and reduced material damage",
+      "2 Speed Design: Optimized speed and torque control, for efficient performance in heavy-duty and precision tasks",
+      "Single Sleeve Keyless Metal Chuck: Enables quick one-hand bit changes, saving time and improving efficiency",
+      "Lock–off Trigger: Prevents accidental start ensuring user safety",
+      "1. Low Speed Mode: No Load Speed: 0-450 RPM Impact Rate: 0-7200 BPM",
+      "2. High Speed Mode: No Load Speed: 0-1900 RPM Impact Rate: 0-30400 BPM"
+    ],
+    "specifications": {
+      "Max._Chuck_Size": "13 mm (1/2\")",
+      "Max._Torque": "60 Nm",
+      "No_Load_Speed_(High)": "0-1900 RPM",
+      "No_Load_Speed_(Low)": "0-450 RPM",
+      "Impact_Rate_(High)": "0-30400 BPM",
+      "Impact_Rate_(Low)": "0-7200 BPM",
+      "Max_Drilling_Capacity_(Masonry)": "10 mm",
+      "Max_Drilling_Capacity_(Metal)": "13 mm",
+      "Max_Drilling_Capacity_(Wood)": "34 mm",
+      "Battery": "20V 2000 mAh Li-ion battery",
+      "Charger": "Input: 220-240V, 50-60 Hz., 70W; Output: 20V=2.4A",
+      "Charge_Time": "1 Hour",
+      "Net_Weight_(With_battery)": "1.58 kg",
+      "BARE_TOOL": "Yes",
+      "LITHIUM-ION_BATTERY": "1 pc",
+      "BATTERY_CHARGER": "Yes",
+      "catalogue_section": "CORDLESS",
+      "title_page": 6
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 7,
+    "catalog_page_label": "7",
+    "bounding_box": {
+      "x0": 38.37,
+      "y0": 766.36,
+      "x1": 240.35,
+      "y1": 776.29,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p6_xref108_161_200",
+        "file_path": "images/groz_power_tools_2026_p6_xref108_161_200.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 6,
+        "bounding_box": {
+          "x0": 161.57,
+          "y0": 200.65,
+          "x1": 549.17,
+          "y1": 622.66,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the largest cut-out photo of chapter 02 \"Cordless Impact Drill Driver 13mm (1/2\")\", page 6 (on the chapter page); the chapter's ordering table lists this product",
+        "confidence": 0.85,
+        "caption_or_label": "posite Construction\ngue in continuous \nhead applications \nnology\nnsistent power \nowntime ensuring \nc"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 7, ORDERING INFORMATION row BID/13/20-2/L1/EU",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDLESS / 02 Cordless Impact Drill Driver 13mm (1/2\")",
+    "source_row_text": "BID/13/20-2/L1/EU Yes 1 pc Yes",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "BID/13/20-2/L2/EU",
+    "cat_nr": "BID/13/20-2/L2/EU",
+    "ord_nr": null,
+    "sub_title": "Cordless Impact Drill Driver 13mm (1/2\")",
+    "description": "The Groz 20V Cordless Impact Drill Driver is a compact and powerful tool built for versatility and precision",
+    "features": [
+      "Lightweight Composite Construction: Minimizes user fatigue in continuous applications, overhead applications etc.",
+      "BLDC Motor Technology: High efficiency, consistent power output, reduced downtime ensuring lower maintenance and longer tool life",
+      "Advanced Battery Management System: Protects against overcharging, overheating and short circuits, ensuring longer battery life and reliable performance",
+      "23 Pre-set Torque Settings: Ensures precise fastening control, standardizes torque, prevents over driving screws & panel damage with clean finish and reduced material damage",
+      "2 Speed Design: Optimized speed and torque control, for efficient performance in heavy-duty and precision tasks",
+      "Single Sleeve Keyless Metal Chuck: Enables quick one-hand bit changes, saving time and improving efficiency",
+      "Lock–off Trigger: Prevents accidental start ensuring user safety",
+      "1. Low Speed Mode: No Load Speed: 0-450 RPM Impact Rate: 0-7200 BPM",
+      "2. High Speed Mode: No Load Speed: 0-1900 RPM Impact Rate: 0-30400 BPM"
+    ],
+    "specifications": {
+      "Max._Chuck_Size": "13 mm (1/2\")",
+      "Max._Torque": "60 Nm",
+      "No_Load_Speed_(High)": "0-1900 RPM",
+      "No_Load_Speed_(Low)": "0-450 RPM",
+      "Impact_Rate_(High)": "0-30400 BPM",
+      "Impact_Rate_(Low)": "0-7200 BPM",
+      "Max_Drilling_Capacity_(Masonry)": "10 mm",
+      "Max_Drilling_Capacity_(Metal)": "13 mm",
+      "Max_Drilling_Capacity_(Wood)": "34 mm",
+      "Battery": "20V 2000 mAh Li-ion battery",
+      "Charger": "Input: 220-240V, 50-60 Hz., 70W; Output: 20V=2.4A",
+      "Charge_Time": "1 Hour",
+      "Net_Weight_(With_battery)": "1.58 kg",
+      "BARE_TOOL": "Yes",
+      "LITHIUM-ION_BATTERY": "2 pcs",
+      "BATTERY_CHARGER": "Yes",
+      "catalogue_section": "CORDLESS",
+      "title_page": 6
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 7,
+    "catalog_page_label": "7",
+    "bounding_box": {
+      "x0": 38.37,
+      "y0": 779.43,
+      "x1": 240.35,
+      "y1": 789.37,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p6_xref108_161_200",
+        "file_path": "images/groz_power_tools_2026_p6_xref108_161_200.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 6,
+        "bounding_box": {
+          "x0": 161.57,
+          "y0": 200.65,
+          "x1": 549.17,
+          "y1": 622.66,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the largest cut-out photo of chapter 02 \"Cordless Impact Drill Driver 13mm (1/2\")\", page 6 (on the chapter page); the chapter's ordering table lists this product",
+        "confidence": 0.85,
+        "caption_or_label": "posite Construction\ngue in continuous \nhead applications \nnology\nnsistent power \nowntime ensuring \nc"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 7, ORDERING INFORMATION row BID/13/20-2/L2/EU",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDLESS / 02 Cordless Impact Drill Driver 13mm (1/2\")",
+    "source_row_text": "BID/13/20-2/L2/EU Yes 2 pcs Yes",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "ANG/4/680/B/GRZ",
+    "cat_nr": "ANG/4/680/B/GRZ",
+    "ord_nr": null,
+    "sub_title": "Angle Grinders",
+    "description": "Designed for consistent power and dependable performance, GROZ Angle Grinders are built for metal fabrication, welding, workshop applications, construction professionals and serious DIY users",
+    "features": [
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "Durable Carbon Brushes: Extend motor life and reduce maintenance requirements",
+      "High-Speed Performance: 11,000 RPM no-load speed for efficient cutting and grinding",
+      "Available in 2 Switch Options: Back Switch: Helps protect the switch mechanism from dust, extending tool life.; Side Switch: Ergonomic design for convenient and easy operation"
+    ],
+    "specifications": {
+      "NO-LOAD_SPEED": "11000 RPM",
+      "RATED_VOLTAGE": "220–240V",
+      "RATED_FREQUENCY": "50 Hz",
+      "POWER_(WATT)": "680",
+      "DISC_SIZE_(INCH)": "4",
+      "DISC_SIZE_(MM)": "107",
+      "SPINDLE_THREADS": "M10",
+      "SWITCH_TYPE": "Back",
+      "accessories_included": "Auxiliary handle (1 pc); Protective guard (1 pc); Spanner (1 pc); Carbon brush (1 pair)",
+      "applications": "Light-duty cutting of metal sheets, bolts and small pipes; Deburring and removal of rust from metal surfaces; Paint removal and surface preparation",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 9,
+    "catalog_page_label": "9",
+    "bounding_box": {
+      "x0": 40.85,
+      "y0": 713.63,
+      "x1": 304.1,
+      "y1": 723.56,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p9_xref138_201_156",
+        "file_path": "images/groz_power_tools_2026_p9_xref138_201_156.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 9,
+        "bounding_box": {
+          "x0": 201.67,
+          "y0": 156.42,
+          "x1": 565.57,
+          "y1": 393.93,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "direct_product",
+        "evidence": "the photo labelled ANG/4/680/B/GRZ on page 9",
+        "confidence": 0.95,
+        "caption_or_label": "nd \nAngle \ncation, \nconstruction \ners\nable, trouble-\nintenance \ncient cutting \nswitch \nng tool life."
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 9, ORDERING INFORMATION row ANG/4/680/B/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 03 Angle Grinders",
+    "source_row_text": "ANG/4/680/B/GRZ 680 4 107 M10 Back",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "ANG/4/750/B/GRZ",
+    "cat_nr": "ANG/4/750/B/GRZ",
+    "ord_nr": null,
+    "sub_title": "Angle Grinders",
+    "description": "Designed for consistent power and dependable performance, GROZ Angle Grinders are built for metal fabrication, welding, workshop applications, construction professionals and serious DIY users",
+    "features": [
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "Durable Carbon Brushes: Extend motor life and reduce maintenance requirements",
+      "High-Speed Performance: 11,000 RPM no-load speed for efficient cutting and grinding",
+      "Available in 2 Switch Options: Back Switch: Helps protect the switch mechanism from dust, extending tool life.; Side Switch: Ergonomic design for convenient and easy operation"
+    ],
+    "specifications": {
+      "NO-LOAD_SPEED": "11000 RPM",
+      "RATED_VOLTAGE": "220–240V",
+      "RATED_FREQUENCY": "50 Hz",
+      "POWER_(WATT)": "750",
+      "DISC_SIZE_(INCH)": "4",
+      "DISC_SIZE_(MM)": "107",
+      "SPINDLE_THREADS": "M10",
+      "SWITCH_TYPE": "Back",
+      "accessories_included": "Auxiliary handle (1 pc); Protective guard (1 pc); Spanner (1 pc); Carbon brush (1 pair)",
+      "applications": "Light-duty cutting of metal sheets, bolts and small pipes; Deburring and removal of rust from metal surfaces; Paint removal and surface preparation",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 9,
+    "catalog_page_label": "9",
+    "bounding_box": {
+      "x0": 40.85,
+      "y0": 726.71,
+      "x1": 304.1,
+      "y1": 736.64,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p9_xref138_201_156",
+        "file_path": "images/groz_power_tools_2026_p9_xref138_201_156.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 9,
+        "bounding_box": {
+          "x0": 201.67,
+          "y0": 156.42,
+          "x1": 565.57,
+          "y1": 393.93,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the photo labelled ANG/4/680/B/GRZ on page 9: the same tool (the code differs only in 750 instead of 680)",
+        "confidence": 0.85,
+        "caption_or_label": "nd \nAngle \ncation, \nconstruction \ners\nable, trouble-\nintenance \ncient cutting \nswitch \nng tool life."
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 9, ORDERING INFORMATION row ANG/4/750/B/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 03 Angle Grinders",
+    "source_row_text": "ANG/4/750/B/GRZ 750 4 107 M10 Back",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "ANG/4/850/B/GRZ",
+    "cat_nr": "ANG/4/850/B/GRZ",
+    "ord_nr": null,
+    "sub_title": "Angle Grinders",
+    "description": "Designed for consistent power and dependable performance, GROZ Angle Grinders are built for metal fabrication, welding, workshop applications, construction professionals and serious DIY users",
+    "features": [
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "Durable Carbon Brushes: Extend motor life and reduce maintenance requirements",
+      "High-Speed Performance: 11,000 RPM no-load speed for efficient cutting and grinding",
+      "Available in 2 Switch Options: Back Switch: Helps protect the switch mechanism from dust, extending tool life.; Side Switch: Ergonomic design for convenient and easy operation"
+    ],
+    "specifications": {
+      "NO-LOAD_SPEED": "11000 RPM",
+      "RATED_VOLTAGE": "220–240V",
+      "RATED_FREQUENCY": "50 Hz",
+      "POWER_(WATT)": "850",
+      "DISC_SIZE_(INCH)": "4",
+      "DISC_SIZE_(MM)": "107",
+      "SPINDLE_THREADS": "M10",
+      "SWITCH_TYPE": "Back",
+      "accessories_included": "Auxiliary handle (1 pc); Protective guard (1 pc); Spanner (1 pc); Carbon brush (1 pair)",
+      "applications": "Light-duty cutting of metal sheets, bolts and small pipes; Deburring and removal of rust from metal surfaces; Paint removal and surface preparation",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 9,
+    "catalog_page_label": "9",
+    "bounding_box": {
+      "x0": 40.85,
+      "y0": 739.78,
+      "x1": 304.1,
+      "y1": 749.71,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p9_xref138_201_156",
+        "file_path": "images/groz_power_tools_2026_p9_xref138_201_156.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 9,
+        "bounding_box": {
+          "x0": 201.67,
+          "y0": 156.42,
+          "x1": 565.57,
+          "y1": 393.93,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the photo labelled ANG/4/680/B/GRZ on page 9: the same tool (the code differs only in 850 instead of 680)",
+        "confidence": 0.85,
+        "caption_or_label": "nd \nAngle \ncation, \nconstruction \ners\nable, trouble-\nintenance \ncient cutting \nswitch \nng tool life."
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 9, ORDERING INFORMATION row ANG/4/850/B/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 03 Angle Grinders",
+    "source_row_text": "ANG/4/850/B/GRZ 850 4 107 M10 Back",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "ANG/4/950/B/GRZ",
+    "cat_nr": "ANG/4/950/B/GRZ",
+    "ord_nr": null,
+    "sub_title": "Angle Grinders",
+    "description": "Designed for consistent power and dependable performance, GROZ Angle Grinders are built for metal fabrication, welding, workshop applications, construction professionals and serious DIY users",
+    "features": [
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "Durable Carbon Brushes: Extend motor life and reduce maintenance requirements",
+      "High-Speed Performance: 11,000 RPM no-load speed for efficient cutting and grinding",
+      "Available in 2 Switch Options: Back Switch: Helps protect the switch mechanism from dust, extending tool life.; Side Switch: Ergonomic design for convenient and easy operation"
+    ],
+    "specifications": {
+      "NO-LOAD_SPEED": "11000 RPM",
+      "RATED_VOLTAGE": "220–240V",
+      "RATED_FREQUENCY": "50 Hz",
+      "POWER_(WATT)": "950",
+      "DISC_SIZE_(INCH)": "4",
+      "DISC_SIZE_(MM)": "107",
+      "SPINDLE_THREADS": "M10",
+      "SWITCH_TYPE": "Back",
+      "accessories_included": "Auxiliary handle (1 pc); Protective guard (1 pc); Spanner (1 pc); Carbon brush (1 pair)",
+      "applications": "Light-duty cutting of metal sheets, bolts and small pipes; Deburring and removal of rust from metal surfaces; Paint removal and surface preparation",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 9,
+    "catalog_page_label": "9",
+    "bounding_box": {
+      "x0": 40.85,
+      "y0": 752.86,
+      "x1": 304.1,
+      "y1": 762.79,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p9_xref138_201_156",
+        "file_path": "images/groz_power_tools_2026_p9_xref138_201_156.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 9,
+        "bounding_box": {
+          "x0": 201.67,
+          "y0": 156.42,
+          "x1": 565.57,
+          "y1": 393.93,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the photo labelled ANG/4/680/B/GRZ on page 9: the same tool (the code differs only in 950 instead of 680)",
+        "confidence": 0.85,
+        "caption_or_label": "nd \nAngle \ncation, \nconstruction \ners\nable, trouble-\nintenance \ncient cutting \nswitch \nng tool life."
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 9, ORDERING INFORMATION row ANG/4/950/B/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 03 Angle Grinders",
+    "source_row_text": "ANG/4/950/B/GRZ 950 4 107 M10 Back",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "ANG/4/760/S/GRZ",
+    "cat_nr": "ANG/4/760/S/GRZ",
+    "ord_nr": null,
+    "sub_title": "Angle Grinders",
+    "description": "Designed for consistent power and dependable performance, GROZ Angle Grinders are built for metal fabrication, welding, workshop applications, construction professionals and serious DIY users",
+    "features": [
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "Durable Carbon Brushes: Extend motor life and reduce maintenance requirements",
+      "High-Speed Performance: 11,000 RPM no-load speed for efficient cutting and grinding",
+      "Available in 2 Switch Options: Back Switch: Helps protect the switch mechanism from dust, extending tool life.; Side Switch: Ergonomic design for convenient and easy operation"
+    ],
+    "specifications": {
+      "NO-LOAD_SPEED": "11000 RPM",
+      "RATED_VOLTAGE": "220–240V",
+      "RATED_FREQUENCY": "50 Hz",
+      "POWER_(WATT)": "760",
+      "DISC_SIZE_(INCH)": "4",
+      "DISC_SIZE_(MM)": "107",
+      "SPINDLE_THREADS": "M10",
+      "SWITCH_TYPE": "Side",
+      "accessories_included": "Auxiliary handle (1 pc); Protective guard (1 pc); Spanner (1 pc); Carbon brush (1 pair)",
+      "applications": "Light-duty cutting of metal sheets, bolts and small pipes; Deburring and removal of rust from metal surfaces; Paint removal and surface preparation",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 9,
+    "catalog_page_label": "9",
+    "bounding_box": {
+      "x0": 40.85,
+      "y0": 765.93,
+      "x1": 303.04,
+      "y1": 775.86,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p9_xref142_201_394",
+        "file_path": "images/groz_power_tools_2026_p9_xref142_201_394.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 9,
+        "bounding_box": {
+          "x0": 201.67,
+          "y0": 394.11,
+          "x1": 565.57,
+          "y1": 631.62,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "direct_product",
+        "evidence": "the photo labelled ANG/4/760/S/GRZ on page 9",
+        "confidence": 0.95,
+        "caption_or_label": "cient cutting \nswitch \nng tool life.\nfor \nn\nets, bolts \nfrom metal \nparation\nSafety \nguard\nSide \nswi"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 9, ORDERING INFORMATION row ANG/4/760/S/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 03 Angle Grinders",
+    "source_row_text": "ANG/4/760/S/GRZ 760 4 107 M10 Side",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "ANG/5/950/S/GRZ",
+    "cat_nr": "ANG/5/950/S/GRZ",
+    "ord_nr": null,
+    "sub_title": "Angle Grinders",
+    "description": "Designed for consistent power and dependable performance, GROZ Angle Grinders are built for metal fabrication, welding, workshop applications, construction professionals and serious DIY users",
+    "features": [
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "Durable Carbon Brushes: Extend motor life and reduce maintenance requirements",
+      "High-Speed Performance: 11,000 RPM no-load speed for efficient cutting and grinding",
+      "Available in 2 Switch Options: Back Switch: Helps protect the switch mechanism from dust, extending tool life.; Side Switch: Ergonomic design for convenient and easy operation"
+    ],
+    "specifications": {
+      "NO-LOAD_SPEED": "11000 RPM",
+      "RATED_VOLTAGE": "220–240V",
+      "RATED_FREQUENCY": "50 Hz",
+      "POWER_(WATT)": "950",
+      "DISC_SIZE_(INCH)": "5",
+      "DISC_SIZE_(MM)": "127.5",
+      "SPINDLE_THREADS": "M14",
+      "SWITCH_TYPE": "Side",
+      "accessories_included": "Auxiliary handle (1 pc); Protective guard (1 pc); Spanner (1 pc); Carbon brush (1 pair)",
+      "applications": "Light-duty cutting of metal sheets, bolts and small pipes; Deburring and removal of rust from metal surfaces; Paint removal and surface preparation",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 9,
+    "catalog_page_label": "9",
+    "bounding_box": {
+      "x0": 40.86,
+      "y0": 779.0,
+      "x1": 303.04,
+      "y1": 788.94,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p9_xref142_201_394",
+        "file_path": "images/groz_power_tools_2026_p9_xref142_201_394.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 9,
+        "bounding_box": {
+          "x0": 201.67,
+          "y0": 394.11,
+          "x1": 565.57,
+          "y1": 631.62,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the photo labelled ANG/4/760/S/GRZ on page 9: the same tool (the code differs only in 5 instead of 4, 950 instead of 760)",
+        "confidence": 0.85,
+        "caption_or_label": "cient cutting \nswitch \nng tool life.\nfor \nn\nets, bolts \nfrom metal \nparation\nSafety \nguard\nSide \nswi"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 9, ORDERING INFORMATION row ANG/5/950/S/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 03 Angle Grinders",
+    "source_row_text": "ANG/5/950/S/GRZ 950 5 127.5 M14 Side",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "ANG/5/1200/L/GRZ",
+    "cat_nr": "ANG/5/1200/L/GRZ",
+    "ord_nr": null,
+    "sub_title": "Angle Grinders Heavy Duty",
+    "description": "Designed for demanding cutting and grinding applications, GROZ Heavy Duty Angle Grinders offer powerful performance, extended reach and improved operator control",
+    "features": [
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "Durable Carbon Brushes: Extend motor life and reduce maintenance requirements",
+      "High-Speed Performance: For efficient cutting and grinding",
+      "Long Tail Handle: Provides improved reach, greater leverage & operator control",
+      "*Paddle / Dead-man Switch: With variable speed control for adjustable operating speed across applications *only on 5\" model"
+    ],
+    "specifications": {
+      "NO-LOAD_SPEED": "11000 RPM",
+      "RATED_VOLTAGE": "220-240V",
+      "RATED_FREQUENCY": "50 Hz",
+      "AUXILIARY_HANDLE_POSITION": "2",
+      "MAX._DISC_DIAMETER": "127.5 MM",
+      "POWER_(WATT)": "1200",
+      "DISC_SIZE_(INCH)": "5",
+      "DISC_SIZE_(MM)": "127.5",
+      "SPINDLE_THREAD": "M14",
+      "accessories_included": "Auxiliary handle (1 pc); Protective guard (1 pc); Spanner (1 pc); Carbon brush (1 pair)",
+      "applications": "Cutting metal pipes, rods, bars and structural steel sections; Grinding weld seams and removing excess weld material",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 10,
+    "catalog_page_label": "10",
+    "bounding_box": {
+      "x0": 57.85,
+      "y0": 764.92,
+      "x1": 253.96,
+      "y1": 774.86,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p10_xref155_189_165",
+        "file_path": "images/groz_power_tools_2026_p10_xref155_189_165.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 10,
+        "bounding_box": {
+          "x0": 189.49,
+          "y0": 165.23,
+          "x1": 586.66,
+          "y1": 384.3,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "direct_product",
+        "evidence": "the photo labelled ANG/5/1200/L/GRZ on page 10",
+        "confidence": 0.95,
+        "caption_or_label": "cutting and \nOZ  \nrs offer \nxtended reach \nontrol\nr for reliable, \nuce \nnts\ne\ngrinding\ngreater \nrol\n"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 10, ORDERING INFORMATION row ANG/5/1200/L/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 04 Angle Grinders Heavy Duty",
+    "source_row_text": "ANG/5/1200/L/GRZ 1200 5 127.5 M14",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "ANG/7/2400/L/GRZ",
+    "cat_nr": "ANG/7/2400/L/GRZ",
+    "ord_nr": null,
+    "sub_title": "Angle Grinders Heavy Duty",
+    "description": "Designed for demanding cutting and grinding applications, GROZ Heavy Duty Angle Grinders offer powerful performance, extended reach and improved operator control",
+    "features": [
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "Durable Carbon Brushes: Extend motor life and reduce maintenance requirements",
+      "High-Speed Performance: For efficient cutting and grinding",
+      "Long Tail Handle: Provides improved reach, greater leverage & operator control",
+      "*Paddle / Dead-man Switch: With variable speed control for adjustable operating speed across applications *only on 5\" model"
+    ],
+    "specifications": {
+      "NO-LOAD_SPEED": "8500 RPM",
+      "RATED_VOLTAGE": "220–240V",
+      "RATED_FREQUENCY": "50 Hz",
+      "AUXILIARY_HANDLE_POSITION": "3",
+      "MAX._DISC_DIAMETER": "180 MM",
+      "POWER_(WATT)": "2400",
+      "DISC_SIZE_(INCH)": "7",
+      "DISC_SIZE_(MM)": "180",
+      "SPINDLE_THREAD": "M14",
+      "accessories_included": "Auxiliary handle (1 pc); Protective guard (1 pc); Spanner (1 pc); Carbon brush (1 pair)",
+      "applications": "Cutting metal pipes, rods, bars and structural steel sections; Grinding weld seams and removing excess weld material",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 10,
+    "catalog_page_label": "10",
+    "bounding_box": {
+      "x0": 57.85,
+      "y0": 778.0,
+      "x1": 253.96,
+      "y1": 787.93,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p10_xref151_213_370",
+        "file_path": "images/groz_power_tools_2026_p10_xref151_213_370.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 10,
+        "bounding_box": {
+          "x0": 213.21,
+          "y0": 370.05,
+          "x1": 569.21,
+          "y1": 545.36,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "direct_product",
+        "evidence": "the photo labelled ANG/7/2400/L/GRZ on page 10",
+        "confidence": 0.95,
+        "caption_or_label": "g\ner \nross \nrs and \nmoving \nANG/5/1200/L/GRZ\nANG/7/2400/L/GRZ\ng"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 10, ORDERING INFORMATION row ANG/7/2400/L/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 04 Angle Grinders Heavy Duty",
+    "source_row_text": "ANG/7/2400/L/GRZ 2400 7 180 M14",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "RRH/22/600/GRZ",
+    "cat_nr": "RRH/22/600/GRZ",
+    "ord_nr": null,
+    "sub_title": "Rotary Hammers",
+    "description": "Designed for drilling applications, the GROZ Rotary Hammers are designed to work on concrete, metal and wood",
+    "features": [
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "Durable Carbon Brushes: Extend motor life and reduce maintenance requirements",
+      "Four Operating Modes: Rotary Drilling: For drilling in metal & wood; Hammer Drilling: For drilling in masonry/ concrete; Hammer: For chiselling applications; Chisel Angle Adjustment: Allows adjustment of chisel orientation for optimal working position",
+      "SDS-Plus Chuck: Ensures efficient impact transmission and secure bit retention for enhanced performance",
+      "Ergonomic Handle: Ensures comfortable handling & reduces user fatigue during extended operation"
+    ],
+    "specifications": {
+      "RATED_VOLTAGE": "220–240 V",
+      "RATED_FREQUENCY": "50 Hz",
+      "NO-LOAD_SPEED": "0–1400 RPM",
+      "IMPACT_RATE": "0–4400 BPM",
+      "IMPACT_ENERGY": "2.2 J",
+      "DRILLING_CAPACITY_–_CONCRETE": "22 mm",
+      "DRILLING_CAPACITY_–_STEEL/METAL": "13 mm",
+      "DRILLING_CAPACITY_–_WOOD": "30 mm",
+      "NET_WEIGHT": "2.5 kg",
+      "POWER_(WATT)": "600",
+      "CHUCK_SIZE_(MM)": "22",
+      "accessories_included": "Drill bit 6 × 110 MM (1 pc); Drill bit 8 × 110 MM (1 pc); Drill bit 10 × 110 MM (1 pc); Chisel 10 × 110 MM (2 pcs); Depth gauge (1 pc); Carbon brush (1 pair)",
+      "applications": "Drilling in concrete, brick, metal & wood; Chiselling concrete; Removing tiles, plaster & mortar; Light demolition and renovation work",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 11,
+    "catalog_page_label": "11",
+    "bounding_box": {
+      "x0": 40.85,
+      "y0": 765.93,
+      "x1": 177.66,
+      "y1": 775.86,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p11_xref164_217_241",
+        "file_path": "images/groz_power_tools_2026_p11_xref164_217_241.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 11,
+        "bounding_box": {
+          "x0": 217.72,
+          "y0": 241.97,
+          "x1": 522.58,
+          "y1": 541.03,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the largest cut-out photo of chapter 05 \"Rotary Hammers\", page 11 (on the chapter page); the chapter's ordering table lists this product",
+        "confidence": 0.85,
+        "caption_or_label": "rk on \n trouble-\nnance \n & wood\nsonry/\nns\nor \n \nd \nces user \nood\nork\nMode change \nbutton\nVariable \ns"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 11, ORDERING INFORMATION row RRH/22/600/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 05 Rotary Hammers",
+    "source_row_text": "RRH/22/600/GRZ 600 22",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "RRH/26/800/GRZ",
+    "cat_nr": "RRH/26/800/GRZ",
+    "ord_nr": null,
+    "sub_title": "Rotary Hammers",
+    "description": "Designed for drilling applications, the GROZ Rotary Hammers are designed to work on concrete, metal and wood",
+    "features": [
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "Durable Carbon Brushes: Extend motor life and reduce maintenance requirements",
+      "Four Operating Modes: Rotary Drilling: For drilling in metal & wood; Hammer Drilling: For drilling in masonry/ concrete; Hammer: For chiselling applications; Chisel Angle Adjustment: Allows adjustment of chisel orientation for optimal working position",
+      "SDS-Plus Chuck: Ensures efficient impact transmission and secure bit retention for enhanced performance",
+      "Ergonomic Handle: Ensures comfortable handling & reduces user fatigue during extended operation"
+    ],
+    "specifications": {
+      "RATED_VOLTAGE": "220–240 V",
+      "RATED_FREQUENCY": "50 Hz",
+      "NO-LOAD_SPEED": "0–1050 RPM",
+      "IMPACT_RATE": "0–4700 BPM",
+      "IMPACT_ENERGY": "3.0 J",
+      "DRILLING_CAPACITY_–_CONCRETE": "26 mm",
+      "DRILLING_CAPACITY_–_STEEL/METAL": "13 mm",
+      "DRILLING_CAPACITY_–_WOOD": "30 mm",
+      "NET_WEIGHT": "3.0 kg",
+      "POWER_(WATT)": "800",
+      "CHUCK_SIZE_(MM)": "26",
+      "accessories_included": "Drill bit 6 × 140 MM (1 pc); Drill bit 8 × 140 MM (1 pc); Drill bit 10 × 140 MM (1 pc); Chisel 14 × 240 MM (2 pcs); Depth gauge (1 pc); Carbon brush (1 pair)",
+      "applications": "Drilling in concrete, brick, metal & wood; Chiselling concrete; Removing tiles, plaster & mortar; Light demolition and renovation work",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 11,
+    "catalog_page_label": "11",
+    "bounding_box": {
+      "x0": 40.85,
+      "y0": 779.0,
+      "x1": 177.69,
+      "y1": 788.94,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p11_xref164_217_241",
+        "file_path": "images/groz_power_tools_2026_p11_xref164_217_241.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 11,
+        "bounding_box": {
+          "x0": 217.72,
+          "y0": 241.97,
+          "x1": 522.58,
+          "y1": 541.03,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the largest cut-out photo of chapter 05 \"Rotary Hammers\", page 11 (on the chapter page); the chapter's ordering table lists this product",
+        "confidence": 0.85,
+        "caption_or_label": "rk on \n trouble-\nnance \n & wood\nsonry/\nns\nor \n \nd \nces user \nood\nork\nMode change \nbutton\nVariable \ns"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 11, ORDERING INFORMATION row RRH/26/800/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 05 Rotary Hammers",
+    "source_row_text": "RRH/26/800/GRZ 800 26",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "MBC/4/1100/GRZ",
+    "cat_nr": "MBC/4/1100/GRZ",
+    "ord_nr": null,
+    "sub_title": "Marble Cutter",
+    "description": "Designed for precision cutting of marble, granite, vitrified tiles, ceramic tiles, glass & porcelain tiles, the GROZ Marble Cutters combines powerful motor performance with high-speed operation",
+    "features": [
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "External Carbon Brush Access: Enables quick and easy carbon brush replacement for convenient maintenance",
+      "High-Speed Performance: Available in 11,000 RPM and 13,000 RPM configurations to suit different requirements",
+      "Lock-On Switch: Enables continuous operation for improved convenience during extended cutting tasks",
+      "Cutting Depth Adjustment Lever: Enables quick and easy adjustment of cutting depth for precise cutting control",
+      "Integrated safety guard helps protect the operator during cutting operations"
+    ],
+    "specifications": {
+      "RATED_VOLTAGE": "220–240 V",
+      "RATED_FREQUENCY": "50 Hz",
+      "NO-LOAD_SPEED": "13000 RPM",
+      "BORE_DIAMETER": "20 mm",
+      "CUTTING_DEPTH": "34 mm",
+      "NOISE_LEVEL": "Less than 80 dB",
+      "LOCK-ON_SWITCH": "Yes",
+      "POWER_(WATT)": "1100",
+      "BLADE_CAPACITY_(INCH)": "4",
+      "BLADE_CAPACITY_(MM)": "110",
+      "accessories_included": "Wrench (1 pc); Socket wrench (1 pc); Carbon brush (1 pair); Water pipe (1 pc); Water faucet (1 pc)",
+      "applications": "Cutting marble, granite and natural stone; Cutting ceramic, vitrified, glass and porcelain tiles; Flooring, wall tiling and renovation work",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 12,
+    "catalog_page_label": "12",
+    "bounding_box": {
+      "x0": 57.86,
+      "y0": 765.93,
+      "x1": 213.76,
+      "y1": 775.86,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p12_xref177_179_94",
+        "file_path": "images/groz_power_tools_2026_p12_xref177_179_94.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 12,
+        "bounding_box": {
+          "x0": 179.91,
+          "y0": 94.76,
+          "x1": 576.0,
+          "y1": 490.85,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the largest cut-out photo of chapter 06 \"Marble Cutter\", page 12 (on the chapter page); the chapter's ordering table lists this product",
+        "confidence": 0.85,
+        "caption_or_label": "MBC\ncutting of marble, \neramic tiles, glass & \nOZ Marble Cutters \notor performance \ntion\nrs consiste"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 12, ORDERING INFORMATION row MBC/4/1100/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 06 Marble Cutter",
+    "source_row_text": "MBC/4/1100/GRZ 1100 4 110",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "MBC/5/1300/GRZ",
+    "cat_nr": "MBC/5/1300/GRZ",
+    "ord_nr": null,
+    "sub_title": "Marble Cutter",
+    "description": "Designed for precision cutting of marble, granite, vitrified tiles, ceramic tiles, glass & porcelain tiles, the GROZ Marble Cutters combines powerful motor performance with high-speed operation",
+    "features": [
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "External Carbon Brush Access: Enables quick and easy carbon brush replacement for convenient maintenance",
+      "High-Speed Performance: Available in 11,000 RPM and 13,000 RPM configurations to suit different requirements",
+      "Lock-On Switch: Enables continuous operation for improved convenience during extended cutting tasks",
+      "Cutting Depth Adjustment Lever: Enables quick and easy adjustment of cutting depth for precise cutting control",
+      "Integrated safety guard helps protect the operator during cutting operations"
+    ],
+    "specifications": {
+      "RATED_VOLTAGE": "220–240 V",
+      "RATED_FREQUENCY": "50 Hz",
+      "NO-LOAD_SPEED": "11000 RPM",
+      "BORE_DIAMETER": "20 mm",
+      "CUTTING_DEPTH": "41 mm",
+      "NOISE_LEVEL": "Less than 80 dB",
+      "LOCK-ON_SWITCH": "Yes",
+      "POWER_(WATT)": "1300",
+      "BLADE_CAPACITY_(INCH)": "5",
+      "BLADE_CAPACITY_(MM)": "125",
+      "accessories_included": "Wrench (1 pc); Socket wrench (1 pc); Carbon brush (1 pair)",
+      "applications": "Cutting marble, granite and natural stone; Cutting ceramic, vitrified, glass and porcelain tiles; Flooring, wall tiling and renovation work",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 12,
+    "catalog_page_label": "12",
+    "bounding_box": {
+      "x0": 57.86,
+      "y0": 779.0,
+      "x1": 214.05,
+      "y1": 788.94,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p12_xref177_179_94",
+        "file_path": "images/groz_power_tools_2026_p12_xref177_179_94.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 12,
+        "bounding_box": {
+          "x0": 179.91,
+          "y0": 94.76,
+          "x1": 576.0,
+          "y1": 490.85,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the largest cut-out photo of chapter 06 \"Marble Cutter\", page 12 (on the chapter page); the chapter's ordering table lists this product",
+        "confidence": 0.85,
+        "caption_or_label": "MBC\ncutting of marble, \neramic tiles, glass & \nOZ Marble Cutters \notor performance \ntion\nrs consiste"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 12, ORDERING INFORMATION row MBC/5/1300/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 06 Marble Cutter",
+    "source_row_text": "MBC/5/1300/GRZ 1300 5 125",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "COS/14/2400/GRZ",
+    "cat_nr": "COS/14/2400/GRZ",
+    "ord_nr": null,
+    "sub_title": "Cut-Off Saw 355 mm",
+    "description": "Designed for heavy-duty applications, the Groz Cut-Off Saw combines powerful performance with precise cutting capability for demanding metal working & fabrication task",
+    "features": [
+      "Soft Start: Ensures gradual motor acceleration for smoother start-up & reduced starting jerk",
+      "Versatile Cutting Capacity: Handles round, square, rectangular and angle profiles",
+      "Adjustable Cutting Angle: Supports 0° and 45° cutting for versatile cutting applications",
+      "External Carbon Brush Access: Enables quick and easy carbon brush replacement for convenient maintenance",
+      "Stable Base: Rubber feet help ensure steady and precise operation",
+      "Integrated safety guard helps protect the operator during cutting operations"
+    ],
+    "specifications": {
+      "RATED_VOLTAGE": "220–240 V",
+      "RATED_FREQUENCY": "50 Hz",
+      "NO-LOAD_SPEED": "UPTO 4000 RPM",
+      "BLADE_DIAMETER": "355 mm",
+      "BLADE_BORE": "25.4 mm",
+      "LENGTH_OF_ARMATURE": "205 mm",
+      "CUTTING_CAPACITY_AT_0_DEGREE": "Round 130 mm, Square 120 mm x 120 mm, Rectangular 180 mm x 85 mm, Angle 130 mm x 130 mm",
+      "CUTTING_CAPACITY_AT_45_DEGREE": "Round 110 mm, Square 90 mm x 90 mm, Rectangular 100 mm x 80 mm, Angle 90 mm x 90 mm",
+      "POWER_(WATT)": "2400",
+      "BLADE_DIAMETER_(MM)": "355",
+      "accessories_included": "Cutting blade (355 × 25.4 × 3 mm) (1 pc); Wrench (1 pc); Carbon brush (1 pair)",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 13,
+    "catalog_page_label": "13",
+    "bounding_box": {
+      "x0": 40.86,
+      "y0": 779.0,
+      "x1": 195.5,
+      "y1": 788.93,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p13_xref186_220_92",
+        "file_path": "images/groz_power_tools_2026_p13_xref186_220_92.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 13,
+        "bounding_box": {
+          "x0": 220.47,
+          "y0": 92.55,
+          "x1": 545.32,
+          "y1": 471.55,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the largest cut-out photo of chapter 07 \"Cut-Off Saw 355 mm\", page 13 (on the chapter page); the chapter's ordering table lists this product",
+        "confidence": 0.85,
+        "caption_or_label": "s, \nal \nor \nle \nt \nsf\nSaw \nCOS\nSafety \nguard\nStable base \nRubber feet \nfor steady \nand precise \noper"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 13, ORDERING INFORMATION row COS/14/2400/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 07 Cut-Off Saw 355 mm",
+    "source_row_text": "COS/14/2400/GRZ 2400 355",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "BLO/600/GRZ",
+    "cat_nr": "BLO/600/GRZ",
+    "ord_nr": null,
+    "sub_title": "Blower 600 W",
+    "description": "The GROZ 600 W Blower delivers powerful airflow to quickly remove dust and debris from equipment and work surfaces",
+    "features": [
+      "High-Speed Performance: No-load speed of up to 18,000 RPM for effective dust & debris removal",
+      "Powerful Airflow: Delivers efficient dust and debris removal for a cleaner working environment",
+      "Variable Speed Control Trigger: For adjusting operating speed across applications",
+      "Lightweight Design: Offers convenient handling during routine cleaning tasks"
+    ],
+    "specifications": {
+      "RATED_VOLTAGE": "220–240V",
+      "RATED_FREQUENCY": "50 Hz",
+      "NO-LOAD_SPEED": "0–18000 RPM",
+      "FLOW_RATE": "2.5 m3/min",
+      "NET_WEIGHT": "2 kg",
+      "POWER_(WATT)": "600",
+      "accessories_included": "Air duct (1 pc); Seal ring (1 pc); Filter bag (1 pc)",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 14,
+    "catalog_page_label": "14",
+    "bounding_box": {
+      "x0": 57.86,
+      "y0": 779.0,
+      "x1": 134.1,
+      "y1": 788.93,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p14_xref197_140_196",
+        "file_path": "images/groz_power_tools_2026_p14_xref197_140_196.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 14,
+        "bounding_box": {
+          "x0": 140.87,
+          "y0": 196.87,
+          "x1": 555.91,
+          "y1": 484.88,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the largest cut-out photo of chapter 08 \"Blower 600 W\", page 14 (on the chapter page); the chapter's ordering table lists this product",
+        "confidence": 0.85,
+        "caption_or_label": "0 W Blower \nerful airflow \nmove \nbris from \nnd work \nPerformance\ned of up to \nor effective \ns remova"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 14, ORDERING INFORMATION row BLO/600/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 08 Blower 600 W",
+    "source_row_text": "BLO/600/GRZ 600",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "HGN/2000/GRZ",
+    "cat_nr": "HGN/2000/GRZ",
+    "ord_nr": null,
+    "sub_title": "Heat Gun 2000 W",
+    "description": "Designed for versatile heating applications, the GROZ Heat Gun offers two temperature and airflow settings to suit different job requirements",
+    "features": [
+      "Ergonomic Pistol style design for comfortable extended use",
+      "Reliable Performance: 2000 W rated power for efficient heating applications"
+    ],
+    "specifications": {
+      "RATED_VOLTAGE": "220V",
+      "RATED_FREQUENCY": "50 Hz",
+      "TEMPERATURE": "Setting I 450º C, Setting II 600º C",
+      "AIR_FLOW": "Setting I 300 LPM, Setting II 500 LPM",
+      "POWER_(WATT)": "2000",
+      "applications": "Paint and Varnish Removal; Adhesive Softening; Sticker and Label Removal; Heat Shrink Wrapping; Automotive Film Removal and Application; Plastic and PVC Pipe Shaping and Bending",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 15,
+    "catalog_page_label": "15",
+    "bounding_box": {
+      "x0": 40.85,
+      "y0": 779.0,
+      "x1": 139.33,
+      "y1": 788.93,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p15_xref208_215_165",
+        "file_path": "images/groz_power_tools_2026_p15_xref208_215_165.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 15,
+        "bounding_box": {
+          "x0": 215.71,
+          "y0": 165.49,
+          "x1": 525.02,
+          "y1": 502.88,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the largest cut-out photo of chapter 09 \"Heat Gun 2000 W\", page 15 (on the chapter page); the chapter's ordering table lists this product",
+        "confidence": 0.85,
+        "caption_or_label": "Temperature \ncontrol switch\nOptimized \nair vents for \nenhanced \nheat \ndissipation"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 15, ORDERING INFORMATION row HGN/2000/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 09 Heat Gun 2000 W",
+    "source_row_text": "HGN/2000/GRZ 2000",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "ELD/10/450/GRZ",
+    "cat_nr": "ELD/10/450/GRZ",
+    "ord_nr": null,
+    "sub_title": "Electric Drill 10 mm",
+    "description": "Designed for versatile drilling applications, the GROZ 450 W Electric Drill delivers controlled performance for drilling in metal and wood",
+    "features": [
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "Durable Carbon Brushes: Extend motor life and reduce maintenance requirements",
+      "Variable Speed Performance: Delivers speeds of up to 3,300 RPM for controlled drilling",
+      "10 mm Keyless Chuck: Enables quick and convenient drill bit changes",
+      "Preset Speed Control: Adjustable speed dial sets the maximum speed limit, while the variable-speed trigger provides precise control",
+      "Versatile Drilling Capacity: Supports drilling up to 10 mm in metal and 25 mm in wood",
+      "Lightweight Design: Ensures easy handling and comfortable operation"
+    ],
+    "specifications": {
+      "RATED_VOLTAGE": "220-240V",
+      "RATED_FREQUENCY": "50 Hz",
+      "NO-LOAD_SPEED": "0–3300 RPM",
+      "CHUCK_CAPACITY": "0.8–10 mm",
+      "DRILLING_DEPTH_–_METAL": "10 mm",
+      "DRILLING_DEPTH_–_WOOD": "25 mm",
+      "NET_WEIGHT": "1.3 kg",
+      "POWER_(WATT)": "450",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 16,
+    "catalog_page_label": "16",
+    "bounding_box": {
+      "x0": 57.86,
+      "y0": 779.0,
+      "x1": 145.66,
+      "y1": 788.93,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p16_xref221_213_177",
+        "file_path": "images/groz_power_tools_2026_p16_xref221_213_177.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 16,
+        "bounding_box": {
+          "x0": 213.69,
+          "y0": 177.59,
+          "x1": 543.63,
+          "y1": 547.86,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the largest cut-out photo of chapter 10 \"Electric Drill 10 mm\", page 16 (on the chapter page); the chapter's ordering table lists this product",
+        "confidence": 0.85,
+        "caption_or_label": "ectric \nance for \ntent \nd \nance \nDelivers \nontrolled \nquick \ns\nle \npeed \nrigger \nports \nd 25 mm \nsy "
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 16, ORDERING INFORMATION row ELD/10/450/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 10 Electric Drill 10 mm",
+    "source_row_text": "ELD/10/450/GRZ 450",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "IMD/13/650/GRZ",
+    "cat_nr": "IMD/13/650/GRZ",
+    "ord_nr": null,
+    "sub_title": "Impact Drill 13 mm",
+    "description": "Designed for versatile drilling applications, the GROZ 13 mm Impact Drill delivers reliable performance for drilling in wood, metal, masonry and brick",
+    "features": [
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "13 mm all Metal Chuck: Provides enhanced durability & a secure grip on drill bits for reliable performance",
+      "Dual Operating Modes: Drilling: For use on wood & metal; Impact Drilling: For drilling in masonry and brick walls",
+      "Preset Speed Control: Adjustable speed dial sets the maximum speed limit, while the variable-speed trigger provides precise speed adjustment",
+      "Lightweight & Ergonomic Design: Ensures comfortable handling & reduces user fatigue during extended operation"
+    ],
+    "specifications": {
+      "RATED_VOLTAGE": "220-240V",
+      "RATED_FREQUENCY": "50 Hz",
+      "NO-LOAD_SPEED": "0–2,800 RPM",
+      "CHUCK_CAPACITY": "1.5–13 mm",
+      "DRILLING_CAPACITY_–_METAL": "13 mm",
+      "DRILLING_CAPACITY_–_WOOD": "35 mm",
+      "DRILLING_CAPACITY_–_MASONRY": "13 mm",
+      "NET_WEIGHT": "1.8 kg",
+      "POWER_(WATT)": "650 W",
+      "accessories_included": "Chuck key (1 pc); Depth ruler (1 pc); Auxiliary handle (1 pc); Carbon brush (1 pair)",
+      "applications": "Drilling holes in wood and metal; Impact drilling in masonry & brick walls; Installation, repair and general maintenance work",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 17,
+    "catalog_page_label": "17",
+    "bounding_box": {
+      "x0": 40.85,
+      "y0": 765.93,
+      "x1": 141.14,
+      "y1": 775.86,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p17_xref232_198_197",
+        "file_path": "images/groz_power_tools_2026_p17_xref232_198_197.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 17,
+        "bounding_box": {
+          "x0": 198.45,
+          "y0": 197.77,
+          "x1": 509.5,
+          "y1": 561.7,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the largest cut-out photo of chapter 1111 \"Impact Drill 13 mm\", page 17 (on the chapter page); the chapter's ordering table lists this product",
+        "confidence": 0.85,
+        "caption_or_label": "plications, \nvers \nin wood, \nable, \na secure \normance\netal\nmasonry \nmaximum \npeed \nadjustment\nn\nredu"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 17, ORDERING INFORMATION row IMD/13/650/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 1111 Impact Drill 13 mm",
+    "source_row_text": "IMD/13/650/GRZ 650 W",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "IMD/13/710/GRZ",
+    "cat_nr": "IMD/13/710/GRZ",
+    "ord_nr": null,
+    "sub_title": "Impact Drill 13 mm",
+    "description": "Designed for versatile drilling applications, the GROZ 13 mm Impact Drill delivers reliable performance for drilling in wood, metal, masonry and brick",
+    "features": [
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "13 mm all Metal Chuck: Provides enhanced durability & a secure grip on drill bits for reliable performance",
+      "Dual Operating Modes: Drilling: For use on wood & metal; Impact Drilling: For drilling in masonry and brick walls",
+      "Preset Speed Control: Adjustable speed dial sets the maximum speed limit, while the variable-speed trigger provides precise speed adjustment",
+      "Lightweight & Ergonomic Design: Ensures comfortable handling & reduces user fatigue during extended operation"
+    ],
+    "specifications": {
+      "RATED_VOLTAGE": "220-240V",
+      "RATED_FREQUENCY": "50 Hz",
+      "NO-LOAD_SPEED": "0–2,800 RPM",
+      "CHUCK_CAPACITY": "1.5–13 mm",
+      "DRILLING_CAPACITY_–_METAL": "13 mm",
+      "DRILLING_CAPACITY_–_WOOD": "35 mm",
+      "DRILLING_CAPACITY_–_MASONRY": "13 mm",
+      "NET_WEIGHT": "1.8 kg",
+      "POWER_(WATT)": "710 W",
+      "accessories_included": "Chuck key (1 pc); Depth ruler (1 pc); Auxiliary handle (1 pc); Carbon brush (1 pair)",
+      "applications": "Drilling holes in wood and metal; Impact drilling in masonry & brick walls; Installation, repair and general maintenance work",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 17,
+    "catalog_page_label": "17",
+    "bounding_box": {
+      "x0": 40.85,
+      "y0": 779.0,
+      "x1": 140.39,
+      "y1": 788.94,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p17_xref232_198_197",
+        "file_path": "images/groz_power_tools_2026_p17_xref232_198_197.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 17,
+        "bounding_box": {
+          "x0": 198.45,
+          "y0": 197.77,
+          "x1": 509.5,
+          "y1": 561.7,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the largest cut-out photo of chapter 1111 \"Impact Drill 13 mm\", page 17 (on the chapter page); the chapter's ordering table lists this product",
+        "confidence": 0.85,
+        "caption_or_label": "plications, \nvers \nin wood, \nable, \na secure \normance\netal\nmasonry \nmaximum \npeed \nadjustment\nn\nredu"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 17, ORDERING INFORMATION row IMD/13/710/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 1111 Impact Drill 13 mm",
+    "source_row_text": "IMD/13/710/GRZ 710 W",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "DMH/7/GRZ",
+    "cat_nr": "DMH/7/GRZ",
+    "ord_nr": null,
+    "sub_title": "Demolition Hammer 7 Kg",
+    "description": "The GROZ 7 kg Demolition hammer features a 1200 W motor delivering 20 J impact energy",
+    "features": [
+      "Durable Construction: Rugged housing designed to withstand demanding jobsite conditions. 17 mm hex chuck for various demolition applications",
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "Durable Carbon Brushes: Extend motor life and reduce maintenance requirements",
+      "Dual Operating Modes: Hammer Mode: For demolition & breaking of concrete; Chiselling Mode: For chipping concrete, removing tiles and plaster, and light demolition work",
+      "360°Adjustable Auxiliary Handle: Features an ergonomic 360° auxiliary handle that allows flexible positioning for improved control, comfort & maneuverability. The secure grip gives stability while working in tight spaces, difficult angles & demanding environments",
+      "Rubber cushioning helps absorb vibration during operation for improved user comfort",
+      "Variable Speed Control: Enables controlled operation for different demolition applications"
+    ],
+    "specifications": {
+      "RATED_VOLTAGE": "220-240V",
+      "RATED_FREQUENCY": "50 Hz",
+      "MAXIMUM_IMPACT_RATE": "3600 BPM",
+      "IMPACT_ENERGY": "20 J",
+      "CHUCK_TYPE": "Hex",
+      "MAXIMUM_CHUCK_CAPACITY": "17 mm",
+      "POWER_(WATT)": "1200",
+      "accessories_included": "Auxiliary handle (1 pc); Carbon brush (1 pair)",
+      "applications": "Light-duty demolition: chipping plaster, render and screed, removing wall and floor tiles and old flooring; Breaking brick/block walls & small concrete sections, opening up door, window; Cutting channels in walls and floors for electrical conduit, plumbing and HVAC lines; Interior renovation and fit-out work, where its lower weight allows overhead and wall-level working",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 18,
+    "catalog_page_label": "18",
+    "bounding_box": {
+      "x0": 57.86,
+      "y0": 779.0,
+      "x1": 133.83,
+      "y1": 788.93,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p19_xref254_-1_107",
+        "file_path": "images/groz_power_tools_2026_p19_xref254_-1_107.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 19,
+        "bounding_box": {
+          "x0": 0.0,
+          "y0": 107.15,
+          "x1": 530.08,
+          "y1": 507.96,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the largest cut-out photo of chapter 12 \"Demolition Hammer 7 Kg\", page 19 (on the page after the chapter page, which carries the model tag DMH-7); the chapter's ordering table lists this product",
+        "confidence": 0.85,
+        "caption_or_label": "DMH-7\n360° Adjustable \nAuxiliary Handle\n17 mm hex \nchuck\nLock on \nswitch\nVariable \nspeed trigger"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 18, ORDERING INFORMATION row DMH/7/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 12 Demolition Hammer 7 Kg",
+    "source_row_text": "DMH/7/GRZ 1200",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "DMH/11/GRZ",
+    "cat_nr": "DMH/11/GRZ",
+    "ord_nr": null,
+    "sub_title": "Demolition Hammer 11 Kg",
+    "description": "The GROZ 11 kg Demolition Hammer features a powerful 1700 W motor delivering 45 J impact energy",
+    "features": [
+      "Durable Construction: Rugged housing designed to withstand demanding jobsite conditions. 18 mm SDS max chuck for various demolition applications",
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "Durable Carbon Brushes: Extend motor life and reduce maintenance requirements",
+      "Dual Operating Modes: Hammer Mode: For demolition and breaking of concrete; Chiselling Mode: For chipping concrete, removing tiles and plaster, and light demolition work",
+      "SDS Max Tool Holder: Compatible with SDS Max chiselling tools for demanding demolition applications",
+      "Double Anti-Vibration Structure: Rubber cushioning on both sides of the handle helps absorb vibration during operation for improved user comfort",
+      "Variable Speed Control: Enables controlled operation for different demolition applications",
+      "Lock-on Switch: Full-finger toggle switch with a self-locking mechanism for convenient operation",
+      "Auxiliary Handle: Helix-shaped design supports improved grip and handling"
+    ],
+    "specifications": {
+      "RATED_VOLTAGE": "220-240 V",
+      "RATED_FREQUENCY": "50 Hz",
+      "MAXIMUM_IMPACT_RATE": "2100 BPM",
+      "IMPACT_ENERGY": "45 J",
+      "CHUCK_TYPE": "SDS Max",
+      "POWER_(WATT)": "1700",
+      "accessories_included": "Auxiliary handle (1 pc); Carbon brush (1 pair)",
+      "applications": "Medium-duty demolition with SDS Max chisels: breaking concrete floors, slabs, screed and thick masonry walls; Removing heavy floor/wall tiling and bonded floor finishes; wall breaching and opening service penetrations; Trenching & channel-cutting in floors for drainage, piping & cabling",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 20,
+    "catalog_page_label": "20",
+    "bounding_box": {
+      "x0": 57.86,
+      "y0": 779.0,
+      "x1": 138.94,
+      "y1": 788.93,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p21_xref274_-1_205",
+        "file_path": "images/groz_power_tools_2026_p21_xref274_-1_205.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 21,
+        "bounding_box": {
+          "x0": 0.0,
+          "y0": 205.47,
+          "x1": 546.74,
+          "y1": 476.15,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the largest cut-out photo of chapter 13 \"Demolition Hammer 11 Kg\", page 21 (on the page after the chapter page, which carries the model tag DMH-11); the chapter's ordering table lists this product",
+        "confidence": 0.85,
+        "caption_or_label": "Variable \nspeed \ncontrol\nDouble\nAnti-\nVibration\nStructure\nHelix-shaped \nauxiliary \nhandle\nSDS max"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 20, ORDERING INFORMATION row DMH/11/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 13 Demolition Hammer 11 Kg",
+    "source_row_text": "DMH/11/GRZ 1700",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "DMH/16/GRZ",
+    "cat_nr": "DMH/16/GRZ",
+    "ord_nr": null,
+    "sub_title": "Demolition Hammer 16 Kg",
+    "description": "The GROZ 16 kg Demolition Hammer features a powerful 1700 W motor delivering 65 J impact energy",
+    "features": [
+      "Durable Construction: Rugged housing designed to withstand demanding jobsite conditions. 30 mm chuck for various demolition applications",
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "Durable Carbon Brushes: Extend motor life and reduce maintenance requirements",
+      "Double Anti-Vibration Structure: Rubber cushioning on both sides of the handle helps absorb vibration during operation for improved user comfort",
+      "Variable Speed Control: Enables controlled operation for different demolition applications",
+      "Lock-on Switch: Full-finger toggle switch with a self-locking mechanism for convenient operation",
+      "Auxiliary Handle: Helix-shaped design supports improved grip and handling"
+    ],
+    "specifications": {
+      "RATED_VOLTAGE": "220-240 V",
+      "RATED_FREQUENCY": "50 Hz",
+      "MAXIMUM_IMPACT_RATE": "1900 BPM",
+      "IMPACT_ENERGY": "50 J",
+      "CHUCK_TYPE": "Hex",
+      "CHUCK_CAPACITY": "30 mm",
+      "POWER_(WATT)": "1700",
+      "accessories_included": "Auxiliary handle (1 pc); Carbon brush (1 pair)",
+      "applications": "Heavy-duty breaking of reinforced/ thick concrete slabs, footings, foundations and plinths; Breaking up pavements, driveways and floor slabs; demolishing structural walls and columns; Trenching for utilities and cutting openings in concrete structures; Civil works, demolition and road/ pavement repair contractors",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 22,
+    "catalog_page_label": "22",
+    "bounding_box": {
+      "x0": 57.87,
+      "y0": 779.0,
+      "x1": 136.26,
+      "y1": 788.93,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p23_xref298_12_193",
+        "file_path": "images/groz_power_tools_2026_p23_xref298_12_193.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 23,
+        "bounding_box": {
+          "x0": 12.72,
+          "y0": 193.62,
+          "x1": 564.09,
+          "y1": 529.25,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the largest cut-out photo of chapter 14 \"Demolition Hammer 16 Kg\", page 23 (on the page after the chapter page, which carries the model tag DMH-16); the chapter's ordering table lists this product",
+        "confidence": 0.85,
+        "caption_or_label": "Helix-shaped \nauxiliary \nhandle\nVariable \nspeed \ncontrol\n30 mm\nHex\nchuck"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 22, ORDERING INFORMATION row DMH/16/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 14 Demolition Hammer 16 Kg",
+    "source_row_text": "DMH/16/GRZ 1700",
+    "extraction_batch": "batch_5_powertools"
+  },
+  {
+    "product_name": "DMH/27/GRZ",
+    "cat_nr": "DMH/27/GRZ",
+    "ord_nr": null,
+    "sub_title": "Demolition Hammer 27 Kg",
+    "description": "The GROZ 27 kg Demolition Hammer features a powerful 2000 W motor delivering 62 J impact energy",
+    "features": [
+      "Durable Construction: Rugged housing designed to withstand demanding jobsite conditions. 28 mm chuck for various demolition applications",
+      "Powerful Motor: Delivers consistent power for reliable, trouble-free operation",
+      "Durable Carbon Brushes: Extend motor life and reduce maintenance requirements",
+      "Anti-Vibration System: Long air cushion and ergonomic soft-grip handle help reduce vibration and operator fatigue",
+      "Durable Motor Design: Auto cut-off carbon brush for added motor protection",
+      "Ergonomic Handling: Soft-grip handle designed for improved comfort during demanding demolition tasks"
+    ],
+    "specifications": {
+      "RATED_VOLTAGE": "220V - 240V",
+      "RATED_FREQUENCY": "50 Hz",
+      "IMPACT_RATE": "1000 BPM",
+      "IMPACT_ENERGY_(MAX.)": "62 J",
+      "CHUCK": "28 mm Hex",
+      "POWER_(WATT)": "2000",
+      "accessories_included": "Point chisel (28 × 410 mm, hex) (1 pc); Flat chisel (28 × 410 mm, hex) (1 pc); Carbon brush (1 pair); Grease tube (1 pc)",
+      "applications": "Extra-heavy demolition: breaking thick reinforced concrete, foundations, machine bases & industrial floors; Road, pavement & bridge-deck breaking, demolishing large structural elements; Heavy trenching & rock/hard-ground breaking",
+      "catalogue_section": "CORDED"
+    },
+    "dimensions_inch": null,
+    "dimensions_mm": null,
+    "box_qty": null,
+    "source_pdf": "GROZ_Power_Tools_2026.pdf",
+    "physical_page_number": 24,
+    "catalog_page_label": "24",
+    "bounding_box": {
+      "x0": 57.86,
+      "y0": 779.0,
+      "x1": 140.04,
+      "y1": 788.93,
+      "page_width": 595.28,
+      "page_height": 841.89
+    },
+    "extraction_method": "native_pdf",
+    "confidence": 0.9,
+    "verification_status": "unverified",
+    "images": [
+      {
+        "image_id": "groz_power_tools_2026_p24_xref313_254_172",
+        "file_path": "images/groz_power_tools_2026_p24_xref313_254_172.png",
+        "source_pdf": "GROZ_Power_Tools_2026.pdf",
+        "physical_page_number": 24,
+        "bounding_box": {
+          "x0": 254.15,
+          "y0": 172.38,
+          "x1": 526.95,
+          "y1": 681.35,
+          "page_width": 595.28,
+          "page_height": 841.89
+        },
+        "association_type": "product_family",
+        "evidence": "the largest cut-out photo of chapter 15 \"Demolition Hammer 27 Kg\", page 24 (on the chapter page); the chapter's ordering table lists this product",
+        "confidence": 0.85,
+        "caption_or_label": "SPECIFICATIONS\nACCESSORIES INCLUDED\nVariable \nspeed \ncontrol\nAuxiliary \nhandle\n28 mm\nHex\nchuck\nLong\n"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field_name": "ord_nr",
+        "published_value": "[Not printed]",
+        "suspected_issue": "The Power Tools catalogue prints no ORD NR. (order number): the product is identified by its CAT NR.",
+        "suggested_correction": null,
+        "source_page_reference": "GROZ_Power_Tools_2026.pdf Physical Page 24, ORDERING INFORMATION row DMH/27/GRZ",
+        "review_status": "pending_review"
+      }
+    ],
+    "raw_text_snippet": "CORDED / 15 Demolition Hammer 27 Kg",
+    "source_row_text": "DMH/27/GRZ 2000",
+    "extraction_batch": "batch_5_powertools"
+  }
+]

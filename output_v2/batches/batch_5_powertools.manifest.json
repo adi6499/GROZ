@@ -1,0 +1,79 @@
+{
+  "batch": "batch_5_powertools",
+  "description": "GROZ Power Tools catalogue (Cordless & Corded, printed December 2026; the owner's file 'Power Tools - Cordless & Corded.pdf', kept as GROZ_Power_Tools_2026.pdf): all 26 pages, one record per CAT NR. row of an ORDERING INFORMATION table (rules 4.1.0, backend/extractor/power_tools.py): cordless impact wrenches and drill driver, angle grinders, rotary hammers, marble cutters, cut-off saw, blower, heat gun, drills and demolition hammers. Approved by the project owner on 18 Dec 2026 (\"Can you add these new products to Groz and sales booth app\").",
+  "approved": true,
+  "output_dir": "output_v2",
+  "record_count": 32,
+  "records_per_pdf": {
+    "GROZ_Power_Tools_2026.pdf": 32
+  },
+  "pages_processed": {
+    "GROZ_Power_Tools_2026.pdf": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ]
+  },
+  "source_pdfs": {
+    "GROZ_Power_Tools_2026.pdf": {
+      "sha256": "be480c0f98c2bc99b0e717ea7a51b8b82fff565802ea7e1a1995afb5b270aad9",
+      "page_count": 26,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    }
+  },
+  "pipeline_version": "4.1.0",
+  "code_version": "eaf4d8bf",
+  "python": "3.13.14",
+  "pymupdf": "1.28.2",
+  "generated_at": "2026-12-18T05:59:55+00:00"
+}
